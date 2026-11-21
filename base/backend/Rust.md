@@ -855,7 +855,35 @@ fn main() {
 
 ### Перечисления Enum
 
-`enum` задаёт закрытый набор вариантов одного типа. В отличие от перечислений многих языков, каждый вариант Rust может хранить собственные данные: без полей, как кортеж или как структура. Значение создаётся через `ИмяEnum::Вариант`, а исчерпывающий `match` обрабатывает состояния и извлекает данные.
+Перечисления enum представляют собой набор вариантов или состояний, в которых может пребывать переменная перечисления. 
+
+В отличие от перечислений многих языков, каждый вариант Rust может хранить собственные данные: без полей, как кортеж или как структура. 
+
+Значение создаётся через `ИмяEnum::Вариант`, а исчерпывающий `match` обрабатывает состояния и извлекает данные. 
+
+```rust
+enum OperationType { 
+    Add,        // сложение
+    Subtract,   // вычитание
+    Multiply,   // умножение
+    Divide      // деление
+}
+
+fn main(){
+    // определяем переменную перечисления OperationType
+    let op = OperationType::Multiply;
+     
+    match op
+    {
+        OperationType::Add => println!("Сложение"),
+        OperationType::Subtract => println!("Вычитание"),
+        OperationType::Multiply => println!("Умножение"),
+        OperationType::Divide => println!("Деление")
+    }
+}
+```
+
+Так же мы можем передавать значения в enum 
 
 ```rust
 enum Operation {
@@ -879,11 +907,38 @@ fn main() {
 }
 ```
 
-Так моделируются состояния, при которых невозможно создать сочетание полей, не соответствующее ни одному варианту.
+Так же в перечисления мы можем передавать структуры 
+
+```rust
+enum Users { 
+    Person(String),
+    Employee { name:String, company:String }
+}
+
+fn print_user(user: &Users) {
+    match user {
+        Users::Person(name) => println!("Person {name}"),
+        // применяем структуру 
+        Users::Employee { name: emp_name, company: emp_company } => 
+            println!("Employee {emp_name} ({emp_company})")
+    }
+}
+
+fn main(){
+    let user1 = Users::Person("Tom".to_string());
+    let user2 = Users::Employee {
+	    name: "Bob".to_string(), 
+	    company: "Rust Foundation".to_string()
+	};
+ 
+    print_user(&user1);
+    print_user(&user2);
+}
+```
 
 ### Последовательность Range
 
-Диапазон `start..end` включает начало и исключает конец. Это значение структуры `std::ops::Range`, которое часто передают циклу `for` или используют при создании среза. Если начало больше либо равно концу, обычный возрастающий диапазон пуст.
+Тип Range представляет некоторый диапазон элементов. Это значение структуры `std::ops::Range`, которое часто передают циклу `for` или используют при создании среза. Если начало больше либо равно концу, обычный возрастающий диапазон пуст.
 
 ```rust
 fn main() {
@@ -897,6 +952,18 @@ fn main() {
     println!();
     for number in 1..=5 {
         print!("{number} "); // 1 2 3 4 5
+    }
+    
+    // создание без сахара
+	let numbers2 = std::ops::Range { start: 1, end: 9 };
+    for num in numbers2 {
+        print!("{} ", num);     // 1 2 3 4 5 6 7 8
+    }
+    
+    // использование последовательности 
+    let numbers3 = [1, 2, 3, 4, 5, 6, 7, 8]; 
+    for num in numbers3[1..5].iter(){
+        print!("{} ", num)              // 2 3 4 5
     }
 }
 ```
@@ -944,6 +1011,205 @@ fn main() {
 ```
 
 Имя внутри паттерна обычно создаёт новую переменную, а не сравнивает значение с уже существующей одноимённой переменной.
+
+#### Диапазон значений 
+
+
+
+```rust
+fn main() {  
+	let n = 2;
+ 
+    match n {
+        1 | 2 =>  println!("один или два"),
+        3 => println!("три"),
+        _ => println!("непонятно")
+    }
+}
+```
+
+
+
+```rust 
+fn main() {  
+	let n = 5;
+ 
+    match n {
+        1..=4 =>  println!("от одного до четырех"),
+        5..=9 => println!("от пяти до девяти"),
+        _ => println!("непонятно")
+    }
+}
+```
+
+#### Паттерны и кортежи
+
+```rust
+fn main() {
+  
+    let user = ("Bob", 37);
+    match user{
+        ("Tom", 36) => println!("name: Tom, age: 36"),
+        (name, 37) => println!("name: {}", name),
+        _ => println!("Undefined")
+    }
+}
+```
+
+#### Шаблоны и структуры 
+
+```rust
+struct Person { name: String, age: u8 }
+fn main(){
+    let tom = Person{ name: "Tom".to_string(), age: 36};
+    // заранее используем функцию to_string, так как в шаблонах нельзя 
+    let _username = "Bob".to_string();
+    
+    match tom {
+        Person{ name: _username, age: 41 } => println!("Name: Bob, age: 41"),
+        Person{ name, age: 36 } => println!("Name: {}, age: 36", name),
+        Person{ name, age } => println!("Name: {}, age: {}", name, age)
+    }
+}
+```
+
+#### Шаблоны и массивы
+
+```rust
+fn main(){
+    let numbers = [1, 7, 3];
+      
+    match numbers {
+        [1, 2, 3] =>  println!("Pattern1. [1, 2, 3]"),
+        [x, 2, 3] =>  println!("Pattern2. [{}, 2, 3]", x),
+        [x, y, 3] =>  println!("Pattern3. [{}, {}, 3]", x, y),
+        [x, y, z] =>  println!("Pattern4. [{}, {}, {}]", x, y, z),
+    }
+}
+```
+
+#### Перечисления и шаблоны
+
+```rust
+enum DayTime{
+    Morning(String),
+    Evening(String)
+}
+
+fn main(){
+    let date_time = DayTime::Morning("Доброе утро".to_string());
+    match date_time {
+     
+        DayTime::Morning(message)=> println!("{}", message),
+        DayTime::Evening(message)=> println!("{}", message)
+    }
+}
+```
+
+#### Игнорирование значений
+
+```rust
+
+// игнорирование некоторых полей в структуре 
+struct Person { name: String, age: u8, height: f32 }
+ 
+fn main(){
+  
+    let bob = Person{
+        name: "Bob".to_string(),
+        age: 33,
+        height: 1.70
+    };
+    match bob {
+     
+        Person{name, age, height: _} => println!("name: {}  age: {}", name, age)
+    }
+}
+
+// игнорирование некоторых знчений кортежа 
+fn main(){ 
+    let user = ("Tom", 36);
+    match user {
+        ("Bob", age) => println!("Name: Bob, age: {}", age),
+        (name, _) => println!("Name: {}", name)
+    }
+}
+
+// Игнорирование через spread оставшихся полей структуры 
+struct Person { name: String, age: u8, height: f32 }
+ 
+fn main(){
+  
+    let bob = Person{
+        name: "Bob".to_string(),
+        age: 33,
+        height: 1.70
+    };
+    match bob {
+     
+        Person{name, ..} => println!("name: {}", name)
+    }
+}
+
+
+// Только первое и последнее значения 
+fn main(){
+	let numbers = [2, 3, 4, 5, 6, 7, 8];
+     
+    match numbers { 
+        [first,.., last] => println!("first: {}, last: {}", first, last)
+    }
+}
+```
+
+#### Переменные
+
+```rust
+struct Person{
+    id: u32,
+}
+ 
+fn main(){
+       
+     let tom = Person {id: 5};
+     let bob = Person {id: 28};
+       
+    print_id(&tom); // id: 5
+    print_id(&bob); // Undefined
+}
+ 
+fn print_id(p: &Person){
+    match p {
+        Person{id: person_id @ 1..=10} =>  println!("id: {person_id}"),
+        _ =>  println!("Undefined"),
+    }
+}
+```
+
+#### Условия паттернов 
+
+```rust
+struct Person {
+    name: String,
+    age: u8,
+}
+
+fn print_person(p: &Person){
+    match p {
+        Person{name, age} if age >=&18 && age <=&30 =>  println!("Person {name} (young)"),
+        Person{name, ..} =>  println!("Person {name}"),
+    }
+}
+
+fn main(){
+       
+     let tom = Person {name: String::from("Tom"), age: 22};
+     let bob = Person {name: String::from("Bob"), age: 44};
+       
+    print_person(&tom); // Person Tom (young)
+    print_person(&bob); // Person Bob
+}
+```
 
 ### Паттерны и конструкция if let
 
