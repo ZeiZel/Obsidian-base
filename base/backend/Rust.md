@@ -1014,7 +1014,7 @@ fn main() {
 
 #### Диапазон значений 
 
-
+Сравнивать последовательность из значений через `|` 
 
 ```rust
 fn main() {  
@@ -1028,7 +1028,7 @@ fn main() {
 }
 ```
 
-
+Так же можно сравнивать попадания в периоды в перечислениях 
 
 ```rust 
 fn main() {  
@@ -1044,6 +1044,8 @@ fn main() {
 
 #### Паттерны и кортежи
 
+Сравнивать кортежи, которые к нам приходят 
+
 ```rust
 fn main() {
   
@@ -1057,6 +1059,8 @@ fn main() {
 ```
 
 #### Шаблоны и структуры 
+
+Сравнивание структур 
 
 ```rust
 struct Person { name: String, age: u8 }
@@ -1075,6 +1079,8 @@ fn main(){
 
 #### Шаблоны и массивы
 
+В шаблонах мы можем сравнивать и массивы 
+
 ```rust
 fn main(){
     let numbers = [1, 7, 3];
@@ -1090,6 +1096,8 @@ fn main(){
 
 #### Перечисления и шаблоны
 
+enum в шаблонах: 
+
 ```rust
 enum DayTime{
     Morning(String),
@@ -1098,8 +1106,8 @@ enum DayTime{
 
 fn main(){
     let date_time = DayTime::Morning("Доброе утро".to_string());
-    match date_time {
-     
+    
+    match date_time {     
         DayTime::Morning(message)=> println!("{}", message),
         DayTime::Evening(message)=> println!("{}", message)
     }
@@ -1108,7 +1116,23 @@ fn main(){
 
 #### Игнорирование значений
 
+В шаблонах мы можем игнорировать некоторые значения. 
+
 ```rust
+// игнорирование полей в enum 
+enum DayTime {
+    Morning(u8, u8),
+    Evening(String)
+}
+
+fn main(){  
+    let morning = DayTime::Morning(5, 12); 
+    
+    match morning {
+        DayTime::Morning(_, end)=> println!("Утренние часы заканчиваются в {} часов", end),
+        DayTime::Evening(message)=> println!("{}", message)
+    }
+}
 
 // игнорирование некоторых полей в структуре 
 struct Person { name: String, age: u8, height: f32 }
@@ -1164,6 +1188,8 @@ fn main(){
 
 #### Переменные
 
+Здесь, если значение поля id попадает в диапазон от 1 до 10 включительно, то значение id передается в переменную `person_id`. 
+
 ```rust
 struct Person{
     id: u32,
@@ -1171,8 +1197,8 @@ struct Person{
  
 fn main(){
        
-     let tom = Person {id: 5};
-     let bob = Person {id: 28};
+     let tom = Person { id: 5 };
+     let bob = Person { id: 28 };
        
     print_id(&tom); // id: 5
     print_id(&bob); // Undefined
@@ -1188,6 +1214,8 @@ fn print_id(p: &Person){
 
 #### Условия паттернов 
 
+Так же мы можем расширить паттерны дополнительными условиями, которые можно проверять (от 18 до 30 - персона молодая) 
+
 ```rust
 struct Person {
     name: String,
@@ -1196,15 +1224,15 @@ struct Person {
 
 fn print_person(p: &Person){
     match p {
-        Person{name, age} if age >=&18 && age <=&30 =>  println!("Person {name} (young)"),
+	    // &18 и &30, так как персона передаётся по ссылке и значения сравниваем с &u8
+        Person{name, age} if age >= &18 && age <= &30 =>  println!("Person {name} (young)"),
         Person{name, ..} =>  println!("Person {name}"),
     }
 }
 
 fn main(){
-       
-     let tom = Person {name: String::from("Tom"), age: 22};
-     let bob = Person {name: String::from("Bob"), age: 44};
+    let tom = Person { name: "Tom".to_string(), age: 22 };
+    let bob = Person { name: "Bob".to_string(), age: 44 };
        
     print_person(&tom); // Person Tom (young)
     print_person(&bob); // Person Bob
@@ -1213,7 +1241,29 @@ fn main(){
 
 ### Паттерны и конструкция if let
 
-`if let PATTERN = EXPRESSION` выполняет блок только при совпадении паттерна и удобно заменяет `match`, когда интересен один вариант. Связанные паттерном переменные доступны внутри блока; `else` обрабатывает несовпадение.
+Конструкция `if let` позволяет объединить синтаксис конструкции `if` и определение переменной с помощью оператора `let`. 
+
+То есть мы можем описать через match такой вывод: 
+
+```rust
+match user {
+    ("Tom", 36) => println!("name: Tom, age: 36"),
+    _ => ()
+}
+```
+
+А можем более кратко через if let сделать то же самое: 
+
+```rust
+fn main() { 
+    let user= ("Tom", 36);
+    if let ("Tom", 36) = user {
+        println!("name: Tom, age: 36");
+    }
+}
+```
+
+Более полный пример использования if let: 
 
 ```rust
 enum DayTime {
@@ -1222,32 +1272,52 @@ enum DayTime {
 }
 
 fn main() {
+	// 
     let time = DayTime::Morning(String::from("Доброе утро"));
-
     if let DayTime::Morning(message) = time {
         println!("{message}");
-    } else {
+    } else { // если условие не попало, то выполняем это действие 
         println!("Сейчас не утро");
     }
 
+	// 
     let user = ("Tom", 21);
-    if let ("Tom", age) = user {
-        println!("Возраст Тома: {age}");
+    if let ("Tom", age) = user { // сразу определяем переменную 
+        println!("Возраст Тома: {age}"); // и используем 
     }
 
     let _evening = DayTime::Evening(String::from("Добрый вечер"));
 }
 ```
 
-Если нужно различить несколько вариантов или компилятор должен проверить исчерпывающую обработку, лучше использовать полный `match`.
+Сравнивать можно любые типы данных, включая структуры таким подходом. 
 
-[Материал главы 3 на Metanit](https://metanit.com/rust/tutorial/2.14.php)
+```rust
+struct Person {
+    name: String,
+    age: u8,    
+    height: f32 
+}
+
+fn main() {
+    let tom = Person {
+        name: "Tom".to_string(),
+        age: 33,
+        height: 1.70
+    };
+    
+    let username = "Tom".to_string();
+    if let Person{ name: username, age: 33, height: _ } = tom { // возраст не важен в сравнении, поэтому его опускаем через _
+        println!("Это Том");
+    }
+}
+```
 
 ## Глава 4. Ссылки и Ownership
 
 ### Контекст/область видимости
 
-Область видимости обычно ограничена фигурными скобками. Локальное связывание существует от места объявления до конца блока; вложенный блок видит значения внешнего блока, но внешний блок не видит локальные значения внутреннего. При выходе владельца из области Rust автоматически уничтожает принадлежащие ему данные.
+Область видимости обычно ограничена фигурными скобками `{}`. Локальное связывание существует от места объявления до конца блока; вложенный блок видит значения внешнего блока, но внешний блок не видит локальные значения внутреннего. При выходе владельца из области Rust автоматически уничтожает принадлежащие ему данные (RAII). 
 
 На уровне модуля можно объявлять элементы, в том числе константы и статические значения, но обычный локальный `let` относится к телу функции или другому блоку.
 
