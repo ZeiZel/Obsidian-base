@@ -402,8 +402,10 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "656d24955483df37",
+  "active": "a65db492f0042d2d",
   "lastOpenFiles": [
+    "_png/file-20261122150600908.png",
+    "_png/file-20261122150528443.png",
     "backend/Rust.md",
     "agile/Teamlead Balun Courses.md",
     "agile/agile.md",
@@ -432,7 +434,6 @@
     "devops/NGINX.md",
     "concepts/GraphQL.md",
     "tools/nvim.md",
-    "Excalidraw/google_drive.excalidraw.md",
     "_png/Pasted image 20260926114736.png",
     "_png/Pasted image 20260926114707.png",
     "_png/Pasted image 20260926114628.png",
@@ -441,7 +442,6 @@
     "_png/Pasted image 20260926100921.png",
     "ai",
     "_png/Pasted image 20260924192737.png",
-    "_png/Pasted image 20260924192719.png",
     "Untitled.base",
     "edge/Инструменты/utilities",
     "edge/Инструменты/editor",
