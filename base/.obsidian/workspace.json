@@ -342,6 +342,30 @@
               "icon": "lucide-tags",
               "title": "Tags"
             }
+          },
+          {
+            "id": "4097511ca0ea31cd",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "727e03bb5c2b58c6",
+            "type": "leaf",
+            "state": {
+              "type": "Saved Queries View",
+              "state": {},
+              "icon": "feather-mouse-pointer",
+              "title": "Saved Queries"
+            }
           }
         ]
       },
@@ -404,9 +428,11 @@
   },
   "active": "a65db492f0042d2d",
   "lastOpenFiles": [
+    "backend/Rust.md",
+    "_png/file-20261122170810281.png",
+    "_png/file-20261122155826623.png",
     "_png/file-20261122150600908.png",
     "_png/file-20261122150528443.png",
-    "backend/Rust.md",
     "agile/Teamlead Balun Courses.md",
     "agile/agile.md",
     "agile/Teamlead.md",
@@ -438,10 +464,7 @@
     "_png/Pasted image 20260926114707.png",
     "_png/Pasted image 20260926114628.png",
     "_png/Pasted image 20260926110836.png",
-    "_png/Pasted image 20260926110058.png",
-    "_png/Pasted image 20260926100921.png",
     "ai",
-    "_png/Pasted image 20260924192737.png",
     "Untitled.base",
     "edge/Инструменты/utilities",
     "edge/Инструменты/editor",
