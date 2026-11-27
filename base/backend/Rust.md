@@ -1915,31 +1915,77 @@ fn main() {
 Возвращаемый `impl Trait` скрывает конкретный тип от вызывающего кода, но все ветви функции всё равно должны возвращать один и тот же конкретный тип. Для выбора между разными типами во время выполнения понадобится объект трейта, например `Box<dyn Trait>`.
 
 ```rust
+
+struct VoiceMessage {
+    address: String,
+}
+
+struct TextMessage {
+    address: String,
+    text: String,
+}
+
+// Общий трейт для отправки сообщений
 trait Sender {
     fn send(&self);
 }
 
-struct TextMessage(String);
-
-impl Sender for TextMessage {
+// Реализация трейта для голосовых сообщений
+impl Sender for VoiceMessage {
     fn send(&self) {
-        println!("Отправлено: {}", self.0);
+        println!("Голосовое сообщение отправлено на {}", self.address);
     }
 }
 
-fn create_message(text: &str) -> impl Sender {
-    TextMessage(text.into())
+// Реализация трейта для текстовых сообщений
+impl Sender for TextMessage {
+    fn send(&self) {
+        println!("Сообщение '{}' отправлено на {}", self.text, self.address);
+    }
 }
 
+// Трейт в качестве результата функции
+fn create_voice_message(addr: &str) -> impl Sender {
+    VoiceMessage {
+        address: String::from(addr),
+    }
+}
+
+fn create_text_message(addr: &str, text: &str) -> impl Sender {
+    TextMessage {
+        address: String::from(addr),
+        text: String::from(text),
+    }
+}
+
+// Трейт в качестве параметра функции
 fn deliver(message: &impl Sender) {
-    message.send();
+    message.send(); // вызов общего метода 
 }
 
 fn main() {
-    let message = create_message("Hello Rust");
-    deliver(&message);
+    let voice = create_voice_message("bob@gmail.com");
+    let text = create_text_message("sam@gmail.com", "Привет, ты спишь?");
+
+    deliver(&voice);
+    deliver(&text);
 }
 ```
+
+Нужно уточнить, что мы не можем объединить вывод имплементаций в качестве возвращаемых значений в рамках одной функции с помощью `impl`, так как поля структур будут разные (у `TextMessage` будет дополнительное поле `text` и компиляция упадёт) 
+
+```rust
+fn create_message(addr: &str, text_message: bool) -> impl Sender {
+    if text_message {
+        TextMessage {address: String::from(addr), text: String::from("Привет, ты спишь?") }
+    }
+    else {  
+        VoiceMessage {address: String::from(addr) }
+    }
+}
+```
+
+Вместо `impl` для такой реализации нужно использовать дженерики и `Box<dyn Sender>`, который будет дальше. 
 
 ### Generics. Обобщенные типы
 
