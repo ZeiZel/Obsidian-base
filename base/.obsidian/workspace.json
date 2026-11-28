@@ -56,6 +56,30 @@
             }
           },
           {
+            "id": "d104cce85737b65b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "cs/C.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "C"
+            }
+          },
+          {
             "id": "d79f70cebf5afb94",
             "type": "leaf",
             "state": {
@@ -438,6 +462,7 @@
   },
   "active": "a65db492f0042d2d",
   "lastOpenFiles": [
+    "cs/C.md",
     "backend/Rust.md",
     "edge/TypeScript/TypeScript.md",
     "backend/examples/tasks-api/README.md",
@@ -479,7 +504,6 @@
     "cs/Алгоритмы и Структуры даных.md",
     "devops/NGINX.md",
     "concepts/GraphQL.md",
-    "tools/nvim.md",
     "_png/Pasted image 20260926114736.png",
     "_png/Pasted image 20260926114707.png",
     "_png/Pasted image 20260926114628.png",

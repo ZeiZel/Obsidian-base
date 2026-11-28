@@ -5,6 +5,10 @@
       "path": "backend/Rust.md"
     },
     {
+      "basename": "C",
+      "path": "cs/C.md"
+    },
+    {
       "basename": "TypeScript",
       "path": "edge/TypeScript/TypeScript.md"
     },
@@ -143,10 +147,6 @@
     {
       "basename": "database",
       "path": "database/database.md"
-    },
-    {
-      "basename": "C",
-      "path": "cs/C.md"
     },
     {
       "basename": "ZSH",
