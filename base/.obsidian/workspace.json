@@ -377,8 +377,7 @@
               "title": "Saved Queries"
             }
           }
-        ],
-        "currentTab": 6
+        ]
       },
       {
         "id": "2df1decc2eef0b0b",
@@ -415,7 +414,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 678.1796875
+    "width": 636.24609375
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -439,6 +438,8 @@
   },
   "active": "a65db492f0042d2d",
   "lastOpenFiles": [
+    "backend/Rust.md",
+    "edge/TypeScript/TypeScript.md",
     "backend/examples/tasks-api/README.md",
     "backend/examples/tasks-api/tests/postgres.rs",
     "backend/examples/tasks-api/tests",
@@ -450,7 +451,6 @@
     "backend/examples/tasks-api/src/tasks/application/repository.rs",
     "backend/examples/tasks-api/src/tasks/application/mod.rs",
     "backend/examples/tasks-api/src/tasks/infrastructure/repository.rs",
-    "backend/Rust.md",
     "_png/file-20261122170810281.png",
     "_png/file-20261122155826623.png",
     "_png/file-20261122150600908.png",
@@ -474,7 +474,6 @@
     "backend/REST/REST.md",
     "backend/REST/BFF.md",
     "backend/backend.md",
-    "edge/TypeScript/TypeScript.md",
     "ai/AI.md",
     "backend/Microservices/Микросервисы.md",
     "cs/Алгоритмы и Структуры даных.md",

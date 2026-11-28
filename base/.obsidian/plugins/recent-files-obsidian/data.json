@@ -5,6 +5,10 @@
       "path": "backend/Rust.md"
     },
     {
+      "basename": "TypeScript",
+      "path": "edge/TypeScript/TypeScript.md"
+    },
+    {
       "basename": "Teamlead Balun Courses",
       "path": "agile/Teamlead Balun Courses.md"
     },
@@ -59,10 +63,6 @@
     {
       "basename": "serverless",
       "path": "backend/serverless.md"
-    },
-    {
-      "basename": "TypeScript",
-      "path": "edge/TypeScript/TypeScript.md"
     },
     {
       "basename": "AI",
