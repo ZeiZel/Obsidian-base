@@ -395,13 +395,24 @@
             "id": "9f4b6ebb57a926f1",
             "type": "leaf",
             "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          },
+          {
+            "id": "8f7e634800cb2398",
+            "type": "leaf",
+            "state": {
               "type": "Saved Queries View",
               "state": {},
               "icon": "feather-mouse-pointer",
               "title": "Saved Queries"
             }
           }
-        ]
+        ],
+        "currentTab": 7
       },
       {
         "id": "2df1decc2eef0b0b",
@@ -460,7 +471,7 @@
       "templater-obsidian:Templater": false
     }
   },
-  "active": "a65db492f0042d2d",
+  "active": "8f7e634800cb2398",
   "lastOpenFiles": [
     "cs/C.md",
     "backend/Rust.md",
