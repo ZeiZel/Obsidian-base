@@ -224,7 +224,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -405,14 +405,23 @@
             "id": "8f7e634800cb2398",
             "type": "leaf",
             "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          },
+          {
+            "id": "bf8e6367a982bdb4",
+            "type": "leaf",
+            "state": {
               "type": "Saved Queries View",
               "state": {},
               "icon": "feather-mouse-pointer",
               "title": "Saved Queries"
             }
           }
-        ],
-        "currentTab": 7
+        ]
       },
       {
         "id": "2df1decc2eef0b0b",
@@ -435,7 +444,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "backend/Rust.md",
+                "file": "database/PostgreSQL.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -468,13 +477,25 @@
       "callout-manager:Insert Callout": false,
       "obsidian-excalidraw-plugin:New drawing": false,
       "obsidian-kanban:Create new board": false,
-      "templater-obsidian:Templater": false
+      "templater-obsidian:Templater": false,
+      "vault-caretaker:Open problems": false
     }
   },
-  "active": "8f7e634800cb2398",
+  "active": "53669df53e025fd3",
   "lastOpenFiles": [
-    "cs/C.md",
+    "_png/file-20261209201135624.png",
+    "_png/file-20261209201055146.png",
+    "_png/file-20261209201001087.png",
+    "_png/file-20261209195934976.png",
+    "_png/file-20261209195417135.png",
+    "_png/file-20261209195357319.png",
+    "_png/file-20261209195338312.png",
+    "_png/file-20261209195302373.png",
+    "_png/file-20261209195016966.png",
+    "_png/file-20261209194624529.png",
+    "_png/file-20261209194457618.png",
     "backend/Rust.md",
+    "cs/C.md",
     "edge/TypeScript/TypeScript.md",
     "backend/examples/tasks-api/README.md",
     "backend/examples/tasks-api/tests/postgres.rs",
@@ -487,10 +508,6 @@
     "backend/examples/tasks-api/src/tasks/application/repository.rs",
     "backend/examples/tasks-api/src/tasks/application/mod.rs",
     "backend/examples/tasks-api/src/tasks/infrastructure/repository.rs",
-    "_png/file-20261122170810281.png",
-    "_png/file-20261122155826623.png",
-    "_png/file-20261122150600908.png",
-    "_png/file-20261122150528443.png",
     "agile/Teamlead Balun Courses.md",
     "agile/agile.md",
     "agile/Teamlead.md",
@@ -501,8 +518,6 @@
     "backend/Ruby.md",
     "backend/Kafka.md",
     "architecture/System Design/System Design.md",
-    "backend/_png/rust-tokio-work-stealing.png",
-    "backend/_png/rust-tokio-stack.svg",
     "concepts/gRPC.md",
     "backend/PHP/PHP.md",
     "backend/PHP/YII2.md",
@@ -514,11 +529,6 @@
     "backend/Microservices/Микросервисы.md",
     "cs/Алгоритмы и Структуры даных.md",
     "devops/NGINX.md",
-    "concepts/GraphQL.md",
-    "_png/Pasted image 20260926114736.png",
-    "_png/Pasted image 20260926114707.png",
-    "_png/Pasted image 20260926114628.png",
-    "_png/Pasted image 20260926110836.png",
     "database/_canvas/inner-join.canvas",
     "database/_canvas/left-join.canvas",
     "database/_canvas/ecommerce-schema.canvas",

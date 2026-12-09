@@ -1,6 +1,10 @@
 {
   "recentFiles": [
     {
+      "basename": "PostgreSQL",
+      "path": "database/PostgreSQL.md"
+    },
+    {
       "basename": "Rust",
       "path": "backend/Rust.md"
     },
@@ -31,10 +35,6 @@
     {
       "basename": "Go",
       "path": "backend/go/Go.md"
-    },
-    {
-      "basename": "PostgreSQL",
-      "path": "database/PostgreSQL.md"
     },
     {
       "basename": "Redis",

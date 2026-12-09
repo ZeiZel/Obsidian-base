@@ -6,71 +6,17 @@ tags:
   - backend
 ---
 
-## Руководство по PostgreSQL
+## Введение в PostgreSQL
 
-### Глава 1. Введение в PostgreSQL
+### Что такое PostgreSQL. Установка сервера
 
-#### Что такое PostgreSQL. Установка сервера
+PostgreSQL - опенсурсная объектно-реляционная СУБД с транзакциями, ограничениями целостности, расширяемой системой типов, индексами, JSON, полнотекстовым поиском и средствами конкурентной работы. Она работает по клиент-серверной модели: сервер хранит данные и выполняет запросы, а `psql`, pgAdmin и приложения подключаются к нему по сети или через локальный Unix-сокет. 
 
-PostgreSQL — свободная объектно-реляционная СУБД с транзакциями, ограничениями целостности, расширяемой системой типов, индексами, JSON, полнотекстовым поиском и средствами конкурентной работы. Она работает по клиент-серверной модели: сервер хранит данные и выполняет запросы, а `psql`, pgAdmin и приложения подключаются к нему по сети или через локальный Unix-сокет.
-
-Актуальные установочные пакеты публикуются на [официальной странице загрузки](https://www.postgresql.org/download/). Для учебного компьютера достаточно локального сервера и клиента; pgAdmin необязателен.
-
-**Ubuntu/Debian.** Версия в системном репозитории может отставать. Если нужна именно ветка 18, сначала подключают официальный PGDG-репозиторий по инструкции PostgreSQL, затем устанавливают пакет:
-
-```bash
-sudo apt update
-sudo apt install postgresql-18 postgresql-client-18
-sudo systemctl enable --now postgresql
-```
-
-**Fedora/RHEL-подобные системы.** После подключения официального репозитория PGDG устанавливают сервер и инициализируют кластер:
-
-```bash
-sudo dnf install postgresql18-server postgresql18
-sudo /usr/pgsql-18/bin/postgresql-18-setup initdb
-sudo systemctl enable --now postgresql-18
-```
-
-**macOS.** Один из простых вариантов — Homebrew:
+Один из простых вариантов: 
 
 ```bash
 brew install postgresql@18
 brew services start postgresql@18
-```
-
-В Windows удобнее использовать графический установщик EnterpriseDB: он предлагает выбрать компоненты, каталог данных, пароль административной роли, порт и локаль.
-
-
-![Выбор дистрибутива PostgreSQL для Windows](https://metanit.com/sql/postgresql/pics/postgres10.png)
-
-![Запуск установщика PostgreSQL](https://metanit.com/sql/postgresql/pics/postgres1.png)
-
-![Выбор каталога установки PostgreSQL](https://metanit.com/sql/postgresql/pics/postgres2.png)
-
-![Выбор устанавливаемых компонентов PostgreSQL](https://metanit.com/sql/postgresql/pics/postgres3.png)
-
-![Выбор каталога данных PostgreSQL](https://metanit.com/sql/postgresql/pics/postgres4.png)
-
-![Настройка пароля административной роли postgres](https://metanit.com/sql/postgresql/pics/postgres5.png)
-
-![Настройка порта PostgreSQL](https://metanit.com/sql/postgresql/pics/postgres6.png)
-
-![Выбор локали кластера PostgreSQL](https://metanit.com/sql/postgresql/pics/postgres7.png)
-
-![Сводка параметров установки PostgreSQL](https://metanit.com/sql/postgresql/pics/postgres8.png)
-
-![Процесс установки PostgreSQL](https://metanit.com/sql/postgresql/pics/postgres11.png)
-
-![Завершение установки PostgreSQL](https://metanit.com/sql/postgresql/pics/postgres9.png)
-
-Стандартный TCP-порт PostgreSQL — `5432`. Основные параметры находятся в `postgresql.conf`, а правила аутентификации — в `pg_hba.conf`; точное расположение файлов зависит от ОС и способа установки. Узнать используемые сервером пути можно запросами:
-
-```sql
-show config_file;
-show hba_file;
-show data_directory;
-show port;
 ```
 
 Проверка клиента, сервера и готовности подключения:
@@ -86,135 +32,132 @@ show server_version;
 select version();
 ```
 
-Роль `postgres` обладает широкими правами и предназначена для администрирования, а не для повседневной работы приложения. Разделим владельца объектов, роль миграций и runtime-роль. Пароли не передаём в аргументах командной строки: `\password` запросит значение интерактивно и не оставит его в истории shell. Миграции входят как `app_migrator`, затем делают `set role app_owner`; поэтому default privileges, настроенные для `app_owner`, применяются к создаваемым объектам.
+### Графический клиент pgAdmin
 
-```sql
-create role app_owner nologin;
-create role app_migrator login noinherit nosuperuser nocreatedb nocreaterole;
-\password app_migrator
-grant app_owner to app_migrator;
+pgAdmin — графический клиент и средство администрирования PostgreSQL. Он позволяет регистрировать серверы, просматривать базы, схемы и таблицы, выполнять SQL, изучать планы запросов и управлять ролями. 
 
-create role app_runtime login noinherit nosuperuser nocreatedb nocreaterole noreplication;
-\password app_runtime
+Установка: 
 
-create database app_db owner app_owner;
-revoke all on database app_db from public;
-grant connect on database app_db to app_migrator, app_runtime;
+```bash
+curl -fsS https://www.pgadmin.org/static/packages_pgadmin_org.pub | sudo gpg --dearmor -o /usr/share/keyrings/packages-pgadmin-org.gpg
+
+sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/packages-pgadmin-org.gpg] https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/$(lsb_release -cs) pgadmin4 main" > /etc/apt/sources.list.d/pgadmin4.list && apt update'
+
+sudo apt install pgadmin4
 ```
 
-После подключения к `app_db` миграции выполняются с `set role app_owner`, а runtime получает только нужные приложению права:
+#### Настройка 
 
-```sql
-revoke create on schema public from public;
-grant usage on schema public to app_runtime;
-grant select, insert, update, delete on all tables in schema public to app_runtime;
-grant usage, select on all sequences in schema public to app_runtime;
+1. Регистрируем сервер 
 
-alter default privileges for role app_owner in schema public
-grant select, insert, update, delete on tables to app_runtime;
+![](../_png/file-20261209194314832.png)
 
-alter default privileges for role app_owner in schema public
-grant usage, select on sequences to app_runtime;
-```
+2. Далее на вкладке `General` зададим произвольное понятное имя подключения 
 
-Это учебная основа принципа наименьших привилегий. В реальном проекте права часто делят ещё точнее: отдельно для миграций, runtime-приложения и аналитического чтения.
+![](../_png/file-20261209194457618.png)
 
-#### Графический клиент pgAdmin
+3. На вкладке `Connection` для локального сервера укажем: имя `localhost`, порт `5432`, служебную базу `postgres`, username и password (пароль, для простоты, `postgres`, а пользователь дефолтно проставляется по имени пользователя устройства, если устанавливать через homebrew) 
 
-pgAdmin — графический клиент и средство администрирования PostgreSQL. Он позволяет регистрировать серверы, просматривать базы, схемы и таблицы, выполнять SQL, изучать планы запросов и управлять ролями. Это отдельное приложение: установка pgAdmin не означает установку сервера PostgreSQL, и наоборот.
+![](../_png/file-20261209195016966.png)
 
-В Linux pgAdmin устанавливают из [официального репозитория проекта](https://www.pgadmin.org/download/). После запуска локальный сервер регистрируют через `Servers` → `Register` → `Server`.
+#### Управление БД 
 
-![Регистрация сервера в pgAdmin на Ubuntu](https://metanit.com/sql/postgresql/pics/pgadmin12.png)
+После подключения, нам представляется дерево объектов.
 
-На вкладке `General` задаётся произвольное понятное имя подключения.
+В частности, в узле Databases мы можем увидеть все имеющиеся базы данных. По умолчанию здесь есть только одна база данных - postgres.
 
-![Имя подключения в pgAdmin](https://metanit.com/sql/postgresql/pics/pgadmin13.png)
+Также в правой части мы можем увидеть узел Login/Group Roles, который предназначен для управления пользователями и их ролями.
 
-На вкладке `Connection` для локального сервера обычно указывают `localhost`, порт `5432`, служебную базу `postgres` или рабочую базу и имя роли. Пароль вводят в интерфейсе, а не записывают в заметку или команду.
+И третий узел - Tablespaces позволяет управлять местом хранения файлов баз данных.
 
-![Параметры подключения к PostgreSQL в pgAdmin](https://metanit.com/sql/postgresql/pics/pgadmin14.png)
+Внутри базы находятся схемы, а уже внутри схем — таблицы, представления, функции и другие объекты. 
 
-В Windows pgAdmin обычно можно выбрать как компонент графического установщика PostgreSQL.
-
-![Запуск pgAdmin в Windows](https://metanit.com/sql/postgresql/pics/pgadmin1.png)
-
-![Ввод пароля подключения в pgAdmin](https://metanit.com/sql/postgresql/pics/pgadmin3.png)
-
-После подключения дерево объектов показывает базы данных, роли и табличные пространства. Внутри базы находятся схемы, а уже внутри схем — таблицы, представления, функции и другие объекты. Имя `public` — лишь схема по умолчанию, а не сама база данных.
-
-![Дерево баз данных и ролей в pgAdmin](https://metanit.com/sql/postgresql/pics/pgadmin4.png)
+![](../_png/file-20261209195302373.png)
 
 Базу можно создать через контекстное меню `Databases` → `Create` → `Database`.
 
-![Открытие формы создания базы данных в pgAdmin](https://metanit.com/sql/postgresql/pics/pgadmin5.png)
+![](../_png/file-20261209195338312.png)
 
-![Заполнение параметров новой базы данных](https://metanit.com/sql/postgresql/pics/pgadmin6.png)
+![](../_png/file-20261209195357319.png)
 
-![Созданная база данных в дереве pgAdmin](https://metanit.com/sql/postgresql/pics/pgadmin7.png)
+![](../_png/file-20261209195417135.png)
 
-Для повторяемой настройки окружения предпочтительнее хранить DDL в миграциях, а не создавать объекты вручную: так изменения можно проверить, применить на другом стенде и откатить предусмотренным проектом способом.
+### Запросы SQL в pgAdmin
 
-#### Запросы SQL в pgAdmin
+Как правило, работа с базой данных осуществляется с помощью специального языка запросов - SQL. Рассмотрим, как выполнять простейшие SQL-запросы к базе данных в pgAdmin. 
 
-Query Tool выполняет SQL в контексте выбранной базы данных. Перед запуском всегда проверяйте активное подключение: один и тот же запрос в разных базах изменит разные данные.
+Query Tool выполняет SQL в контексте выбранной базы данных. 
 
-![Открытие Query Tool для выбранной базы](https://metanit.com/sql/postgresql/pics/pgadmin8.png)
+![](../_png/file-20261209195934976.png)
 
-Создадим небольшую таблицу и добавим строку. Современный PostgreSQL предлагает `generated ... as identity` вместо исторического псевдотипа `serial`: identity явно связывает генерацию значения со столбцом и лучше выражает намерение схемы.
+Фактически весь код разбивается на две части. Первая часть - инструкция `CREATE TABLE`, которая создает таблицу users с тремя столбцами id, name и age. И вторая часть - инструкция `INSERT`, которая добавляет в таблицу одну строку.
+
+Для выполнения нажимаем F5. 
+
+Это стандартный метод выполнения запросов к БД, которого будем придерживаться и дальше. 
 
 ```sql
-create table users (
-    id bigint generated always as identity primary key,
-    name text not null,
-    age integer check (age >= 0)
+CREATE TABLE users (
+	id SERIAL PRIMARY KEY,
+	name CHARACTER VARYING(30),
+	age INTEGER
 );
 
-insert into users (name, age)
-values ('Tom', 33)
-returning id, name, age;
+INSERT INTO users (name, age) VALUES ('Tom', 23)
 ```
 
-![Создание таблицы и строки через Query Tool](https://metanit.com/sql/postgresql/pics/pgadmin9.png)
+```
+INSERT 0 1 
 
-Таблица создаётся в текущей схеме, обычно `public`. К объекту можно обращаться полным именем `public.users`; это особенно полезно, если в базе несколько схем.
+Query returned successfully in 19 msec. 
+```
 
-![Таблица в схеме public в pgAdmin](https://metanit.com/sql/postgresql/pics/pgadmin10.png)
+![](../_png/file-20261209201001087.png)
 
-Получим только необходимые столбцы:
+Следует отметить, что для каждой таблицы определяется схема. По умолчанию это схема "public". Поэтому чтобы найти таблицу, нам надо обратиться к узлу базы данных, раскрыть его, далее выбрать подузел Schemas, в нем подузел public (название схема), и далее в нем подузел Tables, который представляет все таблицы, ассоциированные со схемой public: 
+
+![](../_png/file-20261209201055146.png)
+
+Далее получим наши столбцы: 
 
 ```sql
 select id, name, age
 from users;
+
+-- более короткий эквивалент: 
+
+SELECT * FROM users
 ```
 
-![Результат SELECT в Data Output pgAdmin](https://metanit.com/sql/postgresql/pics/pgadmin11.png)
+![](../_png/file-20261209201135624.png)
 
-Query Tool выполняет выделенный фрагмент либо весь редактор. Команды DDL и DML можно объединять в явную транзакцию, чтобы либо применить изменения вместе, либо отменить их:
+### Консольный клиент psql
 
-```sql
-begin;
+Консольный клиент `psql` представляет еще один способ взаимодействия с сервером PostgreSQL, которым удобно пользоваться на серверах. 
 
-update users
-set age = age + 1
-where id = 1;
+Подключение к нашей локальной базе: 
 
-rollback;
-```
-
-#### Консольный клиент psql
-
-`psql` — штатный интерактивный клиент PostgreSQL. Он выполняет SQL и собственные метакоманды, начинающиеся с обратной косой черты. Такой клиент удобен для серверов без графической оболочки, диагностики и автоматизируемых сценариев.
-
-![Запуск консольного клиента psql](https://metanit.com/sql/postgresql/pics/psql1.png)
-
-Подключение к локальной базе. Флаг `-W` запрашивает пароль интерактивно; пароль не следует помещать в URI или аргументы процесса. Для автоматизации используют защищённый файл `.pgpass` с правами `0600` либо менеджер секретов.
+- `-W` -  запрашивает пароль интерактивно. Для автоматизации используют защищённый файл `.pgpass` с правами `0600` либо менеджер секретов. 
+- `-d` - название базы 
+- `-h` - хост 
+- `-p` - порт 
+- `-U` - пользователь 
 
 ```bash
-psql -h localhost -p 5432 -U app_runtime -d app_db -W
+psql -d postgres -h localhost -p 5432 -U zeizel -W 
 ```
 
-![Диалог подключения psql](https://metanit.com/sql/postgresql/pics/psql2.png)
+В итоге, после ввода пароля, мы перейдём на консоль для взаимодействия с консолью сервера БД 
+
+```bash
+Password:
+psql (16.16 (Homebrew), server 19.0 (Homebrew))
+WARNING: psql major version 16, server major version 19.
+         Some psql features might not work.
+Type "help" for help.
+
+postgres=#
+```
 
 Полезные метакоманды:
 
@@ -229,46 +172,44 @@ psql -h localhost -p 5432 -U app_runtime -d app_db -W
 \q                 выйти
 ```
 
-SQL завершается точкой с запятой, а метакоманды `psql` — нет:
+Далее заполним SQL команду. Все запросы завершаются точкой с запятой, как в этом примере. Метакоманды `psql` выполняем без неё в конце - этим они и отличаются. 
 
 ```sql
-create database playground;
+create database test2; 
 ```
+
+Подключаемся метакомандой 
 
 ```text
-\c playground
+\c test2
 ```
 
-```sql
-create table users (
-    id bigint generated always as identity primary key,
-    name text not null,
-    age integer
-);
+Далее создадим таблицу командой: 
 
-insert into users (name, age)
-values ('Tom', 33)
-returning id;
+```sql
+create table users (id serial primary key, name character varying(30), age integer);
 ```
 
-![Создание базы и таблицы в psql](https://metanit.com/sql/postgresql/pics/psql3.png)
+Добавляем данные в таблицу: 
 
 ```sql
-select id, name, age
-from users;
+insert into users (name, age) values ('Tom', 23);
+```
+
+Получаем данные: 
+
+```sql
+select * from users;
 ```
 
 ![Добавление и чтение данных в psql](https://metanit.com/sql/postgresql/pics/psql4.png)
 
-Для файлов со скриптами применяют `psql -f migration.sql`, а внутри интерактивной сессии — `\i migration.sql`. Для CI полезен режим остановки при первой ошибке:
 
-```bash
-psql -X -v ON_ERROR_STOP=1 -d app_db -f migration.sql
-```
 
-### Глава 2. Определение структуры данных
+---
+## Определение структуры данных
 
-#### Создание и удаление базы данных
+### Создание и удаление базы данных
 
 База данных в PostgreSQL — изолированное пространство объектов внутри одного кластера сервера. Соединение всегда открывается с конкретной базой; обычный SQL-запрос не обращается к таблице другой базы напрямую.
 
