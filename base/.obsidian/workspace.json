@@ -431,8 +431,7 @@
               "title": "Saved Queries"
             }
           }
-        ],
-        "currentTab": 9
+        ]
       },
       {
         "id": "2df1decc2eef0b0b",
@@ -455,7 +454,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "backend/Rust.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -492,8 +490,9 @@
       "vault-caretaker:Open problems": false
     }
   },
-  "active": "a65db492f0042d2d",
+  "active": "6fa2dae8cc23e1d8",
   "lastOpenFiles": [
+    "backend/Rust.md",
     "_png/pg-design-size.png",
     "_png/pg-design-error-buyer.png",
     "_png/pg-design-leak.png",
@@ -504,9 +503,7 @@
     "_png/pg-design-period.png",
     "_png/pg-design-price.png",
     "_png/pg-design-error-line.png",
-    "_png/pg-design-join.png",
     "database/PostgreSQL.md",
-    "backend/Rust.md",
     "cs/C.md",
     "edge/TypeScript/TypeScript.md",
     "backend/examples/tasks-api/README.md",
