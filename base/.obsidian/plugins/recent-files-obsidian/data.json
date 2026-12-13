@@ -1,12 +1,12 @@
 {
   "recentFiles": [
     {
-      "basename": "PostgreSQL",
-      "path": "database/PostgreSQL.md"
-    },
-    {
       "basename": "Rust",
       "path": "backend/Rust.md"
+    },
+    {
+      "basename": "PostgreSQL",
+      "path": "database/PostgreSQL.md"
     },
     {
       "basename": "C",

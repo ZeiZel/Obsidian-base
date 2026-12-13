@@ -56,6 +56,30 @@
             }
           },
           {
+            "id": "53669df53e025fd3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "database/PostgreSQL.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "PostgreSQL"
+            }
+          },
+          {
             "id": "d104cce85737b65b",
             "type": "leaf",
             "state": {
@@ -125,30 +149,6 @@
               },
               "icon": "lucide-file",
               "title": "Go"
-            }
-          },
-          {
-            "id": "53669df53e025fd3",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "database/PostgreSQL.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "PostgreSQL"
             }
           },
           {
@@ -224,7 +224,7 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -415,13 +415,24 @@
             "id": "bf8e6367a982bdb4",
             "type": "leaf",
             "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          },
+          {
+            "id": "ac6eece95026e79c",
+            "type": "leaf",
+            "state": {
               "type": "Saved Queries View",
               "state": {},
               "icon": "feather-mouse-pointer",
               "title": "Saved Queries"
             }
           }
-        ]
+        ],
+        "currentTab": 9
       },
       {
         "id": "2df1decc2eef0b0b",
@@ -444,7 +455,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "database/PostgreSQL.md",
+                "file": "backend/Rust.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -481,19 +492,20 @@
       "vault-caretaker:Open problems": false
     }
   },
-  "active": "53669df53e025fd3",
+  "active": "a65db492f0042d2d",
   "lastOpenFiles": [
-    "_png/file-20261209201135624.png",
-    "_png/file-20261209201055146.png",
-    "_png/file-20261209201001087.png",
-    "_png/file-20261209195934976.png",
-    "_png/file-20261209195417135.png",
-    "_png/file-20261209195357319.png",
-    "_png/file-20261209195338312.png",
-    "_png/file-20261209195302373.png",
-    "_png/file-20261209195016966.png",
-    "_png/file-20261209194624529.png",
-    "_png/file-20261209194457618.png",
+    "_png/pg-design-size.png",
+    "_png/pg-design-error-buyer.png",
+    "_png/pg-design-leak.png",
+    "_png/pg-design-total.png",
+    "_png/pg-design-pairs.png",
+    "_png/pg-design-index.png",
+    "_png/pg-design-tree.png",
+    "_png/pg-design-period.png",
+    "_png/pg-design-price.png",
+    "_png/pg-design-error-line.png",
+    "_png/pg-design-join.png",
+    "database/PostgreSQL.md",
     "backend/Rust.md",
     "cs/C.md",
     "edge/TypeScript/TypeScript.md",
@@ -513,7 +525,6 @@
     "agile/Teamlead.md",
     "backend/go/Selfgo.md",
     "backend/go/Go.md",
-    "database/PostgreSQL.md",
     "database/Redis.md",
     "backend/Ruby.md",
     "backend/Kafka.md",
