@@ -1,16 +1,24 @@
 {
   "recentFiles": [
     {
+      "basename": "Go",
+      "path": "backend/go/Go.md"
+    },
+    {
+      "basename": "Kafka",
+      "path": "backend/Kafka.md"
+    },
+    {
+      "basename": "C",
+      "path": "cs/C.md"
+    },
+    {
       "basename": "Rust",
       "path": "backend/Rust.md"
     },
     {
       "basename": "PostgreSQL",
       "path": "database/PostgreSQL.md"
-    },
-    {
-      "basename": "C",
-      "path": "cs/C.md"
     },
     {
       "basename": "TypeScript",
@@ -29,24 +37,12 @@
       "path": "agile/Teamlead.md"
     },
     {
-      "basename": "Selfgo",
-      "path": "backend/go/Selfgo.md"
-    },
-    {
-      "basename": "Go",
-      "path": "backend/go/Go.md"
-    },
-    {
       "basename": "Redis",
       "path": "database/Redis.md"
     },
     {
       "basename": "Ruby",
       "path": "backend/Ruby.md"
-    },
-    {
-      "basename": "Kafka",
-      "path": "backend/Kafka.md"
     },
     {
       "basename": "System Design",

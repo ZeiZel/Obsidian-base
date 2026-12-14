@@ -109,30 +109,6 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "backend/go/Selfgo.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "Selfgo"
-            }
-          },
-          {
-            "id": "5ddd733040774dd0",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
                 "file": "backend/go/Go.md",
                 "mode": "source",
                 "source": false,
@@ -157,7 +133,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "database/Redis.md",
+                "file": "backend/go/Go.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -172,7 +148,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Redis"
+              "title": "Go"
             }
           },
           {
@@ -224,7 +200,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -425,6 +401,16 @@
             "id": "ac6eece95026e79c",
             "type": "leaf",
             "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          },
+          {
+            "id": "77de25144dd414ea",
+            "type": "leaf",
+            "state": {
               "type": "Saved Queries View",
               "state": {},
               "icon": "feather-mouse-pointer",
@@ -454,6 +440,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "backend/go/Go.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -490,9 +477,14 @@
       "vault-caretaker:Open problems": false
     }
   },
-  "active": "6fa2dae8cc23e1d8",
+  "active": "d6d8dd4d5364ba33",
   "lastOpenFiles": [
+    "backend/go/Go.md",
+    "backend/Kafka.md",
+    "cs/C.md",
     "backend/Rust.md",
+    "database/PostgreSQL.md",
+    "backend/go/Go.md",
     "_png/pg-design-size.png",
     "_png/pg-design-error-buyer.png",
     "_png/pg-design-leak.png",
@@ -503,8 +495,6 @@
     "_png/pg-design-period.png",
     "_png/pg-design-price.png",
     "_png/pg-design-error-line.png",
-    "database/PostgreSQL.md",
-    "cs/C.md",
     "edge/TypeScript/TypeScript.md",
     "backend/examples/tasks-api/README.md",
     "backend/examples/tasks-api/tests/postgres.rs",
@@ -520,11 +510,8 @@
     "agile/Teamlead Balun Courses.md",
     "agile/agile.md",
     "agile/Teamlead.md",
-    "backend/go/Selfgo.md",
-    "backend/go/Go.md",
     "database/Redis.md",
     "backend/Ruby.md",
-    "backend/Kafka.md",
     "architecture/System Design/System Design.md",
     "concepts/gRPC.md",
     "backend/PHP/PHP.md",
