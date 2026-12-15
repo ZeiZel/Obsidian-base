@@ -1,52 +1,92 @@
 {
   "recentFiles": [
     {
-      "basename": "Go",
-      "path": "backend/go/Go.md"
-    },
-    {
-      "basename": "Kafka",
-      "path": "backend/Kafka.md"
-    },
-    {
-      "basename": "C",
-      "path": "cs/C.md"
+      "basename": "PostgreSQL",
+      "path": "database/PostgreSQL.md"
     },
     {
       "basename": "Rust",
       "path": "backend/Rust.md"
     },
     {
-      "basename": "PostgreSQL",
-      "path": "database/PostgreSQL.md"
+      "basename": "Redis",
+      "path": "database/Redis.md"
     },
     {
-      "basename": "TypeScript",
-      "path": "edge/TypeScript/TypeScript.md"
+      "basename": "Kafka",
+      "path": "backend/Kafka.md"
     },
     {
       "basename": "Teamlead Balun Courses",
       "path": "agile/Teamlead Balun Courses.md"
     },
     {
-      "basename": "agile",
-      "path": "agile/agile.md"
-    },
-    {
-      "basename": "Teamlead",
-      "path": "agile/Teamlead.md"
-    },
-    {
-      "basename": "Redis",
-      "path": "database/Redis.md"
+      "basename": "System Design",
+      "path": "architecture/System Design/System Design.md"
     },
     {
       "basename": "Ruby",
       "path": "backend/Ruby.md"
     },
     {
-      "basename": "System Design",
-      "path": "architecture/System Design/System Design.md"
+      "basename": "react-native",
+      "path": "mobile/react-native/react-native.md"
+    },
+    {
+      "basename": "index",
+      "path": "index.md"
+    },
+    {
+      "basename": "SQLite",
+      "path": "database/SQLite.md"
+    },
+    {
+      "basename": "C",
+      "path": "cs/C.md"
+    },
+    {
+      "basename": "Go",
+      "path": "backend/go/Go.md"
+    },
+    {
+      "basename": "electron",
+      "path": "desktop/electron/electron.md"
+    },
+    {
+      "basename": "Тестирование JavaScript",
+      "path": "testing/Тестирование JavaScript.md"
+    },
+    {
+      "basename": "Prisma ORM",
+      "path": "database/Prisma ORM.md"
+    },
+    {
+      "basename": "Mongo DB",
+      "path": "database/Mongo DB.md"
+    },
+    {
+      "basename": "Python",
+      "path": "backend/Python.md"
+    },
+    {
+      "basename": "ДЗ",
+      "path": "architecture/System Design/ДЗ.md"
+    },
+    {
+      "basename": "Безопасность",
+      "path": "architecture/System Design/Безопасность.md"
+    },
+    {
+      "basename": "agile",
+      "path": "agile/agile.md"
+    },
+    {
+      "basename": "TypeScript",
+      "path": "edge/TypeScript/TypeScript.md"
+    },
+    {
+      "basename": "Teamlead",
+      "path": "agile/Teamlead.md"
     },
     {
       "basename": "gRPC",
@@ -93,16 +133,8 @@
       "path": "Excalidraw/google_drive.excalidraw.md"
     },
     {
-      "basename": "react-native",
-      "path": "mobile/react-native/react-native.md"
-    },
-    {
       "basename": "Kubernetes + Helm",
       "path": "devops/kubernetes/Kubernetes + Helm.md"
-    },
-    {
-      "basename": "Untitled",
-      "path": "Untitled.md"
     },
     {
       "basename": "yandex_taxi.excalidraw",
@@ -129,10 +161,6 @@
       "path": "concepts/Client-server architecture.md"
     },
     {
-      "basename": "Python",
-      "path": "backend/Python.md"
-    },
-    {
       "basename": "terminal",
       "path": "tools/terminal.md"
     },
@@ -143,58 +171,6 @@
     {
       "basename": "database",
       "path": "database/database.md"
-    },
-    {
-      "basename": "ZSH",
-      "path": "tools/ZSH.md"
-    },
-    {
-      "basename": "TMUX",
-      "path": "tools/TMUX.md"
-    },
-    {
-      "basename": "vocabularity - голосовой тренинг",
-      "path": "soft/vocabularity - голосовой тренинг.md"
-    },
-    {
-      "basename": "SQLite",
-      "path": "database/SQLite.md"
-    },
-    {
-      "basename": "Prisma ORM",
-      "path": "database/Prisma ORM.md"
-    },
-    {
-      "basename": "Kubernetes Entities",
-      "path": "devops/kubernetes/Kubernetes Entities.md"
-    },
-    {
-      "basename": "SEO",
-      "path": "frontend/SEO.md"
-    },
-    {
-      "basename": "metrics",
-      "path": "agile/metrics.md"
-    },
-    {
-      "basename": "DISC",
-      "path": "agile/DISC.md"
-    },
-    {
-      "basename": "whatsapp.excalidraw",
-      "path": "Excalidraw/whatsapp.excalidraw.md"
-    },
-    {
-      "basename": "css-presets",
-      "path": "frontend/tips-n-tricks/css-presets.md"
-    },
-    {
-      "basename": "css-features",
-      "path": "frontend/tips-n-tricks/css-features.md"
-    },
-    {
-      "basename": "react-best-practices",
-      "path": "frontend/tips-n-tricks/react-best-practices.md"
     }
   ],
   "omittedPaths": [],

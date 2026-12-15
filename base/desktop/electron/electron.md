@@ -6,8 +6,6 @@ tags:
   - typescript
 ---
 
-# Electron - Полное руководство
-
 Electron - это фреймворк для создания кроссплатформенных десктопных приложений с использованием веб-технологий. Он объединяет Chromium для рендеринга интерфейса и Node.js для доступа к системным API. На нём построены VSCode, Slack, Discord, Notion, Figma Desktop и Obsidian.
 
 Актуальная версия - Electron 39 (Chromium 142, Node.js 22.20, V8 14.2). Новая мажорная версия выходит каждые 8 недель вместе с релизом Chromium.
@@ -1172,32 +1170,3 @@ const win = new BrowserWindow({ show: false });
 win.loadFile('index.html');
 win.once('ready-to-show', () => win.show());
 ```
-
----
-
-## Полезные библиотеки
-
-| Библиотека | Назначение |
-|------------|-----------|
-| electron-store | Хранение настроек (JSON, автосохранение, миграции) |
-| electron-updater | Автообновления (GitHub, S3, generic server) |
-| electron-log | Логирование с ротацией файлов |
-| electron-is-dev | Определение режима разработки |
-| electron-context-menu | Контекстное меню для рендерера |
-| electron-dl | Скачивание файлов с прогрессом |
-| electron-unhandled | Глобальная обработка необработанных ошибок |
-
----
-
-## Чеклист безопасности
-
-- [ ] `contextIsolation: true` включён
-- [ ] `nodeIntegration: false` установлен
-- [ ] `sandbox: true` включён для всех окон
-- [ ] Preload экспонирует только конкретные операции, не общие механизмы
-- [ ] Content Security Policy настроен в HTML
-- [ ] `webSecurity: true` не отключён
-- [ ] Пользовательский ввод валидируется в Main Process
-- [ ] `shell.openExternal()` проверяет URL перед открытием
-- [ ] Загрузка удалённого контента происходит только с доверенных источников
-- [ ] Регулярное обновление Electron до последней стабильной версии

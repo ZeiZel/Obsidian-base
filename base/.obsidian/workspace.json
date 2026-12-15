@@ -32,6 +32,30 @@
             }
           },
           {
+            "id": "1fde450b1e274568",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "database/Redis.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "Redis"
+            }
+          },
+          {
             "id": "a65db492f0042d2d",
             "type": "leaf",
             "state": {
@@ -104,30 +128,6 @@
             }
           },
           {
-            "id": "d79f70cebf5afb94",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "backend/go/Go.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "Go"
-            }
-          },
-          {
             "id": "d6d8dd4d5364ba33",
             "type": "leaf",
             "state": {
@@ -176,7 +176,55 @@
             }
           },
           {
-            "id": "1917dbbda9cb01bb",
+            "id": "b947d390a955704c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "database/SQLite.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "SQLite"
+            }
+          },
+          {
+            "id": "2227c6372fdb6d71",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "architecture/System Design/System Design.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "System Design"
+            }
+          },
+          {
+            "id": "fa6c33b97edf6ff2",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -200,7 +248,7 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -358,57 +406,7 @@
             }
           },
           {
-            "id": "727e03bb5c2b58c6",
-            "type": "leaf",
-            "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
-            }
-          },
-          {
-            "id": "9f4b6ebb57a926f1",
-            "type": "leaf",
-            "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
-            }
-          },
-          {
-            "id": "8f7e634800cb2398",
-            "type": "leaf",
-            "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
-            }
-          },
-          {
-            "id": "bf8e6367a982bdb4",
-            "type": "leaf",
-            "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
-            }
-          },
-          {
-            "id": "ac6eece95026e79c",
-            "type": "leaf",
-            "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
-            }
-          },
-          {
-            "id": "77de25144dd414ea",
+            "id": "eb8ec4dd88a7c321",
             "type": "leaf",
             "state": {
               "type": "Saved Queries View",
@@ -440,7 +438,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "backend/go/Go.md",
+                "file": "database/PostgreSQL.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -477,14 +475,34 @@
       "vault-caretaker:Open problems": false
     }
   },
-  "active": "d6d8dd4d5364ba33",
+  "active": "53669df53e025fd3",
   "lastOpenFiles": [
-    "backend/go/Go.md",
-    "backend/Kafka.md",
-    "cs/C.md",
-    "backend/Rust.md",
     "database/PostgreSQL.md",
-    "backend/go/Go.md",
+    "backend/Rust.md",
+    "database/Redis.md",
+    "backend/Kafka.md",
+    "agile/Teamlead Balun Courses.md",
+    "architecture/System Design/System Design.md",
+    "backend/Ruby.md",
+    "interview/web.md",
+    "interview/system-design.md",
+    "interview/react.md",
+    "interview/javascript.md",
+    "mobile/react-native/react-native.md",
+    "mobile/mobile.md",
+    "obsidian/_lessons/Obsidian UI.md",
+    "obsidian/_lessons/Как написать свой плагин.md",
+    "obsidian/_lessons/Плагины.md",
+    "obsidian/_lessons/Синхронизация с облаком или git-ом.md",
+    "obsidian/_lessons/Синтаксис MarkDown.md",
+    "obsidian/_lessons/Фичи и хоткеи.md",
+    "obsidian/Obsidian.md",
+    "index.md",
+    "RoadMap/RoadMap.md",
+    "leadership.md",
+    "Untitled.md",
+    "database/SQLite.md",
+    "cs/C.md",
     "_png/pg-design-size.png",
     "_png/pg-design-error-buyer.png",
     "_png/pg-design-leak.png",
@@ -495,8 +513,6 @@
     "_png/pg-design-period.png",
     "_png/pg-design-price.png",
     "_png/pg-design-error-line.png",
-    "edge/TypeScript/TypeScript.md",
-    "backend/examples/tasks-api/README.md",
     "backend/examples/tasks-api/tests/postgres.rs",
     "backend/examples/tasks-api/tests",
     "backend/examples/tasks-api/Cargo.lock",
@@ -507,23 +523,6 @@
     "backend/examples/tasks-api/src/tasks/application/repository.rs",
     "backend/examples/tasks-api/src/tasks/application/mod.rs",
     "backend/examples/tasks-api/src/tasks/infrastructure/repository.rs",
-    "agile/Teamlead Balun Courses.md",
-    "agile/agile.md",
-    "agile/Teamlead.md",
-    "database/Redis.md",
-    "backend/Ruby.md",
-    "architecture/System Design/System Design.md",
-    "concepts/gRPC.md",
-    "backend/PHP/PHP.md",
-    "backend/PHP/YII2.md",
-    "backend/serverless.md",
-    "backend/REST/REST.md",
-    "backend/REST/BFF.md",
-    "backend/backend.md",
-    "ai/AI.md",
-    "backend/Microservices/Микросервисы.md",
-    "cs/Алгоритмы и Структуры даных.md",
-    "devops/NGINX.md",
     "database/_canvas/inner-join.canvas",
     "database/_canvas/left-join.canvas",
     "database/_canvas/ecommerce-schema.canvas",
