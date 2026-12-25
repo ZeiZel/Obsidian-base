@@ -1,6 +1,4 @@
 [
-  "table-editor-obsidian",
-  "consistent-attachments-and-links",
   "obsidian-git",
   "obsidian-languagetool-plugin",
   "various-complements",
@@ -9,22 +7,15 @@
   "note-refactor-obsidian",
   "obsidian-admonition",
   "callout-manager",
-  "recent-files-obsidian",
   "tag-wrangler",
-  "obsidian-icon-folder",
-  "obsidian-linter",
   "obsidian-outliner",
-  "advanced-cursors",
-  "obsidian-emoji-toolbar",
   "obsidian-excalidraw-plugin",
-  "obsidian-tasks-plugin",
-  "obsidian-kanban",
-  "dataview",
   "templater-obsidian",
   "obsidian-list-callouts",
   "obsidian-hover-editor",
   "vertical-tabs",
   "obsidian-custom-attachment-location",
   "advanced-rename-and-delete-handler",
-  "vault-caretaker"
+  "vault-caretaker",
+  "recent-files-obsidian"
 ]

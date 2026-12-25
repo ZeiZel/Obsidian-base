@@ -62,9 +62,11 @@
               "type": "markdown",
               "state": {
                 "file": "backend/Rust.md",
-                "mode": "source",
+                "mode": "preview",
                 "source": false,
-                "backlinks": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
                 "backlinkOpts": {
                   "collapseAll": false,
                   "extraContext": false,
@@ -208,7 +210,9 @@
                 "file": "architecture/System Design/System Design.md",
                 "mode": "source",
                 "source": false,
-                "backlinks": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
                 "backlinkOpts": {
                   "collapseAll": false,
                   "extraContext": false,
@@ -232,7 +236,9 @@
                 "file": "agile/Teamlead Balun Courses.md",
                 "mode": "source",
                 "source": false,
-                "backlinks": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null,
                 "backlinkOpts": {
                   "collapseAll": false,
                   "extraContext": false,
@@ -248,7 +254,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -262,8 +268,9 @@
         "type": "tabs",
         "children": [
           {
-            "id": "2666a47be2af937a",
+            "id": "db57e2b154de0da0",
             "type": "leaf",
+            "pinned": true,
             "state": {
               "type": "file-explorer",
               "state": {
@@ -272,18 +279,9 @@
                 "showSearch": false,
                 "searchQuery": ""
               },
+              "pinned": true,
               "icon": "lucide-folder-closed",
               "title": "Files"
-            }
-          },
-          {
-            "id": "d29b4086a66c80f5",
-            "type": "leaf",
-            "state": {
-              "type": "recent-files",
-              "state": {},
-              "icon": "clock",
-              "title": "Recent files"
             }
           },
           {
@@ -314,6 +312,16 @@
               },
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
+            }
+          },
+          {
+            "id": "4cfcfec793a41aea",
+            "type": "leaf",
+            "state": {
+              "type": "recent-files",
+              "state": {},
+              "icon": "clock",
+              "title": "Recent files"
             }
           }
         ]
@@ -404,16 +412,6 @@
               "icon": "lucide-archive",
               "title": "All properties"
             }
-          },
-          {
-            "id": "eb8ec4dd88a7c321",
-            "type": "leaf",
-            "state": {
-              "type": "Saved Queries View",
-              "state": {},
-              "icon": "feather-mouse-pointer",
-              "title": "Saved Queries"
-            }
           }
         ]
       },
@@ -438,7 +436,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "database/PostgreSQL.md",
+                "file": "backend/Rust.md",
                 "followCursor": true,
                 "showSearch": true,
                 "searchQuery": ""
@@ -466,23 +464,21 @@
       "workspaces:Manage workspace layouts": false,
       "audio-recorder:Start/stop recording": false,
       "zk-prefixer:Create new unique note": false,
-      "table-editor-obsidian:Advanced Tables Toolbar": false,
       "obsidian-git:Open Git source control": false,
       "callout-manager:Insert Callout": false,
       "obsidian-excalidraw-plugin:New drawing": false,
-      "obsidian-kanban:Create new board": false,
-      "templater-obsidian:Templater": false,
-      "vault-caretaker:Open problems": false
+      "templater-obsidian:Templater": false
     }
   },
-  "active": "53669df53e025fd3",
+  "active": "a65db492f0042d2d",
   "lastOpenFiles": [
-    "database/PostgreSQL.md",
+    "architecture/System Design/System Design.md",
+    "agile/Teamlead Balun Courses.md",
     "backend/Rust.md",
+    "Tags",
+    "database/PostgreSQL.md",
     "database/Redis.md",
     "backend/Kafka.md",
-    "agile/Teamlead Balun Courses.md",
-    "architecture/System Design/System Design.md",
     "backend/Ruby.md",
     "interview/web.md",
     "interview/system-design.md",
@@ -502,7 +498,6 @@
     "leadership.md",
     "Untitled.md",
     "database/SQLite.md",
-    "cs/C.md",
     "_png/pg-design-size.png",
     "_png/pg-design-error-buyer.png",
     "_png/pg-design-leak.png",
@@ -522,7 +517,6 @@
     "backend/examples/tasks-api/src/tasks/application/service.rs",
     "backend/examples/tasks-api/src/tasks/application/repository.rs",
     "backend/examples/tasks-api/src/tasks/application/mod.rs",
-    "backend/examples/tasks-api/src/tasks/infrastructure/repository.rs",
     "database/_canvas/inner-join.canvas",
     "database/_canvas/left-join.canvas",
     "database/_canvas/ecommerce-schema.canvas",

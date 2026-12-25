@@ -13,7 +13,7 @@ var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
 };
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __defNormalProp = (obj, key2, value) => key2 in obj ? __defProp(obj, key2, { enumerable: true, configurable: true, writable: true, value }) : obj[key2] = value;
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
@@ -23,9 +23,9 @@ var __export = (target, all) => {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    for (let key2 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key2) && key2 !== except)
+        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
   }
   return to;
 };
@@ -38,12 +38,20 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+var __publicField = (obj, key2, value) => __defNormalProp(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value);
 var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
 var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
 var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
+var __privateWrapper = (obj, member, setter, getter) => ({
+  set _(value) {
+    __privateSet(obj, member, value, setter);
+  },
+  get _() {
+    return __privateGet(obj, member, getter);
+  }
+});
 
 // node_modules/.pnpm/prettify-pinyin@0.1.5/node_modules/prettify-pinyin/index.js
 var require_prettify_pinyin = __commonJS({
@@ -99,9 +107,9 @@ var require_trie = __commonJS({
       constructor() {
         this.content = {};
       }
-      getKeyObject(key, create = false) {
-        key = key.toString();
-        let chars = key === "" ? [key] : Array.from(key);
+      getKeyObject(key2, create = false) {
+        key2 = key2.toString();
+        let chars = key2 === "" ? [key2] : Array.from(key2);
         let obj = this.content;
         for (let char of chars) {
           if (obj[char] == null) {
@@ -112,24 +120,24 @@ var require_trie = __commonJS({
         }
         return obj;
       }
-      get(key) {
-        let obj = this.getKeyObject(key);
+      get(key2) {
+        let obj = this.getKeyObject(key2);
         return obj.values || [];
       }
-      getPrefix(key) {
-        let inner = (key2, obj = null) => {
-          if (obj == null) obj = this.getKeyObject(key2);
+      getPrefix(key2) {
+        let inner = (key3, obj = null) => {
+          if (obj == null) obj = this.getKeyObject(key3);
           let result = obj.values ? [...obj.values] : [];
           for (let char in obj) {
             if (char === "values" || obj[char] == null) continue;
-            result.push(...inner(key2 + char, obj[char]));
+            result.push(...inner(key3 + char, obj[char]));
           }
           return result;
         };
-        return inner(key);
+        return inner(key2);
       }
-      push(key, value) {
-        let obj = this.getKeyObject(key, true);
+      push(key2, value) {
+        let obj = this.getKeyObject(key2, true);
         if (obj.values == null) obj.values = [];
         if (!obj.values.includes(value)) obj.values.push(value);
         return this;
@@ -208,7 +216,7 @@ var require_main = __commonJS({
     exports.load = function(contents) {
       let dictionary = new Cedict();
       dictionary.load(contents);
-      return function tokenize(text2) {
+      return function tokenize2(text2) {
         text2 = Array.from(text2.replace(/\r/g, ""));
         let result = [];
         let i = 0;
@@ -297,7 +305,7 @@ __export(main_exports, {
   default: () => VariousComponents
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian9 = require("obsidian");
+var import_obsidian10 = require("obsidian");
 
 // node_modules/.pnpm/ts-deepmerge@8.0.0/node_modules/ts-deepmerge/esm/index.js
 var isObject = (obj) => {
@@ -328,18 +336,18 @@ var merge = (...objects) => objects.reduce((result, current) => {
   if (Array.isArray(current)) {
     throw new TypeError("Arguments provided to ts-deepmerge must be objects, not arrays.");
   }
-  Object.keys(current).forEach((key) => {
-    if (UNSAFE_KEYS.has(key)) {
+  Object.keys(current).forEach((key2) => {
+    if (UNSAFE_KEYS.has(key2)) {
       return;
     }
-    if (Array.isArray(result[key]) && Array.isArray(current[key])) {
-      result[key] = merge.options.mergeArrays ? merge.options.uniqueArrayItems ? Array.from(new Set(result[key].concat(current[key]))) : [...result[key], ...current[key]] : current[key];
-    } else if (isObject(result[key]) && isObject(current[key])) {
-      result[key] = merge(result[key], current[key]);
-    } else if (!isObject(result[key]) && isObject(current[key])) {
-      result[key] = merge(current[key], void 0);
+    if (Array.isArray(result[key2]) && Array.isArray(current[key2])) {
+      result[key2] = merge.options.mergeArrays ? merge.options.uniqueArrayItems ? Array.from(new Set(result[key2].concat(current[key2]))) : [...result[key2], ...current[key2]] : current[key2];
+    } else if (isObject(result[key2]) && isObject(current[key2])) {
+      result[key2] = merge(result[key2], current[key2]);
+    } else if (!isObject(result[key2]) && isObject(current[key2])) {
+      result[key2] = merge(current[key2], void 0);
     } else {
-      result[key] = current[key] === void 0 ? merge.options.allowUndefinedOverrides ? current[key] : result[key] : current[key];
+      result[key2] = current[key2] === void 0 ? merge.options.allowUndefinedOverrides ? current[key2] : result[key2] : current[key2];
     }
   });
   return result;
@@ -385,7 +393,7 @@ function uniqBy(values, fn) {
 }
 function uniqWith(arr, fn) {
   return arr.filter(
-    (element2, index) => arr.findIndex((step) => fn(element2, step)) === index
+    (element2, index2) => arr.findIndex((step) => fn(element2, step)) === index2
   );
 }
 function hasSameElement(arr1, arr2) {
@@ -658,8 +666,8 @@ function removeFromPattern(pattern, removeChars) {
 }
 function normalizeAccentsDiacritics(text2) {
   return text2.replace(/[^\u0000-\u007E]/g, (x) => {
-    var _a2;
-    return (_a2 = diacritics_map_default[x]) != null ? _a2 : x;
+    var _a5;
+    return (_a5 = diacritics_map_default[x]) != null ? _a5 : x;
   });
 }
 function synonymAliases(value, option) {
@@ -828,8 +836,8 @@ function isEOTinCodeBlock(text2) {
   return inCodeBlock;
 }
 function isInsideInlineCode(lineUntilCursor) {
-  var _a2, _b;
-  const backquotes = (_b = (_a2 = lineUntilCursor.match(/`/g)) == null ? void 0 : _a2.length) != null ? _b : 0;
+  var _a5, _b2;
+  const backquotes = (_b2 = (_a5 = lineUntilCursor.match(/`/g)) == null ? void 0 : _a5.length) != null ? _b2 : 0;
   return backquotes % 2 === 1;
 }
 
@@ -850,28 +858,28 @@ var AppHelper = class {
   async loadJson(path2) {
     return JSON.parse(await this.loadFile(path2));
   }
-  async saveJson(path2, data, space2) {
+  async saveJson(path2, data, space) {
     await this.unsafeApp.vault.adapter.write(
       path2,
-      JSON.stringify(data, null, space2)
+      JSON.stringify(data, null, space)
     );
   }
   equalsAsEditorPosition(one, other) {
     return one.line === other.line && one.ch === other.ch;
   }
   getAliases(file) {
-    var _a2, _b;
-    return (_b = (0, import_obsidian.parseFrontMatterAliases)(
-      (_a2 = this.unsafeApp.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter
-    )) != null ? _b : [];
+    var _a5, _b2;
+    return (_b2 = (0, import_obsidian.parseFrontMatterAliases)(
+      (_a5 = this.unsafeApp.metadataCache.getFileCache(file)) == null ? void 0 : _a5.frontmatter
+    )) != null ? _b2 : [];
   }
   getFrontMatter(file) {
-    var _a2, _b, _c, _d;
-    const frontMatter = (_a2 = this.unsafeApp.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
+    var _a5, _b2, _c2, _d;
+    const frontMatter = (_a5 = this.unsafeApp.metadataCache.getFileCache(file)) == null ? void 0 : _a5.frontmatter;
     if (!frontMatter) {
       return void 0;
     }
-    const tags = (_c = (_b = (0, import_obsidian.parseFrontMatterTags)(frontMatter)) == null ? void 0 : _b.map((x) => x.slice(1))) != null ? _c : [];
+    const tags = (_c2 = (_b2 = (0, import_obsidian.parseFrontMatterTags)(frontMatter)) == null ? void 0 : _b2.map((x) => x.slice(1))) != null ? _c2 : [];
     const aliases = (_d = (0, import_obsidian.parseFrontMatterAliases)(frontMatter)) != null ? _d : [];
     const { position, ...rest } = frontMatter;
     return {
@@ -888,17 +896,17 @@ var AppHelper = class {
     };
   }
   getTagsProperty(file) {
-    var _a2, _b, _c;
-    const frontMatter = (_a2 = this.unsafeApp.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
+    var _a5, _b2, _c2;
+    const frontMatter = (_a5 = this.unsafeApp.metadataCache.getFileCache(file)) == null ? void 0 : _a5.frontmatter;
     if (!frontMatter) {
       return [];
     }
-    return (_c = (_b = (0, import_obsidian.parseFrontMatterTags)(frontMatter)) == null ? void 0 : _b.map((x) => x.slice(1))) != null ? _c : [];
+    return (_c2 = (_b2 = (0, import_obsidian.parseFrontMatterTags)(frontMatter)) == null ? void 0 : _b2.map((x) => x.slice(1))) != null ? _c2 : [];
   }
-  getBoolFrontMatter(file, key) {
-    var _a2, _b;
+  getBoolFrontMatter(file, key2) {
+    var _a5, _b2;
     return Boolean(
-      (_b = (_a2 = this.unsafeApp.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter) == null ? void 0 : _b[key]
+      (_b2 = (_a5 = this.unsafeApp.metadataCache.getFileCache(file)) == null ? void 0 : _a5.frontmatter) == null ? void 0 : _b2[key2]
     );
   }
   getMarkdownViewInActiveLeaf() {
@@ -911,28 +919,28 @@ var AppHelper = class {
     return this.unsafeApp.workspace.getActiveFile();
   }
   isActiveFile(file) {
-    var _a2;
-    return ((_a2 = this.getActiveFile()) == null ? void 0 : _a2.path) === file.path;
+    var _a5;
+    return ((_a5 = this.getActiveFile()) == null ? void 0 : _a5.path) === file.path;
   }
   getPreviousFile() {
-    var _a2;
-    const fName = (_a2 = this.unsafeApp.workspace.getLastOpenFiles()) == null ? void 0 : _a2[1];
+    var _a5;
+    const fName = (_a5 = this.unsafeApp.workspace.getLastOpenFiles()) == null ? void 0 : _a5[1];
     if (!fName) {
       return null;
     }
     return this.getMarkdownFileByPath(fName);
   }
   getCurrentDirname() {
-    var _a2, _b, _c;
-    return (_c = (_b = (_a2 = this.getActiveFile()) == null ? void 0 : _a2.parent) == null ? void 0 : _b.path) != null ? _c : null;
+    var _a5, _b2, _c2;
+    return (_c2 = (_b2 = (_a5 = this.getActiveFile()) == null ? void 0 : _a5.parent) == null ? void 0 : _b2.path) != null ? _c2 : null;
   }
   getCurrentEditor() {
-    var _a2, _b;
-    return (_b = (_a2 = this.getMarkdownViewInActiveLeaf()) == null ? void 0 : _a2.editor) != null ? _b : null;
+    var _a5, _b2;
+    return (_b2 = (_a5 = this.getMarkdownViewInActiveLeaf()) == null ? void 0 : _a5.editor) != null ? _b2 : null;
   }
   getSelection() {
-    var _a2;
-    return (_a2 = this.getCurrentEditor()) == null ? void 0 : _a2.getSelection();
+    var _a5;
+    return (_a5 = this.getCurrentEditor()) == null ? void 0 : _a5.getSelection();
   }
   getCurrentOffset(editor) {
     return editor.posToOffset(editor.getCursor());
@@ -947,7 +955,7 @@ var AppHelper = class {
     return this.getCurrentLine(editor).slice(0, editor.getCursor().ch);
   }
   optimizeMarkdownLinkText(linkText) {
-    var _a2;
+    var _a5;
     const activeFile = this.getActiveFile();
     if (!activeFile) {
       return null;
@@ -965,27 +973,27 @@ var AppHelper = class {
       activeFile.path
     );
     if (markdownLink.startsWith("[[")) {
-      const text2 = (_a2 = markdownLink.matchAll(/^\[\[(?<text>.+)]]$/g).next().value.groups) == null ? void 0 : _a2.text;
+      const text2 = (_a5 = markdownLink.matchAll(/^\[\[(?<text>.+)]]$/g).next().value.groups) == null ? void 0 : _a5.text;
       return { displayed: text2, link: text2 };
     } else {
-      const { displayed, link } = markdownLink.matchAll(/^\[(?<displayed>.+)]\(\<?(?<link>.+)\.md\>?\)$/g).next().value.groups;
-      return { displayed, link };
+      const { displayed, link: link2 } = markdownLink.matchAll(/^\[(?<displayed>.+)]\(\<?(?<link>.+)\.md\>?\)$/g).next().value.groups;
+      return { displayed, link: link2 };
     }
   }
   linkText2Path(linkText) {
-    var _a2, _b;
+    var _a5, _b2;
     const activeFile = this.getActiveFile();
     if (!activeFile) {
       return null;
     }
-    return (_b = (_a2 = this.unsafeApp.metadataCache.getFirstLinkpathDest(
+    return (_b2 = (_a5 = this.unsafeApp.metadataCache.getFirstLinkpathDest(
       linkText,
       activeFile.path
-    )) == null ? void 0 : _a2.path) != null ? _b : null;
+    )) == null ? void 0 : _a5.path) != null ? _b2 : null;
   }
   inMathBlock(editor) {
-    var _a2, _b;
-    const numberOfDollarPair = (_b = (_a2 = this.getContentUntilCursor(editor).match(/\$\$\n/g)) == null ? void 0 : _a2.length) != null ? _b : 0;
+    var _a5, _b2;
+    const numberOfDollarPair = (_b2 = (_a5 = this.getContentUntilCursor(editor).match(/\$\$\n/g)) == null ? void 0 : _a5.length) != null ? _b2 : 0;
     return numberOfDollarPair % 2 !== 0;
   }
   /**
@@ -999,18 +1007,18 @@ var AppHelper = class {
   }
   searchPhantomLinks() {
     return Object.entries(this.unsafeApp.metadataCache.unresolvedLinks).flatMap(
-      ([path2, obj]) => Object.keys(obj).map((link) => ({ path: path2, link }))
+      ([path2, obj]) => Object.keys(obj).map((link2) => ({ path: path2, link: link2 }))
     );
   }
   getResolvedLinks(file) {
-    var _a2, _b;
-    return (_b = Object.keys(
-      (_a2 = this.unsafeApp.metadataCache.resolvedLinks[file.path]) != null ? _a2 : {}
-    )) != null ? _b : [];
+    var _a5, _b2;
+    return (_b2 = Object.keys(
+      (_a5 = this.unsafeApp.metadataCache.resolvedLinks[file.path]) != null ? _a5 : {}
+    )) != null ? _b2 : [];
   }
   getUnresolvedLinks(file) {
-    var _a2;
-    const countsByLink = (_a2 = this.unsafeApp.metadataCache.unresolvedLinks[file.path]) != null ? _a2 : {};
+    var _a5;
+    const countsByLink = (_a5 = this.unsafeApp.metadataCache.unresolvedLinks[file.path]) != null ? _a5 : {};
     return new Set(Object.keys(countsByLink));
   }
   getMarkdownFileByPath(path2) {
@@ -1024,9 +1032,9 @@ var AppHelper = class {
     return abstractFile;
   }
   openMarkdownFile(file, newLeaf, offset = 0) {
-    var _a2;
+    var _a5;
     const leaf = this.unsafeApp.workspace.getLeaf(newLeaf);
-    leaf.openFile(file, (_a2 = this.unsafeApp.workspace.activeLeaf) == null ? void 0 : _a2.getViewState()).then(() => {
+    leaf.openFile(file, (_a5 = this.unsafeApp.workspace.activeLeaf) == null ? void 0 : _a5.getViewState()).then(() => {
       this.unsafeApp.workspace.setActiveLeaf(leaf, true, true);
       const viewOfType = this.unsafeApp.workspace.getActiveViewOfType(import_obsidian.MarkdownView);
       if (viewOfType) {
@@ -1038,7 +1046,7 @@ var AppHelper = class {
     });
   }
   getCurrentFrontMatter() {
-    var _a2, _b;
+    var _a5, _b2;
     const editor = this.getCurrentEditor();
     if (!editor) {
       return null;
@@ -1064,34 +1072,34 @@ var AppHelper = class {
     if (!currentKeyLocation) {
       return null;
     }
-    return (_b = (_a2 = currentKeyLocation.groups) == null ? void 0 : _a2.key) != null ? _b : null;
+    return (_b2 = (_a5 = currentKeyLocation.groups) == null ? void 0 : _a5.key) != null ? _b2 : null;
   }
   /**
    * Unsafe method
    */
   isIMEOn() {
-    var _a2, _b, _c;
+    var _a5, _b2, _c2;
     if (!this.unsafeApp.workspace.getActiveViewOfType(import_obsidian.MarkdownView)) {
       return false;
     }
     const markdownView = this.unsafeApp.workspace.activeLeaf.view;
     const cm5or6 = markdownView.editor.cm;
-    if (((_a2 = cm5or6 == null ? void 0 : cm5or6.inputState) == null ? void 0 : _a2.composing) > 0) {
+    if (((_a5 = cm5or6 == null ? void 0 : cm5or6.inputState) == null ? void 0 : _a5.composing) > 0) {
       return true;
     }
-    return !!((_c = (_b = cm5or6 == null ? void 0 : cm5or6.display) == null ? void 0 : _b.input) == null ? void 0 : _c.composing);
+    return !!((_c2 = (_b2 = cm5or6 == null ? void 0 : cm5or6.display) == null ? void 0 : _b2.input) == null ? void 0 : _c2.composing);
   }
   /**
    * Unsafe method
    */
   getVisibleLineRange() {
-    var _a2;
+    var _a5;
     const markdownView = this.unsafeApp.workspace.getActiveViewOfType(import_obsidian.MarkdownView);
     if (!markdownView) {
       return null;
     }
     const cm = markdownView.editor.cm;
-    if (!(cm == null ? void 0 : cm.visibleRanges) || !((_a2 = cm == null ? void 0 : cm.state) == null ? void 0 : _a2.doc)) {
+    if (!(cm == null ? void 0 : cm.visibleRanges) || !((_a5 = cm == null ? void 0 : cm.state) == null ? void 0 : _a5.doc)) {
       return null;
     }
     const visibleRanges = cm.visibleRanges;
@@ -1114,8 +1122,8 @@ var AppHelper = class {
     return !this.unsafeApp.vault.config.useMarkdownLinks;
   }
   get newLinkFormat() {
-    var _a2;
-    return (_a2 = this.unsafeApp.vault.config.newLinkFormat) != null ? _a2 : "shortest";
+    var _a5;
+    return (_a5 = this.unsafeApp.vault.config.newLinkFormat) != null ? _a5 : "shortest";
   }
 };
 
@@ -1145,19 +1153,19 @@ var useFilterSetting = (group) => {
     filterTargets.push({ settingEl: element2, getSearchText, isVisible });
     applyFilter(latestQuery);
   };
-  const addFilterableSetting = (name, desc, build, option) => {
+  const addFilterableSetting = (name, desc, build2, option) => {
     const searchText = name.trim();
     group.addSetting((setting) => {
-      var _a2;
+      var _a5;
       setting.setName(name);
       if (desc) {
         setting.setDesc(desc);
       }
-      build(setting);
+      build2(setting);
       addFilterTarget(
         setting.settingEl,
         () => searchText,
-        (_a2 = option == null ? void 0 : option.visible) != null ? _a2 : ALWAYS_VISIBLE
+        (_a5 = option == null ? void 0 : option.visible) != null ? _a5 : ALWAYS_VISIBLE
       );
     });
   };
@@ -1229,13 +1237,13 @@ var ColumnDelimiter = _ColumnDelimiter;
 
 // src/util/path.ts
 function basename(path2, ext2) {
-  var _a2, _b;
-  const name = (_b = (_a2 = path2.match(/.+[\\/]([^\\/]+)[\\/]?$/)) == null ? void 0 : _a2[1]) != null ? _b : path2;
+  var _a5, _b2;
+  const name = (_b2 = (_a5 = path2.match(/.+[\\/]([^\\/]+)[\\/]?$/)) == null ? void 0 : _a5[1]) != null ? _b2 : path2;
   return ext2 && name.endsWith(ext2) ? name.replace(ext2, "") : name;
 }
 function dirname(path2) {
-  var _a2, _b;
-  return (_b = (_a2 = path2.match(/(.+)[\\/].+$/)) == null ? void 0 : _a2[1]) != null ? _b : ".";
+  var _a5, _b2;
+  return (_b2 = (_a5 = path2.match(/(.+)[\\/].+$/)) == null ? void 0 : _a5[1]) != null ? _b2 : ".";
 }
 function isURL(path2) {
   return Boolean(path2.match(new RegExp("^https?://")));
@@ -1267,8 +1275,8 @@ _DescriptionOnSuggestion.SHORT = new _DescriptionOnSuggestion("Short", (word) =>
 _DescriptionOnSuggestion.FULL = new _DescriptionOnSuggestion(
   "Full",
   (word) => {
-    var _a2;
-    return (_a2 = word.description) != null ? _a2 : null;
+    var _a5;
+    return (_a5 = word.description) != null ? _a5 : null;
   }
 );
 var DescriptionOnSuggestion = _DescriptionOnSuggestion;
@@ -1331,15 +1339,15 @@ function suggestionUniqPredicate(a, b) {
   }
   return true;
 }
-function pushWord(wordsByFirstLetter, key, word) {
-  if (wordsByFirstLetter[key] === void 0) {
-    wordsByFirstLetter[key] = [word];
+function pushWord(wordsByFirstLetter, key2, word) {
+  if (wordsByFirstLetter[key2] === void 0) {
+    wordsByFirstLetter[key2] = [word];
     return;
   }
-  wordsByFirstLetter[key].push(word);
+  wordsByFirstLetter[key2].push(word);
 }
 function judge(word, query, queryStartWithUpper, options) {
-  var _a2, _b, _c;
+  var _a5, _b2, _c2;
   if (query === "") {
     return {
       word: {
@@ -1352,7 +1360,7 @@ function judge(word, query, queryStartWithUpper, options) {
   }
   const matcher = (options == null ? void 0 : options.fuzzy) ? lowerFuzzy : wrapFuzzy(lowerStartsWith);
   const matched = matcher(word.value, query);
-  if (matched.type === "concrete_match" || matched.type === "fuzzy_match" && matched.score > ((_a2 = options == null ? void 0 : options.fuzzy) == null ? void 0 : _a2.minMatchScore)) {
+  if (matched.type === "concrete_match" || matched.type === "fuzzy_match" && matched.score > ((_a5 = options == null ? void 0 : options.fuzzy) == null ? void 0 : _a5.minMatchScore)) {
     if (queryStartWithUpper && word.type !== "internalLink" && word.type !== "frontMatter") {
       const c = capitalizeFirstLetter(word.value);
       return {
@@ -1379,10 +1387,10 @@ function judge(word, query, queryStartWithUpper, options) {
       };
     }
   }
-  const matchedAlias = (_b = word.aliases) == null ? void 0 : _b.map((a) => ({ aliases: a, matched: matcher(a, query) })).sort(
+  const matchedAlias = (_b2 = word.aliases) == null ? void 0 : _b2.map((a) => ({ aliases: a, matched: matcher(a, query) })).sort(
     (a, b) => a.matched.type === "concrete_match" && b.matched.type !== "concrete_match" ? -1 : 0
   ).find((x) => x.matched.type !== "none");
-  if (matchedAlias && (matchedAlias.matched.type === "concrete_match" || matchedAlias.matched.type === "fuzzy_match" && matchedAlias.matched.score > ((_c = options == null ? void 0 : options.fuzzy) == null ? void 0 : _c.minMatchScore))) {
+  if (matchedAlias && (matchedAlias.matched.type === "concrete_match" || matchedAlias.matched.type === "fuzzy_match" && matchedAlias.matched.score > ((_c2 = options == null ? void 0 : options.fuzzy) == null ? void 0 : _c2.minMatchScore))) {
     return {
       word: {
         ...word,
@@ -1400,7 +1408,7 @@ function judge(word, query, queryStartWithUpper, options) {
   };
 }
 function suggestWords(indexedWords, query, maxNum, option = {}) {
-  var _a2, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
+  var _a5, _b2, _c2, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
   const {
     frontMatter,
     selectionHistoryStorage,
@@ -1420,19 +1428,19 @@ function suggestWords(indexedWords, query, maxNum, option = {}) {
     return query.length >= minChars;
   };
   const flattenFrontMatterWords = () => {
-    var _a3, _b2;
+    var _a6, _b3;
     if (frontMatter === "alias" || frontMatter === "aliases") {
       return [];
     }
-    if (frontMatter && ((_a3 = indexedWords.frontMatter) == null ? void 0 : _a3[frontMatter])) {
-      return Object.values((_b2 = indexedWords.frontMatter) == null ? void 0 : _b2[frontMatter]).flat();
+    if (frontMatter && ((_a6 = indexedWords.frontMatter) == null ? void 0 : _a6[frontMatter])) {
+      return Object.values((_b3 = indexedWords.frontMatter) == null ? void 0 : _b3[frontMatter]).flat();
     }
     return [];
   };
   const words = queryStartWithUpper ? frontMatter ? flattenFrontMatterWords() : [
-    ...shouldIncludeProvider("currentFile") ? (_a2 = indexedWords.currentFile[query.charAt(0)]) != null ? _a2 : [] : [],
-    ...shouldIncludeProvider("currentFile") ? (_b = indexedWords.currentFile[query.charAt(0).toLowerCase()]) != null ? _b : [] : [],
-    ...shouldIncludeProvider("currentVault") ? (_c = indexedWords.currentVault[query.charAt(0)]) != null ? _c : [] : [],
+    ...shouldIncludeProvider("currentFile") ? (_a5 = indexedWords.currentFile[query.charAt(0)]) != null ? _a5 : [] : [],
+    ...shouldIncludeProvider("currentFile") ? (_b2 = indexedWords.currentFile[query.charAt(0).toLowerCase()]) != null ? _b2 : [] : [],
+    ...shouldIncludeProvider("currentVault") ? (_c2 = indexedWords.currentVault[query.charAt(0)]) != null ? _c2 : [] : [],
     ...shouldIncludeProvider("currentVault") ? (_d = indexedWords.currentVault[query.charAt(0).toLowerCase()]) != null ? _d : [] : [],
     ...shouldIncludeProvider("customDictionary") ? (_e = indexedWords.customDictionary[query.charAt(0)]) != null ? _e : [] : [],
     ...shouldIncludeProvider("customDictionary") ? (_f = indexedWords.customDictionary[query.charAt(0).toLowerCase()]) != null ? _f : [] : [],
@@ -1452,8 +1460,8 @@ function suggestWords(indexedWords, query, maxNum, option = {}) {
   const latestUpdated = max(
     filteredJudgement.map(
       (x) => {
-        var _a3, _b2;
-        return (_b2 = (_a3 = selectionHistoryStorage == null ? void 0 : selectionHistoryStorage.getSelectionHistory(x.word)) == null ? void 0 : _a3.lastUpdated) != null ? _b2 : 0;
+        var _a6, _b3;
+        return (_b3 = (_a6 = selectionHistoryStorage == null ? void 0 : selectionHistoryStorage.getSelectionHistory(x.word)) == null ? void 0 : _a6.lastUpdated) != null ? _b3 : 0;
       }
     ),
     0
@@ -1492,7 +1500,7 @@ function suggestWords(indexedWords, query, maxNum, option = {}) {
   return uniqWith(candidate, suggestionUniqPredicate);
 }
 function judgeByPartialMatch(word, query, queryStartWithUpper, options) {
-  var _a2, _b, _c, _d, _e, _f;
+  var _a5, _b2, _c2, _d, _e, _f;
   if (query === "") {
     return {
       word: { ...word, hit: word.value },
@@ -1503,7 +1511,7 @@ function judgeByPartialMatch(word, query, queryStartWithUpper, options) {
   const startsWithMatcher = (options == null ? void 0 : options.fuzzy) ? lowerFuzzyStarsWith : wrapFuzzy(lowerStartsWith);
   const includesMatcher = (options == null ? void 0 : options.fuzzy) ? lowerFuzzy : wrapFuzzy(lowerIncludes);
   const startsWithMatched = startsWithMatcher(word.value, query);
-  if (startsWithMatched.type === "concrete_match" || startsWithMatched.type === "fuzzy_match" && startsWithMatched.score > ((_a2 = options == null ? void 0 : options.fuzzy) == null ? void 0 : _a2.minMatchScore)) {
+  if (startsWithMatched.type === "concrete_match" || startsWithMatched.type === "fuzzy_match" && startsWithMatched.score > ((_a5 = options == null ? void 0 : options.fuzzy) == null ? void 0 : _a5.minMatchScore)) {
     if (queryStartWithUpper && word.type !== "internalLink" && word.type !== "frontMatter") {
       const c = capitalizeFirstLetter(word.value);
       return {
@@ -1530,10 +1538,10 @@ function judgeByPartialMatch(word, query, queryStartWithUpper, options) {
       };
     }
   }
-  const startsWithAliasMatched = (_b = word.aliases) == null ? void 0 : _b.map((a) => ({ aliases: a, matched: startsWithMatcher(a, query) })).sort(
+  const startsWithAliasMatched = (_b2 = word.aliases) == null ? void 0 : _b2.map((a) => ({ aliases: a, matched: startsWithMatcher(a, query) })).sort(
     (a, b) => a.matched.type === "concrete_match" && b.matched.type !== "concrete_match" ? -1 : 0
   ).find((x) => x.matched.type !== "none");
-  if (startsWithAliasMatched && (startsWithAliasMatched.matched.type === "concrete_match" || startsWithAliasMatched.matched.type === "fuzzy_match" && startsWithAliasMatched.matched.score > ((_c = options == null ? void 0 : options.fuzzy) == null ? void 0 : _c.minMatchScore))) {
+  if (startsWithAliasMatched && (startsWithAliasMatched.matched.type === "concrete_match" || startsWithAliasMatched.matched.type === "fuzzy_match" && startsWithAliasMatched.matched.score > ((_c2 = options == null ? void 0 : options.fuzzy) == null ? void 0 : _c2.minMatchScore))) {
     return {
       word: {
         ...word,
@@ -1596,12 +1604,12 @@ function suggestWordsByPartialMatch(indexedWords, query, maxNum, option = {}) {
   };
   const flatObjectValues = (object) => Object.values(object).flat();
   const flattenFrontMatterWords = () => {
-    var _a2, _b;
+    var _a5, _b2;
     if (frontMatter === "alias" || frontMatter === "aliases") {
       return [];
     }
-    if (frontMatter && ((_a2 = indexedWords.frontMatter) == null ? void 0 : _a2[frontMatter])) {
-      return Object.values((_b = indexedWords.frontMatter) == null ? void 0 : _b[frontMatter]).flat();
+    if (frontMatter && ((_a5 = indexedWords.frontMatter) == null ? void 0 : _a5[frontMatter])) {
+      return Object.values((_b2 = indexedWords.frontMatter) == null ? void 0 : _b2[frontMatter]).flat();
     }
     return [];
   };
@@ -1615,8 +1623,8 @@ function suggestWordsByPartialMatch(indexedWords, query, maxNum, option = {}) {
   const latestUpdated = max(
     filteredJudgement.map(
       (x) => {
-        var _a2, _b;
-        return (_b = (_a2 = selectionHistoryStorage == null ? void 0 : selectionHistoryStorage.getSelectionHistory(x.word)) == null ? void 0 : _a2.lastUpdated) != null ? _b : 0;
+        var _a5, _b2;
+        return (_b2 = (_a5 = selectionHistoryStorage == null ? void 0 : selectionHistoryStorage.getSelectionHistory(x.word)) == null ? void 0 : _a5.lastUpdated) != null ? _b2 : 0;
       }
     ),
     0
@@ -1747,17 +1755,17 @@ function isPresent(arg) {
 // src/setting/settings-helper.ts
 var TextComponentEvent;
 ((TextComponentEvent2) => {
-  function onChange(component, handler, option) {
-    component.inputEl.addEventListener("change", async (ev) => {
+  function onChange(component2, handler, option) {
+    component2.inputEl.addEventListener("change", async (ev) => {
       if (!(ev.target instanceof HTMLInputElement)) {
         return;
       }
       handler(ev.target.value);
     });
     if (option == null ? void 0 : option.className) {
-      component.inputEl.className = option.className;
+      component2.inputEl.className = option.className;
     }
-    return component;
+    return component2;
   }
   TextComponentEvent2.onChange = onChange;
 })(TextComponentEvent || (TextComponentEvent = {}));
@@ -2339,11 +2347,11 @@ var VariousComplementsSettingTab = class extends import_obsidian3.PluginSettingT
     });
     const hotkeys = this.plugin.settings.hotkeys;
     Object.keys(hotkeys).forEach((k) => {
-      const key = k;
-      addFilterableSetting(key, null, (setting) => {
+      const key2 = k;
+      addFilterableSetting(key2, null, (setting) => {
         setting.setClass("various-complements__settings__popup-hotkey-item").addText((cb) => {
-          return cb.setValue(hotkeys[key].map(hotkey2String).join("|")).onChange(async (value) => {
-            hotkeys[key] = value.split("|").map((x) => string2Hotkey(x, false)).filter(isPresent);
+          return cb.setValue(hotkeys[key2].map(hotkey2String).join("|")).onChange(async (value) => {
+            hotkeys[key2] = value.split("|").map((x) => string2Hotkey(x, false)).filter(isPresent);
             await this.plugin.saveSettings();
           });
         });
@@ -3167,13 +3175,13 @@ var VariousComplementsSettingTab = class extends import_obsidian3.PluginSettingT
     this.plugin.settings.complementAutomatically = !this.plugin.settings.complementAutomatically;
     await this.plugin.saveSettings();
   }
-  async ensureCustomDictionaryPath(path2, state) {
+  async ensureCustomDictionaryPath(path2, state2) {
     const paths = this.plugin.settings.customDictionaryPaths.split("\n");
     const exists = paths.some((x) => x === path2);
-    if (exists && state === "present" || !exists && state === "absent") {
+    if (exists && state2 === "present" || !exists && state2 === "absent") {
       return false;
     }
-    const newPaths = state === "present" ? [...paths, path2] : paths.filter((x) => x !== path2);
+    const newPaths = state2 === "present" ? [...paths, path2] : paths.filter((x) => x !== path2);
     this.plugin.settings.customDictionaryPaths = newPaths.join("\n");
     await this.plugin.saveSettings({ customDictionary: true });
     return true;
@@ -3203,7 +3211,7 @@ var CurrentFileWordProvider = class {
     this.words = [];
   }
   async refreshWords(option) {
-    var _a2;
+    var _a5;
     this.clearWords();
     const editor = this.appHelper.getCurrentEditor();
     if (!editor) {
@@ -3240,7 +3248,7 @@ var CurrentFileWordProvider = class {
     }));
     for (const word of this.words) {
       pushWord(this.wordsByFirstLetter, word.value.charAt(0), word);
-      (_a2 = word.aliases) == null ? void 0 : _a2.forEach(
+      (_a5 = word.aliases) == null ? void 0 : _a5.forEach(
         (a) => pushWord(this.wordsByFirstLetter, a.charAt(0), word)
       );
     }
@@ -3258,22 +3266,6 @@ var CurrentFileWordProvider = class {
 };
 
 // node_modules/.pnpm/balanced-match@4.0.4/node_modules/balanced-match/dist/esm/index.js
-var balanced = (a, b, str) => {
-  const ma = a instanceof RegExp ? maybeMatch(a, str) : a;
-  const mb = b instanceof RegExp ? maybeMatch(b, str) : b;
-  const r = ma !== null && mb != null && range(ma, mb, str);
-  return r && {
-    start: r[0],
-    end: r[1],
-    pre: str.slice(0, r[0]),
-    body: str.slice(r[0] + ma.length, r[1]),
-    post: str.slice(r[1] + mb.length)
-  };
-};
-var maybeMatch = (reg, str) => {
-  const m = str.match(reg);
-  return m ? m[0] : null;
-};
 var range = (a, b, str) => {
   let begs, beg, left, right = void 0, result;
   let ai = str.indexOf(a);
@@ -3290,9 +3282,9 @@ var range = (a, b, str) => {
         begs.push(i);
         ai = str.indexOf(a, i + 1);
       } else if (begs.length === 1) {
-        const r = begs.pop();
-        if (r !== void 0)
-          result = [r, bi];
+        const r2 = begs.pop();
+        if (r2 !== void 0)
+          result = [r2, bi];
       } else {
         beg = begs.pop();
         if (beg !== void 0 && beg < left) {
@@ -3310,12 +3302,12 @@ var range = (a, b, str) => {
   return result;
 };
 
-// node_modules/.pnpm/brace-expansion@5.0.9/node_modules/brace-expansion/dist/esm/index.js
-var escSlash = "\0SLASH" + Math.random() + "\0";
-var escOpen = "\0OPEN" + Math.random() + "\0";
-var escClose = "\0CLOSE" + Math.random() + "\0";
-var escComma = "\0COMMA" + Math.random() + "\0";
-var escPeriod = "\0PERIOD" + Math.random() + "\0";
+// node_modules/.pnpm/brace-expansion@5.1.0/node_modules/brace-expansion/dist/esm/index.js
+var escSlash = "\0SLASH" + Math.random().toFixed(16) + "\0";
+var escOpen = "\0OPEN" + Math.random().toFixed(16) + "\0";
+var escClose = "\0CLOSE" + Math.random().toFixed(16) + "\0";
+var escComma = "\0COMMA" + Math.random().toFixed(16) + "\0";
+var escPeriod = "\0PERIOD" + Math.random().toFixed(16) + "\0";
 var escSlashPattern = new RegExp(escSlash, "g");
 var escOpenPattern = new RegExp(escOpen, "g");
 var escClosePattern = new RegExp(escClose, "g");
@@ -3328,6 +3320,10 @@ var commaPattern = /\\,/g;
 var periodPattern = /\\\./g;
 var EXPANSION_MAX = 1e5;
 var EXPANSION_MAX_LENGTH = 4e6;
+var EXPANSION_MAX_DEPTH = 1e3;
+var EXPANSION_MAX_REWRITES = 1e3;
+var EXPANSION_MAX_STEPS = 2e7;
+var CALL_STEPS = 16;
 function numeric(str) {
   return !isNaN(str) ? parseInt(str, 10) : str.charCodeAt(0);
 }
@@ -3337,36 +3333,110 @@ function escapeBraces(str) {
 function unescapeBraces(str) {
   return str.replace(escSlashPattern, "\\").replace(escOpenPattern, "{").replace(escClosePattern, "}").replace(escCommaPattern, ",").replace(escPeriodPattern, ".");
 }
-function parseCommaParts(str) {
-  if (!str) {
-    return [""];
+function pushAll(target, items) {
+  for (let i = 0; i < items.length; i++) {
+    target.push(items[i]);
   }
+}
+function balancedWithBudget(str, masked, budget) {
+  if (budget.remaining < 0) {
+    return void 0;
+  }
+  const r2 = range("{", "}", masked);
+  const unmatched = r2 !== void 0 && masked.indexOf("{") < r2[0];
+  budget.remaining -= r2 && !unmatched ? r2[1] + 1 : str.length;
+  if (!r2 || budget.remaining < 0) {
+    return void 0;
+  }
+  return {
+    end: r2[1],
+    pre: str.slice(0, r2[0]),
+    body: str.slice(r2[0] + 1, r2[1]),
+    post: str.slice(r2[1] + 1),
+    unmatched
+  };
+}
+function maskUnmatchedOpens(masked, budget) {
+  budget.remaining -= masked.length;
+  const open2 = [];
+  for (let i = 0; i < masked.length; i++) {
+    const c = masked.charCodeAt(i);
+    if (c === 123) {
+      open2.push(i);
+    } else if (c === 125 && open2.length) {
+      open2.pop();
+    }
+  }
+  let out = "";
+  let last = 0;
+  for (let i = 0; i < open2.length; i++) {
+    const at = open2[i];
+    out += masked.slice(last, at) + "\0";
+    last = at + 1;
+  }
+  return out + masked.slice(last);
+}
+function commaSetFollows(str, budget) {
+  budget.remaining -= str.length;
+  if (budget.remaining < 0) {
+    return false;
+  }
+  let close = false;
+  for (let i = str.length - 1; i >= 0; i--) {
+    const c = str.charCodeAt(i);
+    if (c === 125) {
+      close = true;
+    } else if (c === 10 || c === 13 || c === 8232 || c === 8233) {
+      close = false;
+    } else if (c === 44 && close && str.charCodeAt(i + 1) !== 44) {
+      return true;
+    }
+  }
+  return false;
+}
+function parseCommaParts(str, budget) {
   const parts = [];
-  const m = balanced("{", "}", str);
-  if (!m) {
-    return str.split(",");
+  let carry = "";
+  for (; ; ) {
+    const m = balancedWithBudget(str, str, budget);
+    if (budget.remaining < 0) {
+      return void 0;
+    }
+    if (!m) {
+      const tail = str.split(",");
+      tail[0] = carry + tail[0];
+      pushAll(parts, tail);
+      return parts;
+    }
+    const { pre, body, post } = m;
+    const p = pre.split(",");
+    p[0] = carry + p[0];
+    p[p.length - 1] += "{" + body + "}";
+    if (!post.length) {
+      pushAll(parts, p);
+      return parts;
+    }
+    carry = p.pop();
+    pushAll(parts, p);
+    str = post;
   }
-  const { pre, body, post } = m;
-  const p = pre.split(",");
-  p[p.length - 1] += "{" + body + "}";
-  const postParts = parseCommaParts(post);
-  if (post.length) {
-    ;
-    p[p.length - 1] += postParts.shift();
-    p.push.apply(p, postParts);
-  }
-  parts.push.apply(parts, p);
-  return parts;
+}
+function bound(value, fallback2) {
+  return value === void 0 || isNaN(value) ? fallback2 : value;
 }
 function expand(str, options = {}) {
   if (!str) {
     return [];
   }
-  const { max: max2 = EXPANSION_MAX, maxLength = EXPANSION_MAX_LENGTH } = options;
+  const max2 = bound(options.max, EXPANSION_MAX);
+  const maxLength = bound(options.maxLength, EXPANSION_MAX_LENGTH);
+  const maxDepth = bound(options.maxDepth, EXPANSION_MAX_DEPTH);
+  const maxRewrites = bound(options.maxRewrites, EXPANSION_MAX_REWRITES);
+  const maxSteps = bound(options.maxSteps, EXPANSION_MAX_STEPS);
   if (str.slice(0, 2) === "{}") {
     str = "\\{\\}" + str.slice(2);
   }
-  return expand_(escapeBraces(str), max2, maxLength, true).map(unescapeBraces);
+  return expand_(escapeBraces(str), max2, maxLength, maxDepth, 0, maxRewrites, { remaining: maxSteps }, true).map(unescapeBraces);
 }
 function embrace(str) {
   return "{" + str + "}";
@@ -3380,25 +3450,32 @@ function lte(i, y) {
 function gte(i, y) {
   return i >= y;
 }
-function combine(acc, pre, values, max2, maxLength, dropEmpties) {
+function combine(acc, pre, values, max2, maxLength, dropEmpties, budget) {
   const out = [];
   let length = 0;
-  for (let a = 0; a < acc.length; a++) {
-    for (let v = 0; v < values.length; v++) {
+  let nonEmpty;
+  outer: for (let a = 0; a < acc.length; a++) {
+    const prefix2 = acc[a] + pre;
+    let vs = values;
+    if (dropEmpties && !prefix2) {
+      if (!nonEmpty)
+        nonEmpty = values.filter((v) => v);
+      vs = nonEmpty;
+    }
+    for (let v = 0; v < vs.length; v++) {
       if (out.length >= max2)
-        return out;
-      const expansion = acc[a] + pre + values[v];
-      if (dropEmpties && !expansion)
-        continue;
+        break outer;
+      const expansion = prefix2 + vs[v];
       if (length + expansion.length > maxLength)
-        return out;
+        break outer;
       out.push(expansion);
       length += expansion.length;
     }
   }
+  budget.remaining -= out.length;
   return out;
 }
-function expandSequence(body, isAlphaSequence, max2, maxLength) {
+function expandSequence(body, isAlphaSequence, max2, maxLength, budget) {
   const n = body.split(/\.\./);
   const N = [];
   if (n[0] === void 0 || n[1] === void 0) {
@@ -3415,8 +3492,13 @@ function expandSequence(body, isAlphaSequence, max2, maxLength) {
     test = gte;
   }
   const pad = n.some(isPadded);
+  const cost = pad ? width : 1;
   let length = 0;
   for (let i = x; test(i, y) && N.length < max2; i += incr) {
+    budget.remaining -= cost;
+    if (budget.remaining < 0) {
+      return void 0;
+    }
     let c;
     if (isAlphaSequence) {
       c = String.fromCharCode(i);
@@ -3444,22 +3526,33 @@ function expandSequence(body, isAlphaSequence, max2, maxLength) {
   }
   return N;
 }
-function expand_(str, max2, maxLength, isTop) {
+function expand_(str, max2, maxLength, maxDepth, depth2, maxRewrites, budget, isTop) {
+  budget.remaining -= CALL_STEPS;
+  if (depth2 > maxDepth) {
+    return [str];
+  }
   let acc = [""];
+  let rewrites = 0;
   let dropEmpties = false;
   let firstGroup = true;
+  let masked = str;
   for (; ; ) {
-    const m = balanced("{", "}", str);
+    const m = balancedWithBudget(str, masked, budget);
     if (!m) {
-      return combine(acc, str, [""], max2, maxLength, dropEmpties);
+      return combine(acc, str, [""], max2, maxLength, dropEmpties, budget);
+    }
+    if (m.unmatched) {
+      masked = maskUnmatchedOpens(masked, budget);
     }
     const pre = m.pre;
+    const literal2 = () => combine(acc, pre + "{" + m.body + "}" + m.post, [""], max2, maxLength, dropEmpties, budget);
     if (/\$$/.test(pre)) {
-      acc = combine(acc, pre + "{" + m.body + "}", [""], max2, maxLength, dropEmpties && !m.post.length);
+      acc = combine(acc, pre + "{" + m.body + "}", [""], max2, maxLength, dropEmpties && !m.post.length, budget);
       firstGroup = false;
       if (!m.post.length)
         break;
       str = m.post;
+      masked = masked.slice(m.end + 1);
       continue;
     }
     const isNumericSequence = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(m.body);
@@ -3467,12 +3560,14 @@ function expand_(str, max2, maxLength, isTop) {
     const isSequence = isNumericSequence || isAlphaSequence;
     const isOptions = m.body.indexOf(",") >= 0;
     if (!isSequence && !isOptions) {
-      if (m.post.match(/,(?!,).*\}/)) {
+      if (rewrites < maxRewrites && commaSetFollows(m.post, budget)) {
+        rewrites++;
         str = m.pre + "{" + m.body + escClose + m.post;
+        masked = masked.slice(0, m.end) + escClose + masked.slice(m.end + 1);
         isTop = true;
         continue;
       }
-      return combine(acc, pre + "{" + m.body + "}" + m.post, [""], max2, maxLength, dropEmpties);
+      return literal2();
     }
     if (firstGroup) {
       dropEmpties = isTop && !isSequence;
@@ -3480,16 +3575,30 @@ function expand_(str, max2, maxLength, isTop) {
     }
     let values;
     if (isSequence) {
-      values = expandSequence(m.body, isAlphaSequence, max2, maxLength);
+      values = expandSequence(m.body, isAlphaSequence, max2, maxLength, budget);
+      if (!values) {
+        return literal2();
+      }
     } else {
-      let n = parseCommaParts(m.body);
+      let n = parseCommaParts(m.body, budget);
+      if (!n) {
+        return literal2();
+      }
       if (n.length === 1 && n[0] !== void 0) {
-        n = expand_(n[0], max2, maxLength, false).map(embrace);
+        n = expand_(n[0], max2, maxLength, maxDepth, depth2 + 1, maxRewrites, budget, false).map(embrace);
+        if (budget.remaining < 0) {
+          return literal2();
+        }
         if (n.length === 1) {
-          acc = combine(acc, pre + n[0], [""], max2, maxLength, dropEmpties && !m.post.length);
+          const next3 = combine(acc, pre + n[0], [""], max2, maxLength, dropEmpties && !m.post.length, budget);
+          if (budget.remaining < 0) {
+            return literal2();
+          }
+          acc = next3;
           if (!m.post.length)
             break;
           str = m.post;
+          masked = masked.slice(m.end + 1);
           continue;
         }
       }
@@ -3502,7 +3611,10 @@ function expand_(str, max2, maxLength, isTop) {
       values = [];
       let valuesLength = 0;
       outer: for (let j = 0; j < n.length; j++) {
-        const expanded = expand_(n[j], max2, maxLength, false);
+        const expanded = expand_(n[j], max2, maxLength, maxDepth, depth2 + 1, maxRewrites, budget, false);
+        if (budget.remaining < 0) {
+          return literal2();
+        }
         for (let k = 0; k < expanded.length; k++) {
           const v = expanded[k];
           if (dropsEmpties && !v)
@@ -3515,46 +3627,98 @@ function expand_(str, max2, maxLength, isTop) {
         }
       }
     }
-    acc = combine(acc, pre, values, max2, maxLength, dropEmpties && !m.post.length);
+    const next2 = combine(acc, pre, values, max2, maxLength, dropEmpties && !m.post.length, budget);
+    if (budget.remaining < 0) {
+      return literal2();
+    }
+    acc = next2;
     if (!m.post.length)
       break;
     str = m.post;
+    masked = masked.slice(m.end + 1);
   }
   return acc;
 }
 
-// node_modules/.pnpm/minimatch@10.2.6/node_modules/minimatch/dist/esm/assert-valid-pattern.js
-var MAX_PATTERN_LENGTH = 1024 * 64;
-var assertValidPattern = (pattern) => {
-  if (typeof pattern !== "string") {
-    throw new TypeError("invalid pattern");
+// node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/dist/esm/numeric-range.js
+var digit = (a, b) => a === b ? { t: "lit", ch: String(a) } : { t: "class", re: new RegExp(`^[${a}-${b}]$`) };
+var prefix = (d, alts) => alts.map((s) => [digit(d, d), ...s]);
+var fixed = (a, b) => {
+  if (!a)
+    return [[]];
+  let lo = +a[0];
+  let hi = +b[0];
+  const ra = a.slice(1);
+  const rb = b.slice(1);
+  if (lo === hi)
+    return prefix(lo, fixed(ra, rb));
+  const zeros = "0".repeat(ra.length);
+  const nines = "9".repeat(ra.length);
+  const out = [];
+  if (ra !== zeros)
+    out.push(...prefix(lo++, fixed(ra, nines)));
+  const last = rb === nines ? [] : prefix(hi--, fixed(zeros, rb));
+  if (lo <= hi) {
+    out.push([digit(lo, hi), ...Array.from(ra, () => digit(0, 9))]);
   }
-  if (pattern.length > MAX_PATTERN_LENGTH) {
-    throw new TypeError("pattern is too long");
+  out.push(...last);
+  return out;
+};
+var nonneg = (a, b, width) => {
+  if (width) {
+    return fixed(String(a).padStart(width, "0"), String(b).padStart(width, "0"));
   }
+  const out = [];
+  for (let len = String(a).length; len <= String(b).length; len++) {
+    const lo = Math.max(a, len === 1 ? 0 : 10 ** (len - 1));
+    const hi = Math.min(b, 10 ** len - 1);
+    out.push(...fixed(String(lo), String(hi)));
+  }
+  return out;
+};
+var numericRange = (loStr, hiStr) => {
+  let lo = Number(loStr);
+  let hi = Number(hiStr);
+  if (!Number.isSafeInteger(lo) || !Number.isSafeInteger(hi))
+    return;
+  if (lo > hi)
+    [lo, hi] = [hi, lo];
+  const padded = /^-?0\d/.test(loStr) || /^-?0\d/.test(hiStr);
+  const width = padded ? Math.max(loStr.length, hiStr.length) : 0;
+  const out = [];
+  if (lo < 0) {
+    const neg = nonneg(Math.max(-hi, 1), -lo, width && width - 1);
+    out.push(...neg.map((s) => [{ t: "lit", ch: "-" }, ...s]));
+  }
+  if (hi >= 0)
+    out.push(...nonneg(Math.max(lo, 0), hi, width));
+  return out;
 };
 
-// node_modules/.pnpm/minimatch@10.2.6/node_modules/minimatch/dist/esm/brace-expressions.js
+// node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/dist/esm/parse-class.js
 var posixClasses = {
-  "[:alnum:]": ["\\p{L}\\p{Nl}\\p{Nd}", true],
-  "[:alpha:]": ["\\p{L}\\p{Nl}", true],
-  "[:ascii:]": ["\\x00-\\x7f", false],
-  "[:blank:]": ["\\p{Zs}\\t", true],
-  "[:cntrl:]": ["\\p{Cc}", true],
-  "[:digit:]": ["\\p{Nd}", true],
-  "[:graph:]": ["\\p{Z}\\p{C}", true, true],
-  "[:lower:]": ["\\p{Ll}", true],
+  "[:alnum:]": ["\\p{L}\\p{Nl}\\p{Nd}"],
+  "[:alpha:]": ["\\p{L}\\p{Nl}"],
+  "[:ascii:]": ["\\x00-\\x7f"],
+  "[:blank:]": ["\\p{Zs}\\t"],
+  "[:cntrl:]": ["\\p{Cc}"],
+  "[:digit:]": ["\\p{Nd}"],
+  "[:graph:]": ["\\p{Z}\\p{C}", true],
+  "[:lower:]": ["\\p{Ll}"],
   "[:print:]": ["\\p{C}", true],
-  "[:punct:]": ["\\p{P}", true],
-  "[:space:]": ["\\p{Z}\\t\\r\\n\\v\\f", true],
-  "[:upper:]": ["\\p{Lu}", true],
-  "[:word:]": ["\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}", true],
-  "[:xdigit:]": ["A-Fa-f0-9", false]
+  "[:punct:]": ["\\p{P}\\p{S}"],
+  "[:space:]": ["\\p{Z}\\t\\r\\n\\v\\f"],
+  "[:upper:]": ["\\p{Lu}"],
+  "[:word:]": ["\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}"],
+  "[:xdigit:]": ["A-Fa-f0-9"]
 };
 var braceEscape = (s) => s.replace(/[[\]\\-]/g, "\\$&");
-var regexpEscape = (s) => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
-var rangesToString = (ranges) => ranges.join("");
-var parseClass = (glob, position) => {
+var noMatch = /$./;
+var parseClass = (glob, position, nocase = false, form) => {
+  const norm = (c) => {
+    const n = form ? c.normalize(form) : c;
+    return [...n].length === 1 ? n : c;
+  };
   const pos = position;
   if (glob.charAt(pos) !== "[") {
     throw new Error("not in a brace expression");
@@ -3563,13 +3727,12 @@ var parseClass = (glob, position) => {
   const negs = [];
   let i = pos + 1;
   let sawStart = false;
-  let uflag = false;
   let escaping = false;
   let negate = false;
   let endPos = pos;
   let rangeStart = "";
   WHILE: while (i < glob.length) {
-    const c = glob.charAt(i);
+    const c = String.fromCodePoint(glob.codePointAt(i));
     if ((c === "!" || c === "^") && i === pos + 1) {
       negate = true;
       i++;
@@ -3588,807 +3751,939 @@ var parseClass = (glob, position) => {
       }
     }
     if (c === "[" && !escaping) {
-      for (const [cls, [unip, u, neg]] of Object.entries(posixClasses)) {
+      for (const [cls, [unip, neg]] of Object.entries(posixClasses)) {
         if (glob.startsWith(cls, i)) {
           if (rangeStart) {
-            return ["$.", false, glob.length - pos, true];
+            return [noMatch, glob.length - pos];
           }
           i += cls.length;
           if (neg)
             negs.push(unip);
           else
             ranges.push(unip);
-          uflag = uflag || u;
           continue WHILE;
         }
       }
     }
     escaping = false;
+    const n = norm(c);
     if (rangeStart) {
-      if (c > rangeStart) {
-        ranges.push(braceEscape(rangeStart) + "-" + braceEscape(c));
-      } else if (c === rangeStart) {
-        ranges.push(braceEscape(c));
+      if (n.codePointAt(0) > rangeStart.codePointAt(0)) {
+        ranges.push(braceEscape(rangeStart) + "-" + braceEscape(n));
+      } else if (n === rangeStart) {
+        ranges.push(braceEscape(n));
       }
       rangeStart = "";
-      i++;
+      i += c.length;
       continue;
     }
-    if (glob.startsWith("-]", i + 1)) {
-      ranges.push(braceEscape(c + "-"));
-      i += 2;
+    if (glob.startsWith("-]", i + c.length)) {
+      ranges.push(braceEscape(n + "-"));
+      i += c.length + 1;
       continue;
     }
-    if (glob.startsWith("-", i + 1)) {
-      rangeStart = c;
-      i += 2;
+    if (glob.startsWith("-", i + c.length)) {
+      rangeStart = n;
+      i += c.length + 1;
       continue;
     }
-    ranges.push(braceEscape(c));
-    i++;
+    ranges.push(braceEscape(n));
+    i += c.length;
   }
   if (endPos < i) {
-    return ["", false, 0, false];
+    return [noMatch, 0];
   }
   if (!ranges.length && !negs.length) {
-    return ["$.", false, glob.length - pos, true];
+    return [noMatch, glob.length - pos];
   }
-  if (negs.length === 0 && ranges.length === 1 && /^\\?.$/.test(ranges[0]) && !negate) {
-    const r = ranges[0].length === 2 ? ranges[0].slice(-1) : ranges[0];
-    return [regexpEscape(r), false, endPos - pos, false];
-  }
-  const sranges = "[" + (negate ? "^" : "") + rangesToString(ranges) + "]";
-  const snegs = "[" + (negate ? "" : "^") + rangesToString(negs) + "]";
-  const comb = ranges.length && negs.length ? "(" + sranges + "|" + snegs + ")" : ranges.length ? sranges : snegs;
-  return [comb, uflag, endPos - pos, true];
+  const sranges = "[" + (negate ? "^" : "") + ranges.join("") + "]";
+  const snegs = "[" + (negate ? "" : "^") + negs.join("") + "]";
+  const comb = "^" + (ranges.length && negs.length ? "(" + sranges + "|" + snegs + ")" : ranges.length ? sranges : snegs);
+  return [new RegExp(comb, nocase ? "iu" : "u"), endPos - pos];
 };
 
-// node_modules/.pnpm/minimatch@10.2.6/node_modules/minimatch/dist/esm/unescape.js
+// node_modules/.pnpm/@isaacs+nonrecursive-glob-match@1.1.0/node_modules/@isaacs/nonrecursive-glob-match/dist/esm/index.js
+var MATCH = { t: "match", id: 0 };
+var extTypes = "!?+*@";
+var lit = (ch) => ({ t: "lit", ch });
+var reEscape = (s) => s.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
+var newFoldRe = (s) => new RegExp(`^${reEscape(s)}$`, "iu");
+var foldCache = /* @__PURE__ */ new Map();
+var foldRe = (ch) => {
+  let re = foldCache.get(ch);
+  if (!re) {
+    re = newFoldRe(ch);
+    if (foldCache.size >= 1e3)
+      foldCache.clear();
+    foldCache.set(ch, re);
+  }
+  return re;
+};
+var litMatch = (l, c) => {
+  var _a5;
+  if (c === l.ch)
+    return true;
+  if (!l.re)
+    return false;
+  const code = c.charCodeAt(0);
+  if (code >= 128)
+    return l.re.test(c);
+  const ascii = (_a5 = l.ascii) != null ? _a5 : l.ascii = new Uint8Array(128);
+  ascii[code] || (ascii[code] = l.re.test(c) ? 1 : 2);
+  return ascii[code] === 1;
+};
+var tokenize = (p, nocase, noext, form, mark) => {
+  const toks = [];
+  for (let i = 0; i < p.length; ) {
+    const c = String.fromCodePoint(p.codePointAt(i));
+    if (mark) {
+      const m = c === "\\" && p.startsWith(mark, i + 1) ? 1 : 0;
+      if (m || c === mark) {
+        const start = i + m + mark.length;
+        const end = p.indexOf(mark, start);
+        const r2 = /^(-?\d+)\.\.(-?\d+)$/.exec(p.slice(start, end));
+        const alts = end !== -1 && r2 && numericRange(r2[1], r2[2]);
+        if (alts) {
+          toks.push({ t: "ext", type: "@", alts });
+          i = end + mark.length;
+          continue;
+        }
+      }
+    }
+    if (c === "\\") {
+      const e = p.codePointAt(i + 1);
+      const ch = e === void 0 ? c : String.fromCodePoint(e);
+      toks.push(lit(ch));
+      i += 1 + ch.length;
+      continue;
+    }
+    if (c === "[") {
+      const [re, consumed] = parseClass(p, i, nocase, form);
+      if (consumed) {
+        toks.push({ t: "class", re });
+        i += consumed;
+        continue;
+      }
+    }
+    if (!noext && extTypes.includes(c) && p[i + 1] === "(") {
+      toks.push({ t: "open", type: c });
+      i += 2;
+      continue;
+    }
+    toks.push(!noext && c === "|" ? { t: "bar" } : !noext && c === ")" ? { t: "close" } : c === "*" ? { t: "star" } : c === "?" ? { t: "any" } : lit(c));
+    i += c.length;
+  }
+  return toks;
+};
+var pair = (toks) => {
+  const pairs = /* @__PURE__ */ new Map();
+  const stack2 = [];
+  toks.forEach((tok, i) => {
+    if (tok.t === "open")
+      stack2.push(i);
+    else if (tok.t === "close" && stack2.length)
+      pairs.set(stack2.pop(), i);
+  });
+  return pairs;
+};
+var build = (toks, pairs, start, end, top) => {
+  let seq = [];
+  const alts = [seq];
+  for (let i = start; i < end; i++) {
+    const tok = toks[i];
+    const close = pairs.get(i);
+    if (tok.t === "open" && close !== void 0) {
+      const sub = build(toks, pairs, i + 1, close, false);
+      seq.push({ t: "ext", type: tok.type, alts: sub });
+      i = close;
+    } else if (tok.t === "bar" && !top) {
+      alts.push(seq = []);
+    } else if (tok.t === "open") {
+      seq.push(lit(tok.type), lit("("));
+    } else if (tok.t === "bar") {
+      seq.push(lit("|"));
+    } else if (tok.t === "close") {
+      seq.push(lit(")"));
+    } else {
+      seq.push(tok);
+    }
+  }
+  return alts;
+};
+var normalize = (items, form) => {
+  const out = [];
+  let run3 = "";
+  const flush = () => {
+    for (const ch of run3.normalize(form))
+      out.push(lit(ch));
+    run3 = "";
+  };
+  for (const it of items) {
+    if (it.t === "lit") {
+      run3 += it.ch;
+      continue;
+    }
+    flush();
+    out.push(it.t === "ext" ? { ...it, alts: it.alts.map((a) => normalize(a, form)) } : it);
+  }
+  flush();
+  return out;
+};
+var compile = (items, nocase) => {
+  let id = 1;
+  const split = (out) => ({ t: "split", id: id++, out });
+  const seq = (items2, next2) => items2.reduceRight((next3, it) => item(it, next3), next2);
+  const item = (it, next2) => {
+    switch (it.t) {
+      case "lit":
+        const re = nocase ? foldRe(it.ch) : void 0;
+        return { t: "lit", id: id++, ch: it.ch, re, next: next2 };
+      case "any":
+      case "star":
+        return { t: it.t, id: id++, next: next2 };
+      case "class":
+        return { t: "class", id: id++, re: it.re, next: next2 };
+    }
+    const alts = (next3) => it.alts.map((a) => seq(a, next3));
+    switch (it.type) {
+      case "@":
+        return split(alts(next2));
+      case "?":
+        return split([next2, ...alts(next2)]);
+      case "!":
+        return { t: "neg", id: id++, sub: split(alts(MATCH)), next: next2 };
+    }
+    const after = split([]);
+    const entry = split(alts(after));
+    after.out.push(next2, entry);
+    return it.type === "*" ? after : entry;
+  };
+  const start = seq(items, MATCH);
+  return [start, id];
+};
+var show = (start) => {
+  const lines = [];
+  const seen2 = /* @__PURE__ */ new Set();
+  const ref = (n) => n.t === "match" ? "match" : String(n.id);
+  const walk = (n, indent) => {
+    if (n.t === "match" || seen2.has(n))
+      return;
+    seen2.add(n);
+    const line = (desc) => lines.push(`${indent}${n.id}: ${desc}`);
+    switch (n.t) {
+      case "split":
+        line(`split -> ${n.out.map(ref).join(", ")}`);
+        for (const o of n.out)
+          walk(o, indent);
+        return;
+      case "neg":
+        line(`!(${ref(n.sub)}) -> ${ref(n.next)}`);
+        walk(n.sub, indent + "  ");
+        return walk(n.next, indent);
+      case "lit":
+        line(`${JSON.stringify(n.ch)} -> ${ref(n.next)}`);
+        break;
+      case "class":
+        line(`${n.re} -> ${ref(n.next)}`);
+        break;
+      default:
+        line(`${n.t === "any" ? "?" : "*"} -> ${ref(n.next)}`);
+    }
+    walk(n.next, indent);
+  };
+  walk(start, "");
+  return [`start -> ${ref(start)}`, ...lines].join("\n");
+};
+var State = class {
+  constructor(gen) {
+    // set by the Sim, to mark the nodes that this state has
+    __publicField(this, "gen");
+    __publicField(this, "threads", []);
+    __publicField(this, "match", false);
+    __publicField(this, "runs", []);
+    // the sorted ids of the threads, with 0 for a match, once the
+    // state is done
+    __publicField(this, "ids", []);
+    this.gen = gen;
+  }
+  // no threads, so nothing more can match
+  get dead() {
+    return !this.threads.length && !this.match && !this.runs.length;
+  }
+};
+var sameState = (a, b) => {
+  if (a.ids.length !== b.ids.length)
+    return false;
+  if (a.runs.length !== b.runs.length)
+    return false;
+  if (a.ids.some((id, i) => id !== b.ids[i]))
+    return false;
+  return a.runs.every((r2) => b.runs.some((o) => o.neg === r2.neg && sameState(o.state, r2.state)));
+};
+var marks = (size) => ({
+  has: new Float64Array(size),
+  seen: new Float64Array(size),
+  gen: 0
+});
+var _marks, _Sim_instances, visit_fn, addThread_fn;
+var Sim = class {
+  constructor(dots, dotStart, marks2) {
+    __privateAdd(this, _Sim_instances);
+    // `.` and `..` only match literal dots, even with `dot:true`
+    __publicField(this, "dots");
+    // the string starts with `.`, and `dot:true` is not set
+    __publicField(this, "dotStart");
+    __privateAdd(this, _marks);
+    this.dots = dots;
+    this.dotStart = dotStart;
+    __privateSet(this, _marks, marks2);
+  }
+  state() {
+    return new State(++__privateGet(this, _marks).gen);
+  }
+  // sort the ids of a state, once it has all of its threads
+  done(state2) {
+    state2.ids = state2.threads.map((n) => n.id).sort((a, b) => a - b);
+    if (state2.match)
+      state2.ids.unshift(MATCH.id);
+    return state2;
+  }
+  // wildcards only match a leading dot if `dot:true`. In a negated
+  // sub-pattern, this does not apply, because the negation itself
+  // can not match a leading dot.
+  restricted(i, top) {
+    return top && (this.dots || this.dotStart && i === 0);
+  }
+  add(state2, node, i, top) {
+    switch (node.t) {
+      case "split":
+        if (!__privateMethod(this, _Sim_instances, visit_fn).call(this, state2, node))
+          return;
+        for (const o of node.out)
+          this.add(state2, o, i, top);
+        return;
+      case "neg":
+        if (!__privateMethod(this, _Sim_instances, visit_fn).call(this, state2, node))
+          return;
+        const sub = this.state();
+        this.add(sub, node.sub, i, false);
+        this.done(sub);
+        return this.addRun(state2, { t: "run", neg: node, state: sub }, i, top);
+      case "star":
+        if (this.restricted(i, top))
+          return;
+        if (__privateMethod(this, _Sim_instances, addThread_fn).call(this, state2, node))
+          this.add(state2, node.next, i, top);
+        return;
+      case "match":
+        state2.match = true;
+        return;
+      default:
+        __privateMethod(this, _Sim_instances, addThread_fn).call(this, state2, node);
+    }
+  }
+  addRun(state2, run3, i, top) {
+    for (const r2 of state2.runs) {
+      if (r2.neg === run3.neg && sameState(r2.state, run3.state))
+        return;
+    }
+    state2.runs.push(run3);
+    if (!run3.state.match) {
+      this.add(state2, run3.neg.next, i, top);
+    }
+  }
+  // the threads after char `c`, at index `i`
+  step(state2, c, i, top) {
+    const next2 = this.state();
+    for (const th of state2.threads) {
+      switch (th.t) {
+        case "lit":
+          if (litMatch(th, c)) {
+            this.add(next2, th.next, i + 1, top);
+          }
+          break;
+        case "any":
+          if (!this.restricted(i, top))
+            this.add(next2, th.next, i + 1, top);
+          break;
+        case "class":
+          if (!this.restricted(i, top) && th.re.test(c)) {
+            this.add(next2, th.next, i + 1, top);
+          }
+          break;
+        case "star":
+          if (!this.restricted(i, top))
+            this.add(next2, th, i + 1, top);
+      }
+    }
+    if (!this.restricted(i, top)) {
+      for (const run3 of state2.runs) {
+        if (run3.state.dead) {
+          this.addRun(next2, run3, i + 1, top);
+          continue;
+        }
+        const sub = this.step(run3.state, c, i, false);
+        this.addRun(next2, { t: "run", neg: run3.neg, state: sub }, i + 1, top);
+      }
+    }
+    return this.done(next2);
+  }
+};
+_marks = new WeakMap();
+_Sim_instances = new WeakSet();
+// true the first time that the state walks through the node, so
+// that loops in the graph stop
+visit_fn = function(state2, node) {
+  const { seen: seen2 } = __privateGet(this, _marks);
+  if (seen2[node.id] === state2.gen)
+    return false;
+  seen2[node.id] = state2.gen;
+  return true;
+};
+addThread_fn = function(state2, node) {
+  const { has } = __privateGet(this, _marks);
+  if (has[node.id] === state2.gen)
+    return false;
+  has[node.id] = state2.gen;
+  state2.threads.push(node);
+  return true;
+};
+var stateKey = (state2) => {
+  const ids = state2.ids.join();
+  if (!state2.runs.length)
+    return ids;
+  const runs = state2.runs.map((r2) => `${r2.neg.id}(${stateKey(r2.state)})`);
+  return `${ids}|${runs.sort().join("|")}`;
+};
+var DFA_BUDGET = 1 << 18;
+var _start, _states, _size, _plain, _dotStart, _sim, _dotSim, _Dfa_instances, make_fn, intern_fn, clear_fn;
+var Dfa = class {
+  constructor(start, marks2) {
+    __privateAdd(this, _Dfa_instances);
+    __privateAdd(this, _start);
+    __privateAdd(this, _states, /* @__PURE__ */ new Map());
+    __privateAdd(this, _size, 0);
+    __privateAdd(this, _plain);
+    __privateAdd(this, _dotStart);
+    __privateAdd(this, _sim);
+    __privateAdd(this, _dotSim);
+    __privateSet(this, _start, start);
+    __privateSet(this, _sim, new Sim(false, false, marks2));
+    __privateSet(this, _dotSim, new Sim(false, true, marks2));
+  }
+  start(dotStart) {
+    if (dotStart) {
+      if (__privateGet(this, _dotStart))
+        return __privateGet(this, _dotStart);
+      const state3 = __privateGet(this, _dotSim).state();
+      __privateGet(this, _dotSim).add(state3, __privateGet(this, _start), 0, true);
+      return __privateSet(this, _dotStart, __privateMethod(this, _Dfa_instances, make_fn).call(this, __privateGet(this, _dotSim).done(state3)));
+    }
+    if (__privateGet(this, _plain))
+      return __privateGet(this, _plain);
+    const state2 = __privateGet(this, _sim).state();
+    __privateGet(this, _sim).add(state2, __privateGet(this, _start), 0, true);
+    return __privateSet(this, _plain, __privateMethod(this, _Dfa_instances, intern_fn).call(this, __privateGet(this, _sim).done(state2)));
+  }
+  // the next state, after a miss in `d.ascii`
+  next(d, c) {
+    const code = c.charCodeAt(0);
+    const found = code < 128 ? void 0 : d.next.get(c);
+    if (found)
+      return found;
+    const n = d === __privateGet(this, _dotStart) ? __privateMethod(this, _Dfa_instances, intern_fn).call(this, __privateGet(this, _dotSim).step(d.state, c, 0, true)) : __privateMethod(this, _Dfa_instances, intern_fn).call(this, __privateGet(this, _sim).step(d.state, c, 1, true));
+    if (code < 128) {
+      if (!d.ascii) {
+        d.ascii = new Array(128);
+        __privateSet(this, _size, __privateGet(this, _size) + 128);
+      }
+      d.ascii[code] = n;
+    } else {
+      d.next.set(c, n);
+    }
+    __privateWrapper(this, _size)._++;
+    return n;
+  }
+};
+_start = new WeakMap();
+_states = new WeakMap();
+_size = new WeakMap();
+_plain = new WeakMap();
+_dotStart = new WeakMap();
+_sim = new WeakMap();
+_dotSim = new WeakMap();
+_Dfa_instances = new WeakSet();
+make_fn = function(state2) {
+  return {
+    state: state2,
+    match: state2.match,
+    dead: state2.dead,
+    next: /* @__PURE__ */ new Map()
+  };
+};
+intern_fn = function(state2) {
+  const key2 = stateKey(state2);
+  const found = __privateGet(this, _states).get(key2);
+  if (found)
+    return found;
+  if (__privateGet(this, _size) > DFA_BUDGET)
+    __privateMethod(this, _Dfa_instances, clear_fn).call(this);
+  const d = __privateMethod(this, _Dfa_instances, make_fn).call(this, state2);
+  __privateGet(this, _states).set(key2, d);
+  __privateSet(this, _size, __privateGet(this, _size) + (key2.length + 1));
+  return d;
+};
+clear_fn = function() {
+  __privateGet(this, _states).clear();
+  __privateSet(this, _size, 0);
+  __privateSet(this, _plain, void 0);
+  __privateSet(this, _dotStart, void 0);
+};
+var linear = (start) => {
+  const nodes = [];
+  for (let n = start; n.t !== "match"; n = n.next) {
+    if (n.t === "split" || n.t === "neg")
+      return void 0;
+    nodes.push(n);
+  }
+  return nodes;
+};
+var testLinear = (nodes, chars, start, end) => {
+  var _a5;
+  let ni = 0;
+  let ci = start;
+  let starNi = -1;
+  let starCi = 0;
+  while (ci < end) {
+    const n = nodes[ni];
+    if ((n == null ? void 0 : n.t) === "star") {
+      starNi = ni++;
+      starCi = ci;
+      continue;
+    }
+    const c = chars[ci];
+    if (n && (n.t === "any" || n.t === "lit" && litMatch(n, c) || n.t === "class" && n.re.test(c))) {
+      ni++;
+      ci++;
+      continue;
+    }
+    if (starNi === -1)
+      return false;
+    ni = starNi + 1;
+    ci = ++starCi;
+  }
+  while (((_a5 = nodes[ni]) == null ? void 0 : _a5.t) === "star")
+    ni++;
+  return ni === nodes.length;
+};
+var lengths = (items) => {
+  let min = 0;
+  let max2 = 0;
+  for (const it of items) {
+    const [lo, hi] = itemLengths(it);
+    min += lo;
+    max2 += hi;
+  }
+  return [min, max2];
+};
+var itemLengths = (it) => {
+  if (it.t === "star")
+    return [0, Infinity];
+  if (it.t !== "ext")
+    return [1, 1];
+  if (it.type === "!")
+    return [0, Infinity];
+  const alts = it.alts.map(lengths);
+  const min = Math.min(...alts.map((a) => a[0]));
+  const max2 = Math.max(...alts.map((a) => a[1]));
+  const loop2 = max2 === 0 ? 0 : Infinity;
+  return it.type === "@" ? [min, max2] : it.type === "?" ? [0, max2] : it.type === "*" ? [0, loop2] : [min, loop2];
+};
+var hasAffix = (lits, chars, start) => {
+  for (let j = 0; j < lits.length; j++) {
+    if (!litMatch(lits[j], chars[start + j]))
+      return false;
+  }
+  return true;
+};
+var slashOrSurrogate = /[/\ud800-\udfff]/;
+var surrogate = /[\ud800-\udfff]/;
+var codePoints = (s) => surrogate.test(s) ? [...s] : s;
+var noSlash = (s) => {
+  if (s.includes("/")) {
+    throw new Error("can only match a single path portion, got: " + s);
+  }
+};
+var _start2, _size2, _marks2, _dotsSim, _literal, _literalFold, _literalRe, _linear, _wild, _min, _max, _prefix, _suffix, _prefixStr, _suffixStr, _affix, _dfa, _form, _Matcher_instances, test_fn;
+var Matcher = class {
+  constructor(pattern, options = {}) {
+    __privateAdd(this, _Matcher_instances);
+    __publicField(this, "pattern");
+    __publicField(this, "options");
+    __privateAdd(this, _start2);
+    // the number of node ids
+    __privateAdd(this, _size2);
+    __privateAdd(this, _marks2);
+    // the Sim for strings that are only `.` or `..`
+    __privateAdd(this, _dotsSim);
+    // the string to compare, if the pattern has no magic. With
+    // `nocase:true`, the RegExp that folds case is made when it is
+    // first used.
+    __privateAdd(this, _literal);
+    __privateAdd(this, _literalFold, false);
+    __privateAdd(this, _literalRe);
+    // the nodes between the prefix and suffix, if the graph is a
+    // single chain
+    __privateAdd(this, _linear);
+    // the linear nodes are only `*` and `?`, so the length bounds and
+    // the prefix and suffix decide the match
+    __privateAdd(this, _wild, false);
+    // the least and most chars that a match can have
+    __privateAdd(this, _min, 0);
+    __privateAdd(this, _max, Infinity);
+    // the literals that a match must start and end with. Each one
+    // matches exactly one char, and they are distinct items in the
+    // pattern, so a string that does not have them can not match.
+    __privateAdd(this, _prefix, []);
+    __privateAdd(this, _suffix, []);
+    // the prefix and suffix as strings, if they do not fold case
+    __privateAdd(this, _prefixStr);
+    __privateAdd(this, _suffixStr);
+    // there is a prefix or suffix to check
+    __privateAdd(this, _affix, false);
+    __privateAdd(this, _dfa);
+    __privateAdd(this, _form);
+    var _a5, _b2;
+    if (pattern.includes("/")) {
+      throw new Error("can only match a single path portion, got pattern: " + pattern);
+    }
+    this.pattern = pattern;
+    this.options = options;
+    const { nocase = false, noext = false, normalize: n } = options;
+    __privateSet(this, _form, n === true ? "NFC" : n || void 0);
+    const literal2 = /^[?*+@]\(\)$/.test(pattern);
+    const toks = tokenize(pattern, nocase, noext || literal2, __privateGet(this, _form), options.rangeMark);
+    let [items] = build(toks, pair(toks), 0, toks.length, true);
+    if (__privateGet(this, _form))
+      items = normalize(items, __privateGet(this, _form));
+    const [start, size] = compile(items, nocase);
+    __privateSet(this, _start2, start);
+    __privateSet(this, _size2, size);
+    if (items.every((it) => it.t === "lit")) {
+      __privateSet(this, _literal, items.map((it) => it.ch).join(""));
+      __privateSet(this, _literalFold, nocase);
+    } else {
+      const lit2 = (it) => it.t !== "lit" ? void 0 : nocase ? { ch: it.ch, re: foldRe(it.ch) } : { ch: it.ch };
+      for (const it of items) {
+        const l = lit2(it);
+        if (!l)
+          break;
+        __privateGet(this, _prefix).push(l);
+      }
+      for (let j = items.length - 1; j >= 0; j--) {
+        const l = lit2(items[j]);
+        if (!l)
+          break;
+        __privateGet(this, _suffix).unshift(l);
+      }
+      __privateSet(this, _affix, !!(__privateGet(this, _prefix).length || __privateGet(this, _suffix).length));
+      if (!nocase) {
+        __privateSet(this, _prefixStr, __privateGet(this, _prefix).map((l) => l.ch).join(""));
+        __privateSet(this, _suffixStr, __privateGet(this, _suffix).map((l) => l.ch).join(""));
+      }
+      __privateSet(this, _linear, (_a5 = linear(__privateGet(this, _start2))) == null ? void 0 : _a5.slice(__privateGet(this, _prefix).length, -__privateGet(this, _suffix).length || void 0));
+      __privateSet(this, _wild, !!((_b2 = __privateGet(this, _linear)) == null ? void 0 : _b2.every((n2) => n2.t === "star" || n2.t === "any")));
+      const [min, max2] = lengths(items);
+      __privateSet(this, _min, min);
+      __privateSet(this, _max, max2);
+    }
+  }
+  test(s) {
+    if (__privateGet(this, _form)) {
+      noSlash(s);
+      return __privateMethod(this, _Matcher_instances, test_fn).call(this, s.normalize(__privateGet(this, _form)));
+    }
+    if (slashOrSurrogate.test(s)) {
+      noSlash(s);
+      return __privateMethod(this, _Matcher_instances, test_fn).call(this, s, [...s]);
+    }
+    return __privateMethod(this, _Matcher_instances, test_fn).call(this, s, s);
+  }
+  /**
+   * The same as {@link Matcher#test}, but the string is not checked
+   * for `/` chars, so the result for a string that has one is not
+   * defined. Only use it for a string that is known to be one path
+   * portion, such as a part of a path that was split on `/`. It can
+   * be faster, because some patterns do not need to look at each char
+   * of the string.
+   */
+  testUnchecked(s) {
+    return __privateMethod(this, _Matcher_instances, test_fn).call(this, __privateGet(this, _form) ? s.normalize(__privateGet(this, _form)) : s);
+  }
+  /** a readable listing of the state machine */
+  toString() {
+    return show(__privateGet(this, _start2));
+  }
+};
+_start2 = new WeakMap();
+_size2 = new WeakMap();
+_marks2 = new WeakMap();
+_dotsSim = new WeakMap();
+_literal = new WeakMap();
+_literalFold = new WeakMap();
+_literalRe = new WeakMap();
+_linear = new WeakMap();
+_wild = new WeakMap();
+_min = new WeakMap();
+_max = new WeakMap();
+_prefix = new WeakMap();
+_suffix = new WeakMap();
+_prefixStr = new WeakMap();
+_suffixStr = new WeakMap();
+_affix = new WeakMap();
+_dfa = new WeakMap();
+_form = new WeakMap();
+_Matcher_instances = new WeakSet();
+// Test a string that has no `/`. `chars` indexes it by code point.
+// If it is not given, it is only found if a step needs it.
+test_fn = function(s, chars) {
+  var _a5, _b2, _c2, _d, _e, _f, _g;
+  if (__privateGet(this, _literal) !== void 0) {
+    return __privateGet(this, _literalFold) ? ((_a5 = __privateGet(this, _literalRe)) != null ? _a5 : __privateSet(this, _literalRe, newFoldRe(__privateGet(this, _literal)))).test(s) : s === __privateGet(this, _literal);
+  }
+  const min = __privateGet(this, _min);
+  const max2 = __privateGet(this, _max);
+  if (chars === void 0) {
+    const most = s.length;
+    const least = most + 1 >> 1;
+    if (most < min || least > max2)
+      return false;
+    if (least < min || most > max2)
+      chars = codePoints(s);
+  }
+  if (chars !== void 0 && (chars.length < min || chars.length > max2)) {
+    return false;
+  }
+  const prefix2 = __privateGet(this, _prefix).length;
+  if (__privateGet(this, _affix)) {
+    if (__privateGet(this, _prefixStr) !== void 0 && __privateGet(this, _suffixStr) !== void 0) {
+      if (!s.startsWith(__privateGet(this, _prefixStr)) || !s.endsWith(__privateGet(this, _suffixStr))) {
+        return false;
+      }
+    } else {
+      chars != null ? chars : chars = codePoints(s);
+      const end = chars.length - __privateGet(this, _suffix).length;
+      if (!hasAffix(__privateGet(this, _prefix), chars, 0) || !hasAffix(__privateGet(this, _suffix), chars, end)) {
+        return false;
+      }
+    }
+  }
+  const dotStart = !this.options.dot && s.startsWith(".");
+  if (__privateGet(this, _linear)) {
+    if (s === "." || s === "..")
+      return false;
+    if (dotStart && !prefix2)
+      return false;
+    if (__privateGet(this, _wild))
+      return true;
+    chars != null ? chars : chars = codePoints(s);
+    const end = chars.length - __privateGet(this, _suffix).length;
+    return testLinear(__privateGet(this, _linear), chars, prefix2, end);
+  }
+  chars != null ? chars : chars = codePoints(s);
+  if (s === "." || s === "..") {
+    (_b2 = __privateGet(this, _marks2)) != null ? _b2 : __privateSet(this, _marks2, marks(__privateGet(this, _size2)));
+    const sim = (_c2 = __privateGet(this, _dotsSim)) != null ? _c2 : __privateSet(this, _dotsSim, new Sim(true, false, __privateGet(this, _marks2)));
+    const start = sim.state();
+    sim.add(start, __privateGet(this, _start2), 0, true);
+    let state2 = sim.done(start);
+    for (let i = 0; i < chars.length; i++) {
+      state2 = sim.step(state2, chars[i], i, true);
+    }
+    return state2.match;
+  }
+  (_d = __privateGet(this, _marks2)) != null ? _d : __privateSet(this, _marks2, marks(__privateGet(this, _size2)));
+  const dfa = (_e = __privateGet(this, _dfa)) != null ? _e : __privateSet(this, _dfa, new Dfa(__privateGet(this, _start2), __privateGet(this, _marks2)));
+  let d = dfa.start(dotStart);
+  const str = chars === s;
+  for (let i = 0; i < chars.length; i++) {
+    if (d.dead)
+      return false;
+    const code = str ? s.charCodeAt(i) : chars[i].charCodeAt(0);
+    d = (_g = (_f = d.ascii) == null ? void 0 : _f[code]) != null ? _g : dfa.next(d, chars[i]);
+  }
+  return d.match;
+};
+
+// node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/assert-valid-pattern.js
+var MAX_PATTERN_LENGTH = 1024 * 64;
+var assertValidPattern = (pattern) => {
+  if (typeof pattern !== "string") {
+    throw new TypeError("invalid pattern");
+  }
+  if (pattern.length > MAX_PATTERN_LENGTH) {
+    throw new TypeError("pattern is too long");
+  }
+};
+
+// node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/escape.js
+var escape = (s, { windowsPathsNoEscape = false, magicalBraces = false } = {}) => {
+  const e = magicalBraces ? windowsPathsNoEscape ? s.replace(/[?*()[\]{}]/g, "[$&]") : s.replace(/[?*()[\]\\{}]/g, "\\$&") : windowsPathsNoEscape ? s.replace(/[?*()[\]]/g, "[$&]") : s.replace(/[?*()[\]\\]/g, "\\$&");
+  const c = e.charAt(0);
+  if (c === "#") {
+    return (windowsPathsNoEscape ? "[#]" : "\\#") + e.slice(1);
+  }
+  if (c === "!") {
+    return (windowsPathsNoEscape ? "@(!)" : "\\!") + e.slice(1);
+  }
+  return e;
+};
+
+// node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/unescape.js
 var unescape = (s, { windowsPathsNoEscape = false, magicalBraces = true } = {}) => {
+  if (windowsPathsNoEscape && s.startsWith("@(!)")) {
+    return "!" + unescape(s.slice(4), { windowsPathsNoEscape, magicalBraces });
+  }
   if (magicalBraces) {
     return windowsPathsNoEscape ? s.replace(/\[([^/\\])\]/g, "$1") : s.replace(/((?!\\).|^)\[([^/\\])\]/g, "$1$2").replace(/\\([^/])/g, "$1");
   }
   return windowsPathsNoEscape ? s.replace(/\[([^/\\{}])\]/g, "$1") : s.replace(/((?!\\).|^)\[([^/\\{}])\]/g, "$1$2").replace(/\\([^/{}])/g, "$1");
 };
 
-// node_modules/.pnpm/minimatch@10.2.6/node_modules/minimatch/dist/esm/ast.js
-var _a;
-var types = /* @__PURE__ */ new Set(["!", "?", "+", "*", "@"]);
-var isExtglobType = (c) => types.has(c);
-var isExtglobAST = (c) => isExtglobType(c.type);
-var adoptionMap = /* @__PURE__ */ new Map([
-  ["!", ["@"]],
-  ["?", ["?", "@"]],
-  ["@", ["@"]],
-  ["*", ["*", "+", "?", "@"]],
-  ["+", ["+", "@"]]
-]);
-var adoptionWithSpaceMap = /* @__PURE__ */ new Map([
-  ["!", ["?"]],
-  ["@", ["?"]],
-  ["+", ["?", "*"]]
-]);
-var adoptionAnyMap = /* @__PURE__ */ new Map([
-  ["!", ["?", "@"]],
-  ["?", ["?", "@"]],
-  ["@", ["?", "@"]],
-  ["*", ["*", "+", "?", "@"]],
-  ["+", ["+", "@", "?", "*"]]
-]);
-var usurpMap = /* @__PURE__ */ new Map([
-  ["!", /* @__PURE__ */ new Map([["!", "@"]])],
-  [
-    "?",
-    /* @__PURE__ */ new Map([
-      ["*", "*"],
-      ["+", "*"]
-    ])
-  ],
-  [
-    "@",
-    /* @__PURE__ */ new Map([
-      ["!", "!"],
-      ["?", "?"],
-      ["@", "@"],
-      ["*", "*"],
-      ["+", "+"]
-    ])
-  ],
-  [
-    "+",
-    /* @__PURE__ */ new Map([
-      ["?", "*"],
-      ["*", "*"]
-    ])
-  ]
-]);
-var startNoTraversal = "(?!(?:^|/)\\.\\.?(?:$|/))";
-var startNoDot = "(?!\\.)";
-var addPatternStart = /* @__PURE__ */ new Set(["[", "."]);
-var justDots = /* @__PURE__ */ new Set(["..", "."]);
-var reSpecials = new Set("().*{}+?[]^$\\!");
-var regExpEscape = (s) => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
-var qmark = "[^/]";
-var star = qmark + "*?";
-var starNoEmpty = qmark + "+?";
-var ID = 0;
-var _root, _hasMagic, _uflag, _parts, _parent, _parentIndex, _negs, _filledNegs, _options, _toString, _emptyExt, _AST_instances, fillNegs_fn, _AST_static, parseAST_fn, canAdoptWithSpace_fn, canAdopt_fn, canAdoptType_fn, adoptWithSpace_fn, adopt_fn, canUsurpType_fn, canUsurp_fn, usurp_fn, flatten_fn, partsToRegExp_fn, parseGlob_fn;
-var AST = class {
-  constructor(type, parent, options = {}) {
-    __privateAdd(this, _AST_instances);
-    __publicField(this, "type");
-    __privateAdd(this, _root);
-    __privateAdd(this, _hasMagic);
-    __privateAdd(this, _uflag, false);
-    __privateAdd(this, _parts, []);
-    __privateAdd(this, _parent);
-    __privateAdd(this, _parentIndex);
-    __privateAdd(this, _negs);
-    __privateAdd(this, _filledNegs, false);
-    __privateAdd(this, _options);
-    __privateAdd(this, _toString);
-    // set to true if it's an extglob with no children
-    // (which really means one child of '')
-    __privateAdd(this, _emptyExt, false);
-    __publicField(this, "id", ++ID);
-    this.type = type;
-    if (type)
-      __privateSet(this, _hasMagic, true);
-    __privateSet(this, _parent, parent);
-    __privateSet(this, _root, __privateGet(this, _parent) ? __privateGet(__privateGet(this, _parent), _root) : this);
-    __privateSet(this, _options, __privateGet(this, _root) === this ? options : __privateGet(__privateGet(this, _root), _options));
-    __privateSet(this, _negs, __privateGet(this, _root) === this ? [] : __privateGet(__privateGet(this, _root), _negs));
-    if (type === "!" && !__privateGet(__privateGet(this, _root), _filledNegs))
-      __privateGet(this, _negs).push(this);
-    __privateSet(this, _parentIndex, __privateGet(this, _parent) ? __privateGet(__privateGet(this, _parent), _parts).length : 0);
-  }
-  get depth() {
-    var _a2, _b;
-    return ((_b = (_a2 = __privateGet(this, _parent)) == null ? void 0 : _a2.depth) != null ? _b : -1) + 1;
-  }
-  [/* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom")]() {
-    var _a2;
-    return {
-      "@@type": "AST",
-      id: this.id,
-      type: this.type,
-      root: __privateGet(this, _root).id,
-      parent: (_a2 = __privateGet(this, _parent)) == null ? void 0 : _a2.id,
-      depth: this.depth,
-      partsLength: __privateGet(this, _parts).length,
-      parts: __privateGet(this, _parts)
-    };
-  }
-  get hasMagic() {
-    if (__privateGet(this, _hasMagic) !== void 0)
-      return __privateGet(this, _hasMagic);
-    for (const p of __privateGet(this, _parts)) {
-      if (typeof p === "string")
-        continue;
-      if (p.type || p.hasMagic)
-        return __privateSet(this, _hasMagic, true);
-    }
-    return __privateGet(this, _hasMagic);
-  }
-  // reconstructs the pattern
-  toString() {
-    return __privateGet(this, _toString) !== void 0 ? __privateGet(this, _toString) : !this.type ? __privateSet(this, _toString, __privateGet(this, _parts).map((p) => String(p)).join("")) : __privateSet(this, _toString, this.type + "(" + __privateGet(this, _parts).map((p) => String(p)).join("|") + ")");
-  }
-  push(...parts) {
-    for (const p of parts) {
-      if (p === "")
-        continue;
-      if (typeof p !== "string" && !(p instanceof _a && __privateGet(p, _parent) === this)) {
-        throw new Error("invalid part: " + p);
-      }
-      __privateGet(this, _parts).push(p);
-    }
-  }
-  toJSON() {
-    var _a2;
-    const ret = this.type === null ? __privateGet(this, _parts).slice().map((p) => typeof p === "string" ? p : p.toJSON()) : [this.type, ...__privateGet(this, _parts).map((p) => p.toJSON())];
-    if (this.isStart() && !this.type)
-      ret.unshift([]);
-    if (this.isEnd() && (this === __privateGet(this, _root) || __privateGet(__privateGet(this, _root), _filledNegs) && ((_a2 = __privateGet(this, _parent)) == null ? void 0 : _a2.type) === "!")) {
-      ret.push({});
-    }
-    return ret;
-  }
-  isStart() {
-    var _a2;
-    if (__privateGet(this, _root) === this)
-      return true;
-    if (!((_a2 = __privateGet(this, _parent)) == null ? void 0 : _a2.isStart()))
-      return false;
-    if (__privateGet(this, _parentIndex) === 0)
-      return true;
-    const p = __privateGet(this, _parent);
-    for (let i = 0; i < __privateGet(this, _parentIndex); i++) {
-      const pp = __privateGet(p, _parts)[i];
-      if (!(pp instanceof _a && pp.type === "!")) {
-        return false;
-      }
-    }
-    return true;
-  }
-  isEnd() {
-    var _a2, _b, _c;
-    if (__privateGet(this, _root) === this)
-      return true;
-    if (((_a2 = __privateGet(this, _parent)) == null ? void 0 : _a2.type) === "!")
-      return true;
-    if (!((_b = __privateGet(this, _parent)) == null ? void 0 : _b.isEnd()))
-      return false;
-    if (!this.type)
-      return (_c = __privateGet(this, _parent)) == null ? void 0 : _c.isEnd();
-    const pl = __privateGet(this, _parent) ? __privateGet(__privateGet(this, _parent), _parts).length : 0;
-    return __privateGet(this, _parentIndex) === pl - 1;
-  }
-  copyIn(part) {
-    if (typeof part === "string")
-      this.push(part);
-    else
-      this.push(part.clone(this));
-  }
-  clone(parent) {
-    const c = new _a(this.type, parent);
-    for (const p of __privateGet(this, _parts)) {
-      c.copyIn(p);
-    }
-    return c;
-  }
-  static fromGlob(pattern, options = {}) {
-    var _a2;
-    const ast = new _a(null, void 0, options);
-    __privateMethod(_a2 = _a, _AST_static, parseAST_fn).call(_a2, pattern, ast, 0, options, 0);
-    return ast;
-  }
-  // returns the regular expression if there's magic, or the unescaped
-  // string if not.
-  toMMPattern() {
-    if (this !== __privateGet(this, _root))
-      return __privateGet(this, _root).toMMPattern();
-    const glob = this.toString();
-    const [re, body, hasMagic, uflag] = this.toRegExpSource();
-    const anyMagic = hasMagic || __privateGet(this, _hasMagic) || __privateGet(this, _options).nocase && !__privateGet(this, _options).nocaseMagicOnly && glob.toUpperCase() !== glob.toLowerCase();
-    if (!anyMagic) {
-      return body;
-    }
-    const flags = (__privateGet(this, _options).nocase ? "i" : "") + (uflag ? "u" : "");
-    return Object.assign(new RegExp(`^${re}$`, flags), {
-      _src: re,
-      _glob: glob
-    });
-  }
-  get options() {
-    return __privateGet(this, _options);
-  }
-  // returns the string match, the regexp source, whether there's magic
-  // in the regexp (so a regular expression is required) and whether or
-  // not the uflag is needed for the regular expression (for posix classes)
-  // TODO: instead of injecting the start/end at this point, just return
-  // the BODY of the regexp, along with the start/end portions suitable
-  // for binding the start/end in either a joined full-path makeRe context
-  // (where we bind to (^|/), or a standalone matchPart context (where
-  // we bind to ^, and not /).  Otherwise slashes get duped!
-  //
-  // In part-matching mode, the start is:
-  // - if not isStart: nothing
-  // - if traversal possible, but not allowed: ^(?!\.\.?$)
-  // - if dots allowed or not possible: ^
-  // - if dots possible and not allowed: ^(?!\.)
-  // end is:
-  // - if not isEnd(): nothing
-  // - else: $
-  //
-  // In full-path matching mode, we put the slash at the START of the
-  // pattern, so start is:
-  // - if first pattern: same as part-matching mode
-  // - if not isStart(): nothing
-  // - if traversal possible, but not allowed: /(?!\.\.?(?:$|/))
-  // - if dots allowed or not possible: /
-  // - if dots possible and not allowed: /(?!\.)
-  // end is:
-  // - if last pattern, same as part-matching mode
-  // - else nothing
-  //
-  // Always put the (?:$|/) on negated tails, though, because that has to be
-  // there to bind the end of the negated pattern portion, and it's easier to
-  // just stick it in now rather than try to inject it later in the middle of
-  // the pattern.
-  //
-  // We can just always return the same end, and leave it up to the caller
-  // to know whether it's going to be used joined or in parts.
-  // And, if the start is adjusted slightly, can do the same there:
-  // - if not isStart: nothing
-  // - if traversal possible, but not allowed: (?:/|^)(?!\.\.?$)
-  // - if dots allowed or not possible: (?:/|^)
-  // - if dots possible and not allowed: (?:/|^)(?!\.)
-  //
-  // But it's better to have a simpler binding without a conditional, for
-  // performance, so probably better to return both start options.
-  //
-  // Then the caller just ignores the end if it's not the first pattern,
-  // and the start always gets applied.
-  //
-  // But that's always going to be $ if it's the ending pattern, or nothing,
-  // so the caller can just attach $ at the end of the pattern when building.
-  //
-  // So the todo is:
-  // - better detect what kind of start is needed
-  // - return both flavors of starting pattern
-  // - attach $ at the end of the pattern when creating the actual RegExp
-  //
-  // Ah, but wait, no, that all only applies to the root when the first pattern
-  // is not an extglob. If the first pattern IS an extglob, then we need all
-  // that dot prevention biz to live in the extglob portions, because eg
-  // +(*|.x*) can match .xy but not .yx.
-  //
-  // So, return the two flavors if it's #root and the first child is not an
-  // AST, otherwise leave it to the child AST to handle it, and there,
-  // use the (?:^|/) style of start binding.
-  //
-  // Even simplified further:
-  // - Since the start for a join is eg /(?!\.) and the start for a part
-  // is ^(?!\.), we can just prepend (?!\.) to the pattern (either root
-  // or start or whatever) and prepend ^ or / at the Regexp construction.
-  toRegExpSource(allowDot) {
-    var _a2;
-    const dot = allowDot != null ? allowDot : !!__privateGet(this, _options).dot;
-    if (__privateGet(this, _root) === this) {
-      __privateMethod(this, _AST_instances, flatten_fn).call(this);
-      __privateMethod(this, _AST_instances, fillNegs_fn).call(this);
-    }
-    if (!isExtglobAST(this)) {
-      const noEmpty = this.isStart() && this.isEnd() && !__privateGet(this, _parts).some((s) => typeof s !== "string");
-      const src = __privateGet(this, _parts).map((p) => {
-        var _a3;
-        const [re, _, hasMagic, uflag] = typeof p === "string" ? __privateMethod(_a3 = _a, _AST_static, parseGlob_fn).call(_a3, p, __privateGet(this, _hasMagic), noEmpty) : p.toRegExpSource(allowDot);
-        __privateSet(this, _hasMagic, __privateGet(this, _hasMagic) || hasMagic);
-        __privateSet(this, _uflag, __privateGet(this, _uflag) || uflag);
-        return re;
-      }).join("");
-      let start2 = "";
-      if (this.isStart()) {
-        if (typeof __privateGet(this, _parts)[0] === "string") {
-          const dotTravAllowed = __privateGet(this, _parts).length === 1 && justDots.has(__privateGet(this, _parts)[0]);
-          if (!dotTravAllowed) {
-            const aps = addPatternStart;
-            const needNoTrav = (
-              // dots are allowed, and the pattern starts with [ or .
-              dot && aps.has(src.charAt(0)) || // the pattern starts with \., and then [ or .
-              src.startsWith("\\.") && aps.has(src.charAt(2)) || // the pattern starts with \.\., and then [ or .
-              src.startsWith("\\.\\.") && aps.has(src.charAt(4))
-            );
-            const needNoDot = !dot && !allowDot && aps.has(src.charAt(0));
-            start2 = needNoTrav ? startNoTraversal : needNoDot ? startNoDot : "";
-          }
-        }
-      }
-      let end = "";
-      if (this.isEnd() && __privateGet(__privateGet(this, _root), _filledNegs) && ((_a2 = __privateGet(this, _parent)) == null ? void 0 : _a2.type) === "!") {
-        end = "(?:$|\\/)";
-      }
-      const final2 = start2 + src + end;
-      return [
-        final2,
-        unescape(src),
-        __privateSet(this, _hasMagic, !!__privateGet(this, _hasMagic)),
-        __privateGet(this, _uflag)
-      ];
-    }
-    const repeated = this.type === "*" || this.type === "+";
-    const start = this.type === "!" ? "(?:(?!(?:" : "(?:";
-    let body = __privateMethod(this, _AST_instances, partsToRegExp_fn).call(this, dot);
-    if (this.isStart() && this.isEnd() && !body && this.type !== "!") {
-      const s = this.toString();
-      const me = this;
-      __privateSet(me, _parts, [s]);
-      me.type = null;
-      __privateSet(me, _hasMagic, void 0);
-      return [s, unescape(this.toString()), false, false];
-    }
-    let bodyDotAllowed = !repeated || allowDot || dot || !startNoDot ? "" : __privateMethod(this, _AST_instances, partsToRegExp_fn).call(this, true);
-    if (bodyDotAllowed === body) {
-      bodyDotAllowed = "";
-    }
-    if (bodyDotAllowed) {
-      body = `(?:${body})(?:${bodyDotAllowed})*?`;
-    }
-    let final = "";
-    if (this.type === "!" && __privateGet(this, _emptyExt)) {
-      final = (this.isStart() && !dot ? startNoDot : "") + starNoEmpty;
-    } else {
-      const close = this.type === "!" ? (
-        // !() must match something,but !(x) can match ''
-        "))" + (this.isStart() && !dot && !allowDot ? startNoDot : "") + star + ")"
-      ) : this.type === "@" ? ")" : this.type === "?" ? ")?" : this.type === "+" && bodyDotAllowed ? ")" : this.type === "*" && bodyDotAllowed ? `)?` : `)${this.type}`;
-      final = start + body + close;
-    }
-    return [
-      final,
-      unescape(body),
-      __privateSet(this, _hasMagic, !!__privateGet(this, _hasMagic)),
-      __privateGet(this, _uflag)
-    ];
-  }
-};
-_root = new WeakMap();
-_hasMagic = new WeakMap();
-_uflag = new WeakMap();
-_parts = new WeakMap();
-_parent = new WeakMap();
-_parentIndex = new WeakMap();
-_negs = new WeakMap();
-_filledNegs = new WeakMap();
-_options = new WeakMap();
-_toString = new WeakMap();
-_emptyExt = new WeakMap();
-_AST_instances = new WeakSet();
-fillNegs_fn = function() {
-  if (this !== __privateGet(this, _root))
-    throw new Error("should only call on root");
-  if (__privateGet(this, _filledNegs))
-    return this;
-  this.toString();
-  __privateSet(this, _filledNegs, true);
-  let n;
-  while (n = __privateGet(this, _negs).pop()) {
-    if (n.type !== "!")
-      continue;
-    let p = n;
-    let pp = __privateGet(p, _parent);
-    while (pp) {
-      for (let i = __privateGet(p, _parentIndex) + 1; !pp.type && i < __privateGet(pp, _parts).length; i++) {
-        for (const part of __privateGet(n, _parts)) {
-          if (typeof part === "string") {
-            throw new Error("string part in extglob AST??");
-          }
-          part.copyIn(__privateGet(pp, _parts)[i]);
-        }
-      }
-      p = pp;
-      pp = __privateGet(p, _parent);
-    }
-  }
-  return this;
-};
-_AST_static = new WeakSet();
-parseAST_fn = function(str, ast, pos, opt, extDepth) {
-  var _a2, _b, _c, _d, _e;
-  const maxDepth = (_a2 = opt.maxExtglobRecursion) != null ? _a2 : 2;
-  let escaping = false;
-  let inBrace = false;
-  let braceStart = -1;
-  let braceNeg = false;
-  if (ast.type === null) {
-    let i2 = pos;
-    let acc2 = "";
-    while (i2 < str.length) {
-      const c = str.charAt(i2++);
-      if (escaping || c === "\\") {
-        escaping = !escaping;
-        acc2 += c;
-        continue;
-      }
-      if (inBrace) {
-        if (i2 === braceStart + 1) {
-          if (c === "^" || c === "!") {
-            braceNeg = true;
-          }
-        } else if (c === "]" && !(i2 === braceStart + 2 && braceNeg)) {
-          inBrace = false;
-        }
-        acc2 += c;
-        continue;
-      } else if (c === "[") {
-        inBrace = true;
-        braceStart = i2;
-        braceNeg = false;
-        acc2 += c;
-        continue;
-      }
-      const doRecurse = !opt.noext && isExtglobType(c) && str.charAt(i2) === "(" && extDepth <= maxDepth;
-      if (doRecurse) {
-        ast.push(acc2);
-        acc2 = "";
-        const ext2 = new _a(c, ast);
-        i2 = __privateMethod(_b = _a, _AST_static, parseAST_fn).call(_b, str, ext2, i2, opt, extDepth + 1);
-        ast.push(ext2);
-        continue;
-      }
-      acc2 += c;
-    }
-    ast.push(acc2);
-    return i2;
-  }
-  let i = pos + 1;
-  let part = new _a(null, ast);
-  const parts = [];
-  let acc = "";
-  while (i < str.length) {
-    const c = str.charAt(i++);
-    if (escaping || c === "\\") {
-      escaping = !escaping;
-      acc += c;
-      continue;
-    }
-    if (inBrace) {
-      if (i === braceStart + 1) {
-        if (c === "^" || c === "!") {
-          braceNeg = true;
-        }
-      } else if (c === "]" && !(i === braceStart + 2 && braceNeg)) {
-        inBrace = false;
-      }
-      acc += c;
-      continue;
-    } else if (c === "[") {
-      inBrace = true;
-      braceStart = i;
-      braceNeg = false;
-      acc += c;
-      continue;
-    }
-    const doRecurse = !opt.noext && isExtglobType(c) && str.charAt(i) === "(" && /* c8 ignore start - the maxDepth is sufficient here */
-    (extDepth <= maxDepth || ast && __privateMethod(_c = ast, _AST_instances, canAdoptType_fn).call(_c, c));
-    if (doRecurse) {
-      const depthAdd = ast && __privateMethod(_d = ast, _AST_instances, canAdoptType_fn).call(_d, c) ? 0 : 1;
-      part.push(acc);
-      acc = "";
-      const ext2 = new _a(c, part);
-      part.push(ext2);
-      i = __privateMethod(_e = _a, _AST_static, parseAST_fn).call(_e, str, ext2, i, opt, extDepth + depthAdd);
-      continue;
-    }
-    if (c === "|") {
-      part.push(acc);
-      acc = "";
-      parts.push(part);
-      part = new _a(null, ast);
-      continue;
-    }
-    if (c === ")") {
-      if (acc === "" && __privateGet(ast, _parts).length === 0) {
-        __privateSet(ast, _emptyExt, true);
-      }
-      part.push(acc);
-      acc = "";
-      ast.push(...parts, part);
-      return i;
-    }
-    acc += c;
-  }
-  ast.type = null;
-  __privateSet(ast, _hasMagic, void 0);
-  __privateSet(ast, _parts, [str.substring(pos - 1)]);
-  return i;
-};
-canAdoptWithSpace_fn = function(child) {
-  return __privateMethod(this, _AST_instances, canAdopt_fn).call(this, child, adoptionWithSpaceMap);
-};
-canAdopt_fn = function(child, map = adoptionMap) {
-  if (!child || typeof child !== "object" || child.type !== null || __privateGet(child, _parts).length !== 1 || this.type === null) {
-    return false;
-  }
-  const gc = __privateGet(child, _parts)[0];
-  if (!gc || typeof gc !== "object" || gc.type === null) {
-    return false;
-  }
-  return __privateMethod(this, _AST_instances, canAdoptType_fn).call(this, gc.type, map);
-};
-canAdoptType_fn = function(c, map = adoptionAnyMap) {
-  var _a2;
-  return !!((_a2 = map.get(this.type)) == null ? void 0 : _a2.includes(c));
-};
-adoptWithSpace_fn = function(child, index) {
-  const gc = __privateGet(child, _parts)[0];
-  const blank = new _a(null, gc, this.options);
-  __privateGet(blank, _parts).push("");
-  gc.push(blank);
-  __privateMethod(this, _AST_instances, adopt_fn).call(this, child, index);
-};
-adopt_fn = function(child, index) {
-  const gc = __privateGet(child, _parts)[0];
-  __privateGet(this, _parts).splice(index, 1, ...__privateGet(gc, _parts));
-  for (const p of __privateGet(gc, _parts)) {
-    if (typeof p === "object")
-      __privateSet(p, _parent, this);
-  }
-  __privateSet(this, _toString, void 0);
-};
-canUsurpType_fn = function(c) {
-  const m = usurpMap.get(this.type);
-  return !!(m == null ? void 0 : m.has(c));
-};
-canUsurp_fn = function(child) {
-  if (!child || typeof child !== "object" || child.type !== null || __privateGet(child, _parts).length !== 1 || this.type === null || __privateGet(this, _parts).length !== 1) {
-    return false;
-  }
-  const gc = __privateGet(child, _parts)[0];
-  if (!gc || typeof gc !== "object" || gc.type === null) {
-    return false;
-  }
-  return __privateMethod(this, _AST_instances, canUsurpType_fn).call(this, gc.type);
-};
-usurp_fn = function(child) {
-  const m = usurpMap.get(this.type);
-  const gc = __privateGet(child, _parts)[0];
-  const nt = m == null ? void 0 : m.get(gc.type);
-  if (!nt)
-    return false;
-  __privateSet(this, _parts, __privateGet(gc, _parts));
-  for (const p of __privateGet(this, _parts)) {
-    if (typeof p === "object") {
-      __privateSet(p, _parent, this);
-    }
-  }
-  this.type = nt;
-  __privateSet(this, _toString, void 0);
-  __privateSet(this, _emptyExt, false);
-};
-flatten_fn = function() {
-  var _a2, _b;
-  if (!isExtglobAST(this)) {
-    for (const p of __privateGet(this, _parts)) {
-      if (typeof p === "object") {
-        __privateMethod(_a2 = p, _AST_instances, flatten_fn).call(_a2);
-      }
-    }
-  } else {
-    let iterations = 0;
-    let done = false;
-    do {
-      done = true;
-      for (let i = 0; i < __privateGet(this, _parts).length; i++) {
-        const c = __privateGet(this, _parts)[i];
-        if (typeof c === "object") {
-          __privateMethod(_b = c, _AST_instances, flatten_fn).call(_b);
-          if (__privateMethod(this, _AST_instances, canAdopt_fn).call(this, c)) {
-            done = false;
-            __privateMethod(this, _AST_instances, adopt_fn).call(this, c, i);
-          } else if (__privateMethod(this, _AST_instances, canAdoptWithSpace_fn).call(this, c)) {
-            done = false;
-            __privateMethod(this, _AST_instances, adoptWithSpace_fn).call(this, c, i);
-          } else if (__privateMethod(this, _AST_instances, canUsurp_fn).call(this, c)) {
-            done = false;
-            __privateMethod(this, _AST_instances, usurp_fn).call(this, c);
-          }
-        }
-      }
-    } while (!done && ++iterations < 10);
-  }
-  __privateSet(this, _toString, void 0);
-};
-partsToRegExp_fn = function(dot) {
-  return __privateGet(this, _parts).map((p) => {
-    if (typeof p === "string") {
-      throw new Error("string type in extglob ast??");
-    }
-    const [re, _, _hasMagic2, uflag] = p.toRegExpSource(dot);
-    __privateSet(this, _uflag, __privateGet(this, _uflag) || uflag);
-    return re;
-  }).filter((p) => !(this.isStart() && this.isEnd()) || !!p).join("|");
-};
-parseGlob_fn = function(glob, hasMagic, noEmpty = false) {
-  let escaping = false;
-  let re = "";
-  let uflag = false;
-  let inStar = false;
-  for (let i = 0; i < glob.length; i++) {
-    const c = glob.charAt(i);
-    if (escaping) {
-      escaping = false;
-      re += (reSpecials.has(c) ? "\\" : "") + c;
-      continue;
-    }
-    if (c === "*") {
-      if (inStar)
-        continue;
-      inStar = true;
-      re += noEmpty && /^[*]+$/.test(glob) ? starNoEmpty : star;
-      hasMagic = true;
-      continue;
-    } else {
-      inStar = false;
-    }
-    if (c === "\\") {
-      if (i === glob.length - 1) {
-        re += "\\\\";
-      } else {
-        escaping = true;
-      }
-      continue;
-    }
-    if (c === "[") {
-      const [src, needUflag, consumed, magic] = parseClass(glob, i);
-      if (consumed) {
-        re += src;
-        uflag = uflag || needUflag;
-        i += consumed - 1;
-        hasMagic = hasMagic || magic;
-        continue;
-      }
-    }
-    if (c === "?") {
-      re += qmark;
-      hasMagic = true;
-      continue;
-    }
-    re += regExpEscape(c);
-  }
-  return [re, unescape(glob), !!hasMagic, uflag];
-};
-__privateAdd(AST, _AST_static);
-_a = AST;
-
-// node_modules/.pnpm/minimatch@10.2.6/node_modules/minimatch/dist/esm/escape.js
-var escape = (s, { windowsPathsNoEscape = false, magicalBraces = false } = {}) => {
-  if (magicalBraces) {
-    return windowsPathsNoEscape ? s.replace(/[?*()[\]{}]/g, "[$&]") : s.replace(/[?*()[\]\\{}]/g, "\\$&");
-  }
-  return windowsPathsNoEscape ? s.replace(/[?*()[\]]/g, "[$&]") : s.replace(/[?*()[\]\\]/g, "\\$&");
-};
-
-// node_modules/.pnpm/minimatch@10.2.6/node_modules/minimatch/dist/esm/index.js
-var minimatch = (p, pattern, options = {}) => {
+// node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/index.js
+var DEFAULT_BRACE_EXPAND_MAX = 1e5;
+var DEFAULT_GLOB_STAR_RECURSION_MAX = 200;
+var AWE_KEY = "allowWindowsEscape";
+var minimatch = (p, pattern, options) => {
   assertValidPattern(pattern);
-  if (!options.nocomment && pattern.charAt(0) === "#") {
+  if (!(options == null ? void 0 : options.nocomment) && pattern.charAt(0) === "#") {
     return false;
   }
-  return new Minimatch(pattern, options).match(p);
+  return cachedMinimatch(pattern, options).match(p);
 };
-var starDotExtRE = /^\*+([^+@!?*[(]*)$/;
-var starDotExtTest = (ext2) => (f) => !f.startsWith(".") && f.endsWith(ext2);
-var starDotExtTestDot = (ext2) => (f) => f.endsWith(ext2);
-var starDotExtTestNocase = (ext2) => {
-  ext2 = ext2.toLowerCase();
-  return (f) => !f.startsWith(".") && f.toLowerCase().endsWith(ext2);
+var cache = /* @__PURE__ */ new Map();
+var oldCache = /* @__PURE__ */ new Map();
+var cacheSize = 0;
+var cacheTotalWeight = 0;
+var cacheMax = 256;
+var cacheMaxWeight = 1 << 15;
+var cacheMaxEntryWeight = 1 << 12;
+var cacheWeight = (mm) => {
+  let w = mm.pattern.length;
+  for (const s of mm.globSet) {
+    w += s.length + 1;
+    if (w > cacheMaxEntryWeight)
+      break;
+  }
+  return w;
 };
-var starDotExtTestNocaseDot = (ext2) => {
-  ext2 = ext2.toLowerCase();
-  return (f) => f.toLowerCase().endsWith(ext2);
+var tri = (v) => v === void 0 ? 0 : v ? 2 : 1;
+var booleanWeights = new Map(Object.keys({
+  nobrace: 0,
+  nocomment: 0,
+  nonegate: 0,
+  noglobstar: 0,
+  noext: 0,
+  nonull: 0,
+  partial: 0,
+  dot: 0,
+  nocase: 0,
+  nocaseMagicOnly: 0,
+  magicalBraces: 0,
+  matchBase: 0,
+  flipNegate: 0,
+  preserveMultipleSlashes: 0,
+  windowsNoMagicRoot: 0
+}).map((k, i) => [k, 24 * 3 ** i]));
+var optionsKey = (o) => {
+  var _a5;
+  let n = 0;
+  let wpe = false;
+  for (const k in o) {
+    const v = o[k];
+    switch (k) {
+      // the same test as the Minimatch constructor
+      case "windowsPathsNoEscape":
+        if (v)
+          wpe = true;
+        break;
+      case AWE_KEY:
+        if (v === false)
+          wpe = true;
+        break;
+      case "platform": {
+        const p = v || defaultPlatform;
+        if (p === defaultPlatform)
+          break;
+        if (p === "darwin")
+          n += 3;
+        else if (p === "win32")
+          n += 6;
+        else if (p === "linux")
+          n += 9;
+        else
+          return JSON.stringify(o);
+        break;
+      }
+      case "optimizationLevel":
+        if (v === void 0)
+          break;
+        n += v >= 2 ? 1 : v >= 1 ? 0 : 2;
+        break;
+      case "braceExpandMax":
+        if (v !== void 0 && v !== DEFAULT_BRACE_EXPAND_MAX) {
+          return JSON.stringify(o);
+        }
+        break;
+      case "maxGlobstarRecursion":
+        if (v !== void 0 && v !== DEFAULT_GLOB_STAR_RECURSION_MAX) {
+          return JSON.stringify(o);
+        }
+        break;
+      case "normalize":
+        if (v !== void 0)
+          return JSON.stringify(o);
+        break;
+      default:
+        n += ((_a5 = booleanWeights.get(k)) != null ? _a5 : 0) * tri(v);
+    }
+  }
+  return wpe ? n + 12 : n;
 };
-var starDotStarRE = /^\*+\.\*+$/;
-var starDotStarTest = (f) => !f.startsWith(".") && f.includes(".");
-var starDotStarTestDot = (f) => f !== "." && f !== ".." && f.includes(".");
-var dotStarRE = /^\.\*+$/;
-var dotStarTest = (f) => f !== "." && f !== ".." && f.startsWith(".");
-var starRE = /^\*+$/;
-var starTest = (f) => f.length !== 0 && !f.startsWith(".");
-var starTestDot = (f) => f.length !== 0 && f !== "." && f !== "..";
-var qmarksRE = /^\?+([^+@!?*[(]*)?$/;
-var qmarksTestNocase = ([$0, ext2 = ""]) => {
-  const noext = qmarksTestNoExt([$0]);
-  if (!ext2)
-    return noext;
-  ext2 = ext2.toLowerCase();
-  return (f) => noext(f) && f.toLowerCase().endsWith(ext2);
+var copyOptions = (o) => {
+  const copy = /* @__PURE__ */ Object.create(null);
+  for (const k in o)
+    copy[k] = o[k];
+  return copy;
 };
-var qmarksTestNocaseDot = ([$0, ext2 = ""]) => {
-  const noext = qmarksTestNoExtDot([$0]);
-  if (!ext2)
-    return noext;
-  ext2 = ext2.toLowerCase();
-  return (f) => noext(f) && f.toLowerCase().endsWith(ext2);
+var noOptions = {};
+var cachedMinimatch = (pattern, options) => {
+  var _a5, _b2, _c2;
+  options || (options = noOptions);
+  const key2 = optionsKey(options);
+  let mm = (_a5 = cache.get(key2)) == null ? void 0 : _a5.get(pattern);
+  if (mm)
+    return mm;
+  mm = (_c2 = (_b2 = oldCache.get(key2)) == null ? void 0 : _b2.get(pattern)) != null ? _c2 : new Minimatch(pattern, copyOptions(options));
+  const weight = cacheWeight(mm);
+  if (weight > cacheMaxEntryWeight)
+    return mm;
+  if (cacheSize >= cacheMax || cacheTotalWeight + weight > cacheMaxWeight) {
+    oldCache = cache;
+    cache = /* @__PURE__ */ new Map();
+    cacheSize = 0;
+    cacheTotalWeight = 0;
+  }
+  let byPattern = cache.get(key2);
+  if (!byPattern)
+    cache.set(key2, byPattern = /* @__PURE__ */ new Map());
+  byPattern.set(pattern, mm);
+  cacheSize++;
+  cacheTotalWeight += weight;
+  return mm;
 };
-var qmarksTestDot = ([$0, ext2 = ""]) => {
-  const noext = qmarksTestNoExtDot([$0]);
-  return !ext2 ? noext : (f) => noext(f) && f.endsWith(ext2);
-};
-var qmarksTest = ([$0, ext2 = ""]) => {
-  const noext = qmarksTestNoExt([$0]);
-  return !ext2 ? noext : (f) => noext(f) && f.endsWith(ext2);
-};
-var qmarksTestNoExt = ([$0]) => {
-  const len = $0.length;
-  return (f) => f.length === len && !f.startsWith(".");
-};
-var qmarksTestNoExtDot = ([$0]) => {
-  const len = $0.length;
-  return (f) => f.length === len && f !== "." && f !== "..";
-};
-var defaultPlatform = typeof process === "object" && process ? typeof process.env === "object" && process.env && process.env.__MINIMATCH_TESTING_PLATFORM__ || process.platform : "posix";
+var _a;
+var defaultPlatform = typeof process === "object" && process ? ((_a = process.env) == null ? void 0 : _a.__MINIMATCH_TESTING_PLATFORM__) || process.platform : "posix";
 var path = {
   win32: { sep: "\\" },
   posix: { sep: "/" }
@@ -4397,11 +4692,10 @@ var sep = defaultPlatform === "win32" ? path.win32.sep : path.posix.sep;
 minimatch.sep = sep;
 var GLOBSTAR = /* @__PURE__ */ Symbol("globstar **");
 minimatch.GLOBSTAR = GLOBSTAR;
-var qmark2 = "[^/]";
-var star2 = qmark2 + "*?";
-var twoStarDot = "(?:(?!(?:\\/|^)(?:\\.{1,2})($|\\/)).)*?";
-var twoStarNoDot = "(?:(?!(?:\\/|^)\\.).)*?";
-var filter = (pattern, options = {}) => (p) => minimatch(p, pattern, options);
+var filter = (pattern, options) => {
+  let mm;
+  return (p) => (mm != null ? mm : mm = cachedMinimatch(pattern, options)).match(p);
+};
 minimatch.filter = filter;
 var ext = (a, b = {}) => Object.assign({}, a, b);
 var defaults = (def) => {
@@ -4419,21 +4713,10 @@ var defaults = (def) => {
         return orig.defaults(ext(def, options)).Minimatch;
       }
     },
-    AST: class AST extends orig.AST {
-      /* c8 ignore start */
-      constructor(type, parent, options = {}) {
-        super(type, parent, ext(def, options));
-      }
-      /* c8 ignore stop */
-      static fromGlob(pattern, options = {}) {
-        return orig.AST.fromGlob(pattern, ext(def, options));
-      }
-    },
     unescape: (s, options = {}) => orig.unescape(s, ext(def, options)),
     escape: (s, options = {}) => orig.escape(s, ext(def, options)),
     filter: (pattern, options = {}) => orig.filter(pattern, ext(def, options)),
     defaults: (options) => orig.defaults(ext(def, options)),
-    makeRe: (pattern, options = {}) => orig.makeRe(pattern, ext(def, options)),
     braceExpand: (pattern, options = {}) => orig.braceExpand(pattern, ext(def, options)),
     match: (list, pattern, options = {}) => orig.match(list, pattern, ext(def, options)),
     sep: orig.sep,
@@ -4446,11 +4729,33 @@ var braceExpand = (pattern, options = {}) => {
   if (options.nobrace || !/\{(?:(?!\{).)*\}/.test(pattern)) {
     return [pattern];
   }
-  return expand(pattern, { max: options.braceExpandMax });
+  let p = pattern.replace(/\\\\/g, "\\\\\\\\");
+  if (options.windowsPathsNoEscape || options[AWE_KEY] === false) {
+    p = p.replace(/\[([{}])\]/g, "[\\$1]");
+  }
+  return expand(p, { max: options.braceExpandMax });
 };
 minimatch.braceExpand = braceExpand;
-var makeRe = (pattern, options = {}) => new Minimatch(pattern, options).makeRe();
-minimatch.makeRe = makeRe;
+var RANGE_MIN = 100;
+var rangeRe = /(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g;
+var inRepeatOrNegExt = (portion, mark) => {
+  const stack2 = [];
+  for (let i = 0; i < portion.length; i++) {
+    const c = portion.charAt(i);
+    if (c === "\\") {
+      i++;
+    } else if (c === mark) {
+      if (stack2.some((t) => t !== "@" && t !== "?"))
+        return true;
+    } else if (portion.charAt(i + 1) === "(" && "!?+*@".includes(c)) {
+      stack2.push(c);
+      i++;
+    } else if (c === ")") {
+      stack2.pop();
+    }
+  }
+  return false;
+};
 var match = (list, pattern, options = {}) => {
   const mm = new Minimatch(pattern, options);
   list = list.filter((f) => mm.match(f));
@@ -4461,8 +4766,142 @@ var match = (list, pattern, options = {}) => {
 };
 minimatch.match = match;
 var globMagic = /[?*]|[+@!]\(.*?\)|\[|\]/;
-var regExpEscape2 = (s) => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
-var _Minimatch_instances, matchGlobstar_fn, matchGlobStarBodySections_fn, matchOne_fn;
+var classEnd = (pattern, start) => {
+  let i = start + 1;
+  if (pattern.charAt(i) === "!" || pattern.charAt(i) === "^")
+    i++;
+  let sawStart = false;
+  for (; i < pattern.length; i++) {
+    const c = pattern.charAt(i);
+    if (c === "]" && sawStart)
+      return i;
+    sawStart = true;
+    if (c === "\\")
+      i++;
+  }
+  return -1;
+};
+var literal = (pattern, noext) => {
+  if (!noext && (pattern === "+()" || pattern === "@()"))
+    return pattern;
+  let lit2 = "";
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern.charAt(i);
+    if (c === "\\") {
+      lit2 += pattern.charAt(++i) || c;
+    } else if (c === "*" || c === "?") {
+      return void 0;
+    } else if (c === "[") {
+      const close = classEnd(pattern, i);
+      if (close === -1) {
+        lit2 += c;
+        continue;
+      }
+      let body = pattern.slice(i + 1, close);
+      if (body.startsWith("\\"))
+        body = body.slice(1);
+      if ([...body].length !== 1 || "!^".includes(pattern.charAt(i + 1))) {
+        return void 0;
+      }
+      lit2 += body;
+      i = close;
+    } else if (!noext && "+@!".includes(c) && pattern.charAt(i + 1) === "(" && pattern.includes(")", i + 2)) {
+      return void 0;
+    } else {
+      lit2 += c;
+    }
+  }
+  return lit2;
+};
+var MAX_EXTGLOBS = 256;
+var extglobCount = (pattern) => {
+  let n = 0;
+  for (let i = 0; i < pattern.length - 1; i++) {
+    const c = pattern.charAt(i);
+    if (c === "\\") {
+      i++;
+    } else if ("+@!?*".includes(c) && pattern.charAt(i + 1) === "(") {
+      n++;
+      i++;
+    }
+  }
+  return n;
+};
+var assertValidExtglobs = (pattern) => {
+  if (extglobCount(pattern) > MAX_EXTGLOBS) {
+    throw new TypeError("pattern has too many extglobs");
+  }
+};
+var extSafe = (pattern) => {
+  if (/^[?*+@]\(\)$/.test(pattern) || pattern.includes("[:"))
+    return false;
+  let depth2 = 0;
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern.charAt(i);
+    if (c === "\\") {
+      if (++i === pattern.length)
+        return false;
+    } else if (c === "[") {
+      const close = classEnd(pattern, i);
+      if (close !== -1)
+        i = close;
+    } else if ("+@!?*".includes(c) && pattern.charAt(i + 1) === "(") {
+      depth2++;
+      i++;
+    } else if (c === ")") {
+      if (!depth2--)
+        return false;
+    } else if (c === "|" && !depth2) {
+      return false;
+    }
+  }
+  return !depth2;
+};
+var lastSplit;
+var lastChecked;
+var portionMatch = (p, f) => typeof p === "string" ? f === p : f !== "" && p.testUnchecked(f);
+var endIndex = (p, last, lastStart, prev, prevStart) => portionMatch(p, last) ? lastStart : prev !== void 0 && portionMatch(p, prev) ? prevStart : -1;
+var isDots = (p) => p === "." || p === "..";
+var isDrive = (p) => typeof p === "string" && /^[a-z]:$/i.test(p);
+var isLongUNC = (p) => typeof p === "string" && /^unc$/i.test(p);
+var uncHost = (p) => {
+  if (p[0] !== "" || p[1] !== "")
+    return -1;
+  const h = p[2] !== "?" ? 2 : isLongUNC(p[3]) ? 4 : -1;
+  const host = p[h];
+  const share = p[h + 1];
+  return h !== -1 && host !== void 0 && host !== "" && host !== GLOBSTAR && share !== void 0 && share !== "" && share !== GLOBSTAR ? h : -1;
+};
+var walkable = (p, dot) => !isDots(p) && (dot || !p.startsWith("."));
+var dotPortion = (f, start, end, dot, sep2) => {
+  for (let k = start; k < end; ) {
+    if (f.charCodeAt(k) === 46) {
+      if (!dot)
+        return true;
+      const n = f.charCodeAt(k + 1) === 46 ? k + 2 : k + 1;
+      if (n >= end || isSep(f.charCodeAt(n), sep2))
+        return true;
+    }
+    const s = nextSep(f, k, sep2);
+    if (s === -1)
+      return false;
+    k = s + 1;
+    while (k < end && isSep(f.charCodeAt(k), sep2))
+      k++;
+  }
+  return false;
+};
+var isSep = (c, sep2) => sep2 === "/" ? c === 47 : sep2 === "\\" ? c === 92 : c === 47 || c === 92;
+var nextSep = (f, from, sep2) => {
+  if (sep2 !== "both")
+    return f.indexOf(sep2, from);
+  const s = f.indexOf("/", from);
+  const b = f.indexOf("\\", from);
+  return s === -1 ? b : b === -1 ? s : Math.min(s, b);
+};
+var lastSep = (f, from, sep2) => sep2 !== "both" ? f.lastIndexOf(sep2, from) : Math.max(f.lastIndexOf("/", from), f.lastIndexOf("\\", from));
+var PENDING = {};
+var _endCheck, _literalCheck, _level2, _form2, _literals, _shapes, _endRows, _matchers, _pending, _rangeMark, _globstarParts, _Minimatch_instances, norm_fn, rootIndex_fn, mergeKeys_fn, canMatch_fn, matchShape_fn, walk_fn, cachedSplit_fn, split_fn, levelTwoFileOptimize_fn, matchRow_fn, matchGlobstar_fn, getGlobstarParts_fn, matchGlobStarBodySections_fn, matchOne_fn, expandBraces_fn, slashSplit_fn;
 var Minimatch = class {
   constructor(pattern, options = {}) {
     __privateAdd(this, _Minimatch_instances);
@@ -4483,22 +4922,42 @@ var Minimatch = class {
     __publicField(this, "platform");
     __publicField(this, "windowsNoMagicRoot");
     __publicField(this, "maxGlobstarRecursion");
-    __publicField(this, "regexp");
-    var _a2;
+    // the path can be checked against the last portion, and the string
+    // portions, of each row before it is split. See #canMatch.
+    __privateAdd(this, _endCheck);
+    __privateAdd(this, _literalCheck);
+    // level 2 resolves `.` and `..` portions in the path
+    __privateAdd(this, _level2);
+    // the unicode normalization form, if any
+    __privateAdd(this, _form2);
+    // the string portions of each row in the set
+    __privateAdd(this, _literals, []);
+    // the rows that #canMatch can match without splitting the path
+    __privateAdd(this, _shapes, []);
+    // the rows whose last portion can be checked against the path's
+    __privateAdd(this, _endRows, []);
+    // brace expansion can make the same portion in many rows, so they
+    // share one Matcher, and the states that it caches
+    __privateAdd(this, _matchers, /* @__PURE__ */ new Map());
+    // parse() returns PENDING in place of a Matcher
+    __privateAdd(this, _pending, false);
+    // the char that marks numeric ranges in globSet, if any
+    __privateAdd(this, _rangeMark);
+    // the GlobstarParts of each pattern row, by start index and partial
+    __privateAdd(this, _globstarParts, /* @__PURE__ */ new WeakMap());
+    var _a5, _b2;
     assertValidPattern(pattern);
     options = options || {};
     this.options = options;
-    this.maxGlobstarRecursion = (_a2 = options.maxGlobstarRecursion) != null ? _a2 : 200;
+    this.maxGlobstarRecursion = (_a5 = options.maxGlobstarRecursion) != null ? _a5 : DEFAULT_GLOB_STAR_RECURSION_MAX;
     this.pattern = pattern;
     this.platform = options.platform || defaultPlatform;
     this.isWindows = this.platform === "win32";
-    const awe = "allowWindowsEscape";
-    this.windowsPathsNoEscape = !!options.windowsPathsNoEscape || options[awe] === false;
+    this.windowsPathsNoEscape = !!options.windowsPathsNoEscape || options[AWE_KEY] === false;
     if (this.windowsPathsNoEscape) {
       this.pattern = this.pattern.replace(/\\/g, "/");
     }
     this.preserveMultipleSlashes = !!options.preserveMultipleSlashes;
-    this.regexp = null;
     this.negate = false;
     this.nonegate = !!options.nonegate;
     this.comment = false;
@@ -4509,7 +4968,39 @@ var Minimatch = class {
     this.globSet = [];
     this.globParts = [];
     this.set = [];
+    __privateSet(this, _endCheck, !this.preserveMultipleSlashes);
+    __privateSet(this, _level2, ((_b2 = options.optimizationLevel) != null ? _b2 : 1) >= 2);
+    const n = options.normalize;
+    __privateSet(this, _form2, n === true ? "NFC" : n || void 0);
     this.make();
+    const drives = this.set.map((row) => __privateMethod(this, _Minimatch_instances, rootIndex_fn).call(this, row));
+    __privateSet(this, _endRows, this.set.map((row, r2) => __privateGet(this, _endCheck) && row.length - 1 > drives[r2]));
+    __privateSet(this, _literals, this.set.map((row, r2) => {
+      const end = __privateGet(this, _endRows)[r2] ? row.length - 1 : row.length;
+      const lits = row.slice(drives[r2] + 1, end).filter((p) => typeof p === "string" && !!p);
+      return [...new Set(lits)];
+    }));
+    __privateSet(this, _literalCheck, __privateGet(this, _literals).some((l) => l.length));
+    __privateSet(this, _shapes, this.set.map((row, r2) => {
+      const [p0, p1, p2] = row;
+      if (__privateGet(this, _endRows)[r2] && row.length === 2) {
+        if (p0 === GLOBSTAR && p1 !== GLOBSTAR)
+          return "tail";
+      }
+      if (__privateGet(this, _endRows)[r2] && options.matchBase && row.length === 1 && p0 !== GLOBSTAR && p0 !== "") {
+        return "base";
+      }
+      if (!__privateGet(this, _endCheck) || drives[r2] !== -1)
+        return void 0;
+      if (row.length === 3 && p0 === GLOBSTAR && p2 === GLOBSTAR && p1 !== GLOBSTAR && p1 !== "" && // the portion between is only matched below this limit
+      this.maxGlobstarRecursion > 0) {
+        return "mid";
+      }
+      if (row.length === 2 && p1 === GLOBSTAR && p0 !== GLOBSTAR && p0 !== "") {
+        return "head";
+      }
+      return void 0;
+    }));
   }
   hasMagic() {
     if (this.options.magicalBraces && this.set.length > 1) {
@@ -4523,8 +5014,6 @@ var Minimatch = class {
     }
     return false;
   }
-  debug(..._) {
-  }
   make() {
     const pattern = this.pattern;
     const options = this.options;
@@ -4537,40 +5026,102 @@ var Minimatch = class {
       return;
     }
     this.parseNegate();
-    this.globSet = [...new Set(this.braceExpand())];
-    if (options.debug) {
-      this.debug = (...args) => console.error(...args);
-    }
-    this.debug(this.pattern, this.globSet);
-    const rawGlobParts = this.globSet.map((s) => this.slashSplit(s));
+    this.globSet = [...new Set(__privateMethod(this, _Minimatch_instances, expandBraces_fn).call(this))];
+    const rawGlobParts = this.globSet.map((s) => __privateMethod(this, _Minimatch_instances, slashSplit_fn).call(this, s));
     this.globParts = this.preprocess(rawGlobParts);
-    this.debug(this.pattern, this.globParts);
-    let set = this.globParts.map((s, _, __) => {
+    __privateSet(this, _pending, true);
+    let set2 = this.globParts.map((s, _, __) => {
       if (this.isWindows && this.windowsNoMagicRoot) {
-        const isUNC = s[0] === "" && s[1] === "" && (s[2] === "?" || !globMagic.test(s[2])) && !globMagic.test(s[3]);
-        const isDrive = /^[a-z]:/i.test(s[0]);
+        const n = s[2] === "?" && isLongUNC(s[3]) ? 6 : 4;
+        const isUNC = s[0] === "" && s[1] === "" && (s[2] === "?" || !globMagic.test(s[2])) && s.slice(3, n).every((p) => !globMagic.test(p));
+        const isDrive2 = /^[a-z]:/i.test(s[0]);
         if (isUNC) {
           return [
-            ...s.slice(0, 4),
-            ...s.slice(4).map((ss) => this.parse(ss))
+            ...s.slice(0, n).map((p) => __privateMethod(this, _Minimatch_instances, norm_fn).call(this, p)),
+            ...s.slice(n).map((ss) => this.parse(ss))
           ];
-        } else if (isDrive) {
-          return [s[0], ...s.slice(1).map((ss) => this.parse(ss))];
+        } else if (isDrive2) {
+          return [
+            __privateMethod(this, _Minimatch_instances, norm_fn).call(this, s[0]),
+            ...s.slice(1).map((ss) => this.parse(ss))
+          ];
         }
       }
       return s.map((ss) => this.parse(ss));
     });
-    this.debug(this.pattern, set);
-    this.set = set.filter((s) => s.indexOf(false) === -1);
+    this.set = set2.filter((s) => s.indexOf(false) === -1);
     if (this.isWindows) {
       for (let i = 0; i < this.set.length; i++) {
         const p = this.set[i];
-        if (p[0] === "" && p[1] === "" && this.globParts[i][2] === "?" && typeof p[3] === "string" && /^[a-z]:$/i.test(p[3])) {
+        if (p[0] === "" && p[1] === "" && this.globParts[i][2] === "?" && (isDrive(p[3]) || isLongUNC(this.globParts[i][3]))) {
+          if (isLongUNC(this.globParts[i][3]))
+            p[3] = "UNC";
           p[2] = "?";
         }
       }
     }
-    this.debug(this.pattern, this.set);
+    if (!options.noext)
+      this.mergeRows();
+    __privateSet(this, _pending, false);
+    this.set.forEach((row, i) => {
+      for (let k = 0; k < row.length; k++) {
+        if (row[k] === PENDING) {
+          row[k] = this.parse(this.globParts[i][k]);
+        }
+      }
+    });
+  }
+  // Merge rows that only differ in one portion, where each of them
+  // is a Matcher, into one row that matches any of them with
+  // `@(a|b|...)`. Then a path is only walked once for all of them,
+  // for example with `**/*.{js,ts}`.
+  mergeRows() {
+    let merged = true;
+    while (merged) {
+      merged = false;
+      if (this.set.length < 2)
+        return;
+      let keys = __privateMethod(this, _Minimatch_instances, mergeKeys_fn).call(this);
+      const len = Math.max(0, ...this.set.map((r2) => r2.length));
+      for (let k = 0; k < len; k++) {
+        const groups = /* @__PURE__ */ new Map();
+        const R = this.set.length + 1;
+        this.set.forEach((row, i) => {
+          if (!(row[k] instanceof Matcher || row[k] === PENDING) || !extSafe(this.globParts[i][k])) {
+            return;
+          }
+          const { pre, suf } = keys[i];
+          const key2 = pre[k] * R + suf[k + 1];
+          const g = groups.get(key2);
+          if (g)
+            g.push(i);
+          else
+            groups.set(key2, [i]);
+        });
+        const drop = /* @__PURE__ */ new Set();
+        for (const g of groups.values()) {
+          if (g.length < 2)
+            continue;
+          const [first, ...rest] = g;
+          const alts = g.map((i) => this.globParts[i][k]);
+          const glob = `@(${alts.join("|")})`;
+          if (extglobCount(glob) > MAX_EXTGLOBS)
+            continue;
+          this.globParts[first][k] = glob;
+          this.set[first][k] = this.parse(glob);
+          for (const i of rest)
+            drop.add(i);
+        }
+        if (drop.size) {
+          merged = true;
+          this.set = this.set.filter((_, i) => !drop.has(i));
+          this.globParts = this.globParts.filter((_, i) => !drop.has(i));
+          if (this.set.length < 2)
+            return;
+          keys = __privateMethod(this, _Minimatch_instances, mergeKeys_fn).call(this);
+        }
+      }
+    }
   }
   // various transforms to equivalent pattern sets that are
   // faster to process in a filesystem walk.  The goal is to
@@ -4617,57 +5168,23 @@ var Minimatch = class {
   // get rid of adjascent ** and resolve .. portions
   levelOneOptimize(globParts) {
     return globParts.map((parts) => {
-      parts = parts.reduce((set, part) => {
-        const prev = set[set.length - 1];
+      const root4 = __privateMethod(this, _Minimatch_instances, rootIndex_fn).call(this, parts) + 1;
+      parts = parts.reduce((set2, part) => {
+        const prev = set2[set2.length - 1];
         if (part === "**" && prev === "**") {
-          return set;
+          return set2;
         }
         if (part === "..") {
-          if (prev && prev !== ".." && prev !== "." && prev !== "**") {
-            set.pop();
-            return set;
+          if (set2.length > root4 && prev && prev !== ".." && prev !== "." && prev !== "**") {
+            set2.pop();
+            return set2;
           }
         }
-        set.push(part);
-        return set;
+        set2.push(part);
+        return set2;
       }, []);
       return parts.length === 0 ? [""] : parts;
     });
-  }
-  levelTwoFileOptimize(parts) {
-    if (!Array.isArray(parts)) {
-      parts = this.slashSplit(parts);
-    }
-    let didSomething = false;
-    do {
-      didSomething = false;
-      if (!this.preserveMultipleSlashes) {
-        for (let i = 1; i < parts.length - 1; i++) {
-          const p = parts[i];
-          if (i === 1 && p === "" && parts[0] === "")
-            continue;
-          if (p === "." || p === "") {
-            didSomething = true;
-            parts.splice(i, 1);
-            i--;
-          }
-        }
-        if (parts[0] === "." && parts.length === 2 && (parts[1] === "." || parts[1] === "")) {
-          didSomething = true;
-          parts.pop();
-        }
-      }
-      let dd = 0;
-      while (-1 !== (dd = parts.indexOf("..", dd + 1))) {
-        const p = parts[dd - 1];
-        if (p && p !== "." && p !== ".." && p !== "**" && !(this.isWindows && /^[a-z]:$/i.test(p))) {
-          didSomething = true;
-          parts.splice(dd - 1, 2);
-          dd -= 2;
-        }
-      }
-    } while (didSomething);
-    return parts.length === 0 ? [""] : parts;
   }
   // First phase: single-pattern processing
   // <pre> is 1 or more portions
@@ -4688,6 +5205,9 @@ var Minimatch = class {
   // **/*/<rest> -> */**/<rest> <== not valid because ** doesn't follow
   // this WOULD be allowed if ** did follow symlinks, or * didn't
   firstPhasePreProcess(globParts) {
+    const { braceExpandMax = DEFAULT_BRACE_EXPAND_MAX } = this.options;
+    let splitCells = 0;
+    const maxSplitCells = 1e6;
     let didSomething = false;
     do {
       didSomething = false;
@@ -4701,18 +5221,23 @@ var Minimatch = class {
           if (gss > gs) {
             parts.splice(gs + 1, gss - gs);
           }
-          let next = parts[gs + 1];
+          let next2 = parts[gs + 1];
           const p = parts[gs + 2];
           const p2 = parts[gs + 3];
-          if (next !== "..")
+          if (next2 !== "..")
             continue;
           if (!p || p === "." || p === ".." || !p2 || p2 === "." || p2 === "..") {
             continue;
+          }
+          const addedCells = parts.length - 1;
+          if (globParts.length >= braceExpandMax || splitCells + addedCells > maxSplitCells) {
+            throw new RangeError(`optimizationLevel 2: too many patterns from '**/..'`);
           }
           didSomething = true;
           parts.splice(gs, 1);
           const other = parts.slice(0);
           other[gs] = "**";
+          splitCells += addedCells;
           globParts.push(other);
           gs--;
         }
@@ -4732,7 +5257,8 @@ var Minimatch = class {
             parts.pop();
           }
         }
-        let dd = 0;
+        const root4 = __privateMethod(this, _Minimatch_instances, rootIndex_fn).call(this, parts) + 1;
+        let dd = root4;
         while (-1 !== (dd = parts.indexOf("..", dd + 1))) {
           const p = parts[dd - 1];
           if (p && p !== "." && p !== ".." && p !== "**") {
@@ -4742,7 +5268,7 @@ var Minimatch = class {
             parts.splice(dd - 1, 2, ...splin);
             if (parts.length === 0)
               parts.push("");
-            dd -= 2;
+            dd = Math.max(dd - 2, root4);
           }
         }
       }
@@ -4750,60 +5276,53 @@ var Minimatch = class {
     return globParts;
   }
   // second phase: multi-pattern dedupes
-  // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
   // {<pre>/<rest>,<pre>/<rest>} -> <pre>/<rest>
-  // {<pre>/**/<rest>,<pre>/<rest>} -> <pre>/**/<rest>
-  //
-  // {<pre>/**/<rest>,<pre>/**/<p>/<rest>} -> <pre>/**/<rest>
-  // ^-- not valid because ** doens't follow symlinks
+  // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
   secondPhasePreProcess(globParts) {
-    for (let i = 0; i < globParts.length - 1; i++) {
-      for (let j = i + 1; j < globParts.length; j++) {
-        const matched = this.partsMatch(globParts[i], globParts[j], !this.preserveMultipleSlashes);
-        if (matched) {
-          globParts[i] = [];
-          globParts[j] = matched;
-          break;
-        }
-      }
-    }
-    return globParts.filter((gs) => gs.length);
-  }
-  partsMatch(a, b, emptyGSMatch = false) {
-    let ai = 0;
-    let bi = 0;
-    let result = [];
-    let which = "";
-    while (ai < a.length && bi < b.length) {
-      if (a[ai] === b[bi]) {
-        result.push(which === "b" ? b[bi] : a[ai]);
-        ai++;
-        bi++;
-      } else if (emptyGSMatch && a[ai] === "**" && b[bi] === a[ai + 1]) {
-        result.push(a[ai]);
-        ai++;
-      } else if (emptyGSMatch && b[bi] === "**" && a[ai] === b[bi + 1]) {
-        result.push(b[bi]);
-        bi++;
-      } else if (a[ai] === "*" && b[bi] && (this.options.dot || !b[bi].startsWith(".")) && b[bi] !== "**") {
-        if (which === "b")
-          return false;
-        which = "a";
-        result.push(a[ai]);
-        ai++;
-        bi++;
-      } else if (b[bi] === "*" && a[ai] && (this.options.dot || !a[ai].startsWith(".")) && a[ai] !== "**") {
-        if (which === "a")
-          return false;
-        which = "b";
-        result.push(b[bi]);
-        ai++;
-        bi++;
-      } else {
+    const keys = /* @__PURE__ */ new Set();
+    const rows = globParts.filter((parts) => {
+      const key2 = parts.join("/");
+      if (keys.has(key2))
         return false;
+      keys.add(key2);
+      return true;
+    });
+    const stars = /* @__PURE__ */ new Map();
+    for (const parts of rows) {
+      const s = [];
+      for (let i = 0; i < parts.length; i++) {
+        if (parts[i] === "*")
+          s.push(i);
       }
+      if (s.length)
+        stars.set(s.join(","), s);
     }
-    return a.length === b.length && result;
+    if (!stars.size || rows.length * stars.size > 1e5)
+      return rows;
+    const { dot } = this.options;
+    return rows.filter((parts) => {
+      for (const s of stars.values()) {
+        if (s[s.length - 1] >= parts.length)
+          continue;
+        const c = [...parts];
+        let ok = true;
+        let changed = false;
+        for (const i of s) {
+          const p = parts[i];
+          if (p === "*")
+            continue;
+          if (!p || p === "**" || !dot && p.startsWith(".")) {
+            ok = false;
+            break;
+          }
+          c[i] = "*";
+          changed = true;
+        }
+        if (ok && changed && keys.has(c.join("/")))
+          return false;
+      }
+      return true;
+    });
   }
   parseNegate() {
     if (this.nonegate)
@@ -4819,42 +5338,6 @@ var Minimatch = class {
       this.pattern = pattern.slice(negateOffset);
     this.negate = negate;
   }
-  // set partial to true to test if, for example,
-  // "/a/b" matches the start of "/*/b/*/d"
-  // Partial means, if you run out of file before you run
-  // out of pattern, then that's fine, as long as all
-  // the parts match.
-  matchOne(file, pattern, partial = false) {
-    let fileStartIndex = 0;
-    let patternStartIndex = 0;
-    if (this.isWindows) {
-      const fileDrive = typeof file[0] === "string" && /^[a-z]:$/i.test(file[0]);
-      const fileUNC = !fileDrive && file[0] === "" && file[1] === "" && file[2] === "?" && /^[a-z]:$/i.test(file[3]);
-      const patternDrive = typeof pattern[0] === "string" && /^[a-z]:$/i.test(pattern[0]);
-      const patternUNC = !patternDrive && pattern[0] === "" && pattern[1] === "" && pattern[2] === "?" && typeof pattern[3] === "string" && /^[a-z]:$/i.test(pattern[3]);
-      const fdi = fileUNC ? 3 : fileDrive ? 0 : void 0;
-      const pdi = patternUNC ? 3 : patternDrive ? 0 : void 0;
-      if (typeof fdi === "number" && typeof pdi === "number") {
-        const [fd, pd] = [
-          file[fdi],
-          pattern[pdi]
-        ];
-        if (fd.toLowerCase() === pd.toLowerCase()) {
-          pattern[pdi] = fd;
-          patternStartIndex = pdi;
-          fileStartIndex = fdi;
-        }
-      }
-    }
-    const { optimizationLevel = 1 } = this.options;
-    if (optimizationLevel >= 2) {
-      file = this.levelTwoFileOptimize(file);
-    }
-    if (pattern.includes(GLOBSTAR)) {
-      return __privateMethod(this, _Minimatch_instances, matchGlobstar_fn).call(this, file, pattern, partial, fileStartIndex, patternStartIndex);
-    }
-    return __privateMethod(this, _Minimatch_instances, matchOne_fn).call(this, file, pattern, partial, fileStartIndex, patternStartIndex);
-  }
   braceExpand() {
     return braceExpand(this.pattern, this.options);
   }
@@ -4865,98 +5348,31 @@ var Minimatch = class {
       return GLOBSTAR;
     if (pattern === "")
       return "";
-    let m;
-    let fastTest = null;
-    if (m = pattern.match(starRE)) {
-      fastTest = options.dot ? starTestDot : starTest;
-    } else if (m = pattern.match(starDotExtRE)) {
-      fastTest = (options.nocase ? options.dot ? starDotExtTestNocaseDot : starDotExtTestNocase : options.dot ? starDotExtTestDot : starDotExtTest)(m[1]);
-    } else if (m = pattern.match(qmarksRE)) {
-      fastTest = (options.nocase ? options.dot ? qmarksTestNocaseDot : qmarksTestNocase : options.dot ? qmarksTestDot : qmarksTest)(m);
-    } else if (m = pattern.match(starDotStarRE)) {
-      fastTest = options.dot ? starDotStarTestDot : starDotStarTest;
-    } else if (m = pattern.match(dotStarRE)) {
-      fastTest = dotStarTest;
+    const { nocase, nocaseMagicOnly, noext = false, dot, normalize: normalize2 } = options;
+    const rangeMark = __privateGet(this, _rangeMark);
+    const lit2 = rangeMark && pattern.includes(rangeMark) ? void 0 : literal(pattern, noext);
+    if (lit2 !== void 0 && !(nocase && !nocaseMagicOnly && pattern.toUpperCase() !== pattern.toLowerCase())) {
+      return __privateMethod(this, _Minimatch_instances, norm_fn).call(this, lit2);
     }
-    const re = AST.fromGlob(pattern, this.options).toMMPattern();
-    if (fastTest && typeof re === "object") {
-      Reflect.defineProperty(re, "test", { value: fastTest });
-    }
-    return re;
-  }
-  makeRe() {
-    if (this.regexp || this.regexp === false)
-      return this.regexp;
-    const set = this.set;
-    if (!set.length) {
-      this.regexp = false;
-      return this.regexp;
-    }
-    const options = this.options;
-    const twoStar = options.noglobstar ? star2 : options.dot ? twoStarDot : twoStarNoDot;
-    const flags = new Set(options.nocase ? ["i"] : []);
-    let re = set.map((pattern) => {
-      const pp = pattern.map((p) => {
-        if (p instanceof RegExp) {
-          for (const f of p.flags.split(""))
-            flags.add(f);
-        }
-        return typeof p === "string" ? regExpEscape2(p) : p === GLOBSTAR ? GLOBSTAR : p._src;
+    if (__privateGet(this, _pending))
+      return PENDING;
+    let m = __privateGet(this, _matchers).get(pattern);
+    if (!m) {
+      if (!noext)
+        assertValidExtglobs(pattern);
+      m = new Matcher(pattern, {
+        nocase,
+        noext,
+        dot,
+        normalize: normalize2,
+        ...rangeMark && { rangeMark }
       });
-      pp.forEach((p, i) => {
-        const next = pp[i + 1];
-        const prev = pp[i - 1];
-        if (p !== GLOBSTAR || prev === GLOBSTAR) {
-          return;
-        }
-        if (prev === void 0) {
-          if (next !== void 0 && next !== GLOBSTAR) {
-            pp[i + 1] = "(?:\\/|" + twoStar + "\\/)?" + next;
-          } else {
-            pp[i] = twoStar;
-          }
-        } else if (next === void 0) {
-          pp[i - 1] = prev + "(?:\\/|\\/" + twoStar + ")?";
-        } else if (next !== GLOBSTAR) {
-          pp[i - 1] = prev + "(?:\\/|\\/" + twoStar + "\\/)" + next;
-          pp[i + 1] = GLOBSTAR;
-        }
-      });
-      const filtered = pp.filter((p) => p !== GLOBSTAR);
-      if (this.partial && filtered.length >= 1) {
-        const prefixes = [];
-        for (let i = 1; i <= filtered.length; i++) {
-          prefixes.push(filtered.slice(0, i).join("/"));
-        }
-        return "(?:" + prefixes.join("|") + ")";
-      }
-      return filtered.join("/");
-    }).join("|");
-    const [open2, close] = set.length > 1 ? ["(?:", ")"] : ["", ""];
-    re = "^" + open2 + re + close + "$";
-    if (this.partial) {
-      re = "^(?:\\/|" + open2 + re.slice(1, -1) + close + ")$";
+      __privateGet(this, _matchers).set(pattern, m);
     }
-    if (this.negate)
-      re = "^(?!" + re + ").+$";
-    try {
-      this.regexp = new RegExp(re, [...flags].join(""));
-    } catch (e) {
-      this.regexp = false;
-    }
-    return this.regexp;
-  }
-  slashSplit(p) {
-    if (this.preserveMultipleSlashes) {
-      return p.split("/");
-    } else if (this.isWindows && /^\/\/[^/]+/.test(p)) {
-      return ["", ...p.split(/\/+/)];
-    } else {
-      return p.split(/\/+/);
-    }
+    return m;
   }
   match(f, partial = this.partial) {
-    this.debug("match", f, this.pattern);
+    var _a5;
     if (this.comment) {
       return false;
     }
@@ -4967,25 +5383,31 @@ var Minimatch = class {
       return true;
     }
     const options = this.options;
-    if (this.isWindows) {
-      f = f.split("\\").join("/");
+    let split = __privateMethod(this, _Minimatch_instances, cachedSplit_fn).call(this, f);
+    if (!split) {
+      if (!partial && !__privateGet(this, _form2) && (__privateGet(this, _endCheck) || __privateGet(this, _literalCheck)) && lastChecked !== f) {
+        lastChecked = f;
+        const can = __privateMethod(this, _Minimatch_instances, canMatch_fn).call(this, f);
+        if (can === "no")
+          return options.flipNegate ? false : this.negate;
+        if (can === "yes")
+          return options.flipNegate ? true : !this.negate;
+      }
+      split = __privateMethod(this, _Minimatch_instances, split_fn).call(this, f);
     }
-    const ff = this.slashSplit(f);
-    this.debug(this.pattern, "split", ff);
-    const set = this.set;
-    this.debug(this.pattern, "set", set);
+    const ff = split.parts;
+    const resolved = __privateGet(this, _level2) ? (_a5 = split.resolved) != null ? _a5 : split.resolved = __privateMethod(this, _Minimatch_instances, levelTwoFileOptimize_fn).call(this, ff) : ff;
+    const set2 = this.set;
     let filename = ff[ff.length - 1];
     if (!filename) {
       for (let i = ff.length - 2; !filename && i >= 0; i--) {
         filename = ff[i];
       }
     }
-    for (const pattern of set) {
-      let file = ff;
-      if (options.matchBase && pattern.length === 1) {
-        file = [filename];
-      }
-      const hit = this.matchOne(file, pattern, partial);
+    for (let r2 = 0; r2 < set2.length; r2++) {
+      const pattern = set2[r2];
+      const shape = partial ? void 0 : __privateGet(this, _shapes)[r2];
+      const hit = shape === "base" ? portionMatch(pattern[0], filename) : shape ? __privateMethod(this, _Minimatch_instances, matchShape_fn).call(this, resolved, pattern, shape) : options.matchBase && pattern.length === 1 ? __privateMethod(this, _Minimatch_instances, matchRow_fn).call(this, [filename], [filename], pattern, partial) : __privateMethod(this, _Minimatch_instances, matchRow_fn).call(this, ff, resolved, pattern, partial);
       if (hit) {
         if (options.flipNegate) {
           return true;
@@ -5002,26 +5424,352 @@ var Minimatch = class {
     return minimatch.defaults(def).Minimatch;
   }
 };
+_endCheck = new WeakMap();
+_literalCheck = new WeakMap();
+_level2 = new WeakMap();
+_form2 = new WeakMap();
+_literals = new WeakMap();
+_shapes = new WeakMap();
+_endRows = new WeakMap();
+_matchers = new WeakMap();
+_pending = new WeakMap();
+_rangeMark = new WeakMap();
+_globstarParts = new WeakMap();
 _Minimatch_instances = new WeakSet();
-matchGlobstar_fn = function(file, pattern, partial, fileIndex, patternIndex) {
-  const firstgs = pattern.indexOf(GLOBSTAR, patternIndex);
-  const lastgs = pattern.lastIndexOf(GLOBSTAR);
-  const [head, body, tail] = partial ? [
-    pattern.slice(patternIndex, firstgs),
-    pattern.slice(firstgs + 1),
-    []
-  ] : [
-    pattern.slice(patternIndex, firstgs),
-    pattern.slice(firstgs + 1, lastgs),
-    pattern.slice(lastgs + 1)
-  ];
-  if (head.length) {
-    const fileHead = file.slice(fileIndex, fileIndex + head.length);
-    if (!__privateMethod(this, _Minimatch_instances, matchOne_fn).call(this, fileHead, head, partial, 0, 0)) {
+// a string portion of a pattern, normalized if the option is set
+norm_fn = function(p) {
+  return __privateGet(this, _form2) ? p.normalize(__privateGet(this, _form2)) : p;
+};
+// On Windows, the index of the last root portion of a row, as
+// #matchRow finds it: 0 for `c:/...`, 3 for `//?/c:/...` and
+// `//host/share/...`, and 5 for `//?/UNC/host/share/...`. Otherwise
+// -1.
+rootIndex_fn = function(row) {
+  if (!this.isWindows)
+    return -1;
+  if (isDrive(row[0]))
+    return 0;
+  const uncDrive = row[0] === "" && row[1] === "" && row[2] === "?" && isDrive(row[3]);
+  if (uncDrive)
+    return 3;
+  const h = uncHost(row);
+  return h === -1 ? -1 : h + 1;
+};
+// For each row, number ids for its prefixes and suffixes, such that
+// pre[k] identifies parts[0..k) and suf[k] identifies parts[k..n).
+// Two rows are the same other than at portion k exactly when they
+// have the same pre[k] and suf[k + 1]. This is linear in the size of
+// the rows, where joining the whole row for every k was quadratic.
+mergeKeys_fn = function() {
+  const partIds = /* @__PURE__ */ new Map();
+  const ids = this.globParts.map((parts) => parts.map((s) => {
+    let id = partIds.get(s);
+    if (id === void 0)
+      partIds.set(s, id = partIds.size);
+    return id;
+  }));
+  const P = partIds.size;
+  const len = Math.max(0, ...ids.map((r2) => r2.length));
+  const keys = ids.map((r2) => ({
+    pre: [0],
+    suf: new Array(r2.length + 1).fill(0)
+  }));
+  for (let k = 0; k < len; k++) {
+    const m = /* @__PURE__ */ new Map();
+    ids.forEach((r2, i) => {
+      if (k >= r2.length)
+        return;
+      const { pre } = keys[i];
+      const key2 = pre[k] * P + r2[k];
+      let id = m.get(key2);
+      if (id === void 0)
+        m.set(key2, id = m.size + 1);
+      pre.push(id);
+    });
+  }
+  for (let k = len - 1; k >= 0; k--) {
+    const m = /* @__PURE__ */ new Map();
+    ids.forEach((r2, i) => {
+      if (k >= r2.length)
+        return;
+      const { suf } = keys[i];
+      const key2 = suf[k + 1] * P + r2[k];
+      let id = m.get(key2);
+      if (id === void 0)
+        m.set(key2, id = m.size + 1);
+      suf[k] = id;
+    });
+  }
+  return keys;
+};
+// Check the path against each row before it is split. 'no' if no
+// row can match, so it does not need to be split. 'yes' if a row of
+// `**` and one more portion matches. 'maybe' if it must be split to
+// know. None of this applies with partial, where the path can end
+// before the row does.
+//
+// On Windows, `\` is a separator in the path too, and the portions of
+// a row up to its drive letter or UNC share are not checked (see
+// #rootIndex).
+//
+// Each string portion of a row must be a portion of the path, so the
+// path must contain it. Level 2 can only take portions out of the
+// path, so this is still true then.
+//
+// The last portion of a row must match the last portion of the path,
+// or the one before a trailing `/` (as a/* and a/**/* match a/b/).
+// This does not apply to rows that end in **, rows that end in a
+// root, or preserveMultipleSlashes (which can leave more
+// than one '' at the end). At level 2, it does not apply if that
+// portion is `.` or `..`, which can be
+// resolved away. Level 2 only takes other portions out of the
+// middle of the path.
+//
+// A row of `**/x` then matches if the ** can walk the portions
+// before the one that x matches, the same as #matchGlobstar. At
+// level 2, this is only known if none of them are `.` or `..`, so
+// that the path does not change when it is resolved.
+canMatch_fn = function(f) {
+  const sep2 = !this.isWindows || !f.includes("\\") ? "/" : f.includes("/") ? "both" : "\\";
+  let ends = __privateGet(this, _endCheck) ? 0 : -1;
+  let last = "";
+  let lastStart = 0;
+  let prev;
+  let prevStart = 0;
+  const dot = !!this.options.dot;
+  ROWS: for (let r2 = 0; r2 < this.set.length; r2++) {
+    const row = this.set[r2];
+    const p = row[row.length - 1];
+    let end = ends !== -1 && __privateGet(this, _endRows)[r2] && p !== GLOBSTAR;
+    if (end && ends === 0) {
+      const i = lastSep(f, f.length, sep2);
+      lastStart = i + 1;
+      last = f.slice(lastStart);
+      if (last === "" && i >= 0) {
+        let j = i;
+        while (j > 0 && isSep(f.charCodeAt(j - 1), sep2))
+          j--;
+        prevStart = j === 0 ? 0 : lastSep(f, j - 1, sep2) + 1;
+        prev = f.slice(prevStart, j);
+      }
+      const resolves = __privateGet(this, _level2) && (isDots(last) || last === "" && prev !== void 0 && isDots(prev));
+      ends = resolves ? -1 : 1;
+      end = !resolves;
+    }
+    let tailStart = -1;
+    if (end && typeof p === "string") {
+      tailStart = endIndex(p, last, lastStart, prev, prevStart);
+      if (tailStart === -1)
+        continue;
+    }
+    if (__privateGet(this, _literalCheck)) {
+      for (const l of __privateGet(this, _literals)[r2]) {
+        if (!f.includes(l))
+          continue ROWS;
+      }
+    }
+    if (end && typeof p === "object") {
+      tailStart = endIndex(p, last, lastStart, prev, prevStart);
+      if (tailStart === -1)
+        continue;
+    }
+    const shape = __privateGet(this, _shapes)[r2];
+    if (shape === "base" && end)
+      return "yes";
+    if (shape === "tail" && end) {
+      if (__privateGet(this, _level2) && dotPortion(f, 0, tailStart, true, sep2)) {
+        return "maybe";
+      }
+      if (!dotPortion(f, 0, tailStart, dot, sep2))
+        return "yes";
+      continue;
+    }
+    if (shape === "mid" || shape === "head") {
+      const m = __privateMethod(this, _Minimatch_instances, walk_fn).call(this, f, row, shape === "head", dot, sep2);
+      if (m !== "no")
+        return m;
+      continue;
+    }
+    return "maybe";
+  }
+  return "no";
+};
+// Match a row of a known shape against the split path, the same as
+// #matchGlobstar and #matchGlobStarBodySections do. None of these
+// rows have a drive letter, so they start at the first portion.
+matchShape_fn = function(file, row, shape) {
+  const dot = !!this.options.dot;
+  const n = file.length;
+  if (shape === "head") {
+    if (n < 2 || !portionMatch(row[0], file[0])) {
       return false;
     }
-    fileIndex += head.length;
-    patternIndex += head.length;
+    for (let i = 1; i < n; i++)
+      if (!walkable(file[i], dot))
+        return false;
+    return true;
+  }
+  const x = row[1];
+  if (shape === "tail") {
+    let t = n - 1;
+    if (!portionMatch(x, file[t])) {
+      if (file[t] !== "" || n === 1 || !portionMatch(x, file[--t])) {
+        return false;
+      }
+    }
+    for (let i = 0; i < t; i++)
+      if (!walkable(file[i], dot))
+        return false;
+    return true;
+  }
+  for (let k = 0; k < n; k++) {
+    if (portionMatch(x, file[k]) && k + 1 < n) {
+      let i = k + 1;
+      while (i < n && walkable(file[i], dot))
+        i++;
+      if (i === n)
+        return true;
+    }
+    if (!walkable(file[k], dot))
+      return false;
+  }
+  return false;
+};
+// Match a row of `**/x/**` or `x/**` against the path, the same as
+// #matchGlobstar and #matchGlobStarBodySections do once it is split.
+// x must match a portion (the first one, for `x/**`), the ** before
+// it must be able to walk the portions before that one, and there
+// must be a portion after it, which the ** after it can walk. At
+// level 2, this is only known if no portion is `.` or `..`.
+walk_fn = function(f, row, head2, dot, sep2) {
+  if (__privateGet(this, _level2) && dotPortion(f, 0, f.length, true, sep2))
+    return "maybe";
+  const x = row[head2 ? 0 : 1];
+  let s = 0;
+  for (let e = nextSep(f, s, sep2); e !== -1; e = nextSep(f, s, sep2)) {
+    let next2 = e + 1;
+    while (next2 < f.length && isSep(f.charCodeAt(next2), sep2))
+      next2++;
+    const hit = typeof x === "string" ? e - s === x.length && f.startsWith(x, s) : e > s && x.testUnchecked(f.slice(s, e));
+    if (hit && !dotPortion(f, next2, f.length, dot, sep2))
+      return "yes";
+    if (head2 || dotPortion(f, s, next2, dot, sep2))
+      return "no";
+    s = next2;
+  }
+  return "no";
+};
+// the last split, if it was the same path with the same split
+// settings
+cachedSplit_fn = function(f) {
+  const last = lastSplit;
+  return (last == null ? void 0 : last.f) === f && last.isWindows === this.isWindows && last.preserveMultipleSlashes === this.preserveMultipleSlashes && last.normalize === __privateGet(this, _form2) ? last : void 0;
+};
+// split a path for match(), and keep the parts for the next call
+split_fn = function(f) {
+  const { isWindows, preserveMultipleSlashes } = this;
+  let parts = __privateMethod(this, _Minimatch_instances, slashSplit_fn).call(this, isWindows ? f.split("\\").join("/") : f);
+  const normalize2 = __privateGet(this, _form2);
+  if (normalize2)
+    parts = parts.map((p) => p.normalize(normalize2));
+  lastSplit = {
+    f,
+    isWindows,
+    preserveMultipleSlashes,
+    normalize: normalize2,
+    parts
+  };
+  return lastSplit;
+};
+// resolve `.` and `..` portions of a path, for level 2
+levelTwoFileOptimize_fn = function(file) {
+  const parts = [...file];
+  let didSomething = false;
+  do {
+    didSomething = false;
+    if (!this.preserveMultipleSlashes) {
+      for (let i = 1; i < parts.length - 1; i++) {
+        const p = parts[i];
+        if (i === 1 && p === "" && parts[0] === "")
+          continue;
+        if (p === "." || p === "") {
+          didSomething = true;
+          parts.splice(i, 1);
+          i--;
+        }
+      }
+      if (parts[0] === "." && parts.length === 2 && (parts[1] === "." || parts[1] === "")) {
+        didSomething = true;
+        parts.pop();
+      }
+    }
+    const root4 = __privateMethod(this, _Minimatch_instances, rootIndex_fn).call(this, parts) + 1;
+    let dd = root4;
+    while (-1 !== (dd = parts.indexOf("..", dd + 1))) {
+      const p = parts[dd - 1];
+      if (p && p !== "." && p !== ".." && p !== "**") {
+        didSomething = true;
+        parts.splice(dd - 1, 2);
+        dd = Math.max(dd - 2, root4);
+      }
+    }
+  } while (didSomething);
+  return parts.length === 0 ? [""] : parts;
+};
+// Match the parts of a path against one row of the set. `resolved`
+// is the parts after level 2 resolves `.` and `..` in them, or the
+// same parts below level 2. Set partial to true to test if, for
+// example, "/a/b" matches the start of "/*/b/*/d". Partial means, if
+// you run out of file before you run out of pattern, then that's
+// fine, as long as all the parts match.
+matchRow_fn = function(file, resolved, pattern, partial) {
+  let fileStartIndex = 0;
+  let patternStartIndex = 0;
+  const fh = this.isWindows ? uncHost(resolved) : -1;
+  const ph = fh === -1 ? -1 : uncHost(pattern);
+  if (ph !== -1) {
+    const host = pattern[ph];
+    const share = pattern[ph + 1];
+    if (typeof host !== "string" || typeof share !== "string") {
+      fileStartIndex = fh;
+      patternStartIndex = ph;
+    } else if (resolved[fh].toLowerCase() === host.toLowerCase() && resolved[fh + 1].toLowerCase() === share.toLowerCase()) {
+      fileStartIndex = fh + 2;
+      patternStartIndex = ph + 2;
+    }
+  } else if (this.isWindows) {
+    const fileDrive = typeof file[0] === "string" && /^[a-z]:$/i.test(file[0]);
+    const fileUNC = !fileDrive && file[0] === "" && file[1] === "" && file[2] === "?" && /^[a-z]:$/i.test(file[3]);
+    const patternDrive = typeof pattern[0] === "string" && /^[a-z]:$/i.test(pattern[0]);
+    const patternUNC = !patternDrive && pattern[0] === "" && pattern[1] === "" && pattern[2] === "?" && typeof pattern[3] === "string" && /^[a-z]:$/i.test(pattern[3]);
+    const fdi = fileUNC ? 3 : fileDrive ? 0 : void 0;
+    const pdi = patternUNC ? 3 : patternDrive ? 0 : void 0;
+    if (typeof fdi === "number" && typeof pdi === "number") {
+      const [fd, pd] = [
+        file[fdi],
+        pattern[pdi]
+      ];
+      if (fd.toLowerCase() === pd.toLowerCase()) {
+        patternStartIndex = pdi + 1;
+        fileStartIndex = fdi + 1;
+      }
+    }
+  }
+  file = resolved;
+  if (pattern.includes(GLOBSTAR)) {
+    return __privateMethod(this, _Minimatch_instances, matchGlobstar_fn).call(this, file, pattern, partial, fileStartIndex, patternStartIndex);
+  }
+  return __privateMethod(this, _Minimatch_instances, matchOne_fn).call(this, file, pattern, partial, fileStartIndex, patternStartIndex);
+};
+matchGlobstar_fn = function(file, pattern, partial, fileIndex, patternIndex) {
+  const { head: head2, body, tail, segments } = __privateMethod(this, _Minimatch_instances, getGlobstarParts_fn).call(this, pattern, partial, patternIndex);
+  if (head2.length) {
+    const headEnd = fileIndex + head2.length;
+    if (!__privateMethod(this, _Minimatch_instances, matchOne_fn).call(this, file, head2, partial, fileIndex, 0, headEnd)) {
+      return false;
+    }
+    fileIndex += head2.length;
+    patternIndex += head2.length;
   }
   let fileTailMatch = 0;
   if (tail.length) {
@@ -5043,8 +5791,8 @@ matchGlobstar_fn = function(file, pattern, partial, fileIndex, patternIndex) {
   }
   if (!body.length) {
     let sawSome = !!fileTailMatch;
-    for (let i2 = fileIndex; i2 < file.length - fileTailMatch; i2++) {
-      const f = String(file[i2]);
+    for (let i = fileIndex; i < file.length - fileTailMatch; i++) {
+      const f = String(file[i]);
       sawSome = true;
       if (f === "." || f === ".." || !this.options.dot && f.startsWith(".")) {
         return false;
@@ -5052,33 +5800,57 @@ matchGlobstar_fn = function(file, pattern, partial, fileIndex, patternIndex) {
     }
     return partial || sawSome;
   }
-  const bodySegments = [[[], 0]];
-  let currentBody = bodySegments[0];
+  return !!__privateMethod(this, _Minimatch_instances, matchGlobStarBodySections_fn).call(this, file, segments, file.length - fileTailMatch, fileIndex, 0, partial, 0, !!fileTailMatch, /* @__PURE__ */ new Set());
+};
+// Split the pattern into head, tail, and middle of ** delimited
+// parts. The tail has to be at the end, and the others just have to
+// be found in order from the head. These only depend on the pattern
+// row, so they are kept for the next path.
+getGlobstarParts_fn = function(pattern, partial, patternIndex) {
+  let byStart = __privateGet(this, _globstarParts).get(pattern);
+  if (!byStart) {
+    byStart = [];
+    __privateGet(this, _globstarParts).set(pattern, byStart);
+  }
+  const key2 = patternIndex * 2 + (partial ? 1 : 0);
+  const found = byStart[key2];
+  if (found)
+    return found;
+  const firstgs = pattern.indexOf(GLOBSTAR, patternIndex);
+  const lastgs = pattern.lastIndexOf(GLOBSTAR);
+  const head2 = pattern.slice(patternIndex, firstgs);
+  const body = pattern.slice(firstgs + 1, partial ? void 0 : lastgs);
+  const tail = partial ? [] : pattern.slice(lastgs + 1);
+  const segments = [[[], 0]];
+  let current = segments[0];
   let nonGsParts = 0;
   const nonGsPartsSums = [0];
   for (const b of body) {
     if (b === GLOBSTAR) {
       nonGsPartsSums.push(nonGsParts);
-      currentBody = [[], 0];
-      bodySegments.push(currentBody);
+      current = [[], 0];
+      segments.push(current);
     } else {
-      currentBody[0].push(b);
+      current[0].push(b);
       nonGsParts++;
     }
   }
-  let i = bodySegments.length - 1;
-  const fileLength = file.length - fileTailMatch;
-  for (const b of bodySegments) {
-    b[1] = fileLength - (nonGsPartsSums[i--] + b[0].length);
-  }
-  return !!__privateMethod(this, _Minimatch_instances, matchGlobStarBodySections_fn).call(this, file, bodySegments, fileIndex, 0, partial, 0, !!fileTailMatch);
+  segments.forEach((b, i) => {
+    b[1] = nonGsParts - nonGsPartsSums[i];
+  });
+  const parts = { head: head2, body, tail, segments };
+  byStart[key2] = parts;
+  return parts;
 };
 // return false for "nope, not matching"
 // return null for "not matching, cannot keep trying"
-matchGlobStarBodySections_fn = function(file, bodySegments, fileIndex, bodyIndex, partial, globStarDepth, sawTail) {
+matchGlobStarBodySections_fn = function(file, bodySegments, fileLength, fileIndex, bodyIndex, partial, globStarDepth, sawTail, tried) {
   const bs = bodySegments[bodyIndex];
   if (!bs) {
-    for (let i = fileIndex; i < file.length; i++) {
+    if (partial) {
+      return fileIndex >= fileLength || fileIndex === fileLength - 1 && file[fileIndex] === "";
+    }
+    for (let i = fileIndex; i < fileLength; i++) {
       sawTail = true;
       const f = file[i];
       if (f === "." || f === ".." || !this.options.dot && f.startsWith(".")) {
@@ -5087,15 +5859,22 @@ matchGlobStarBodySections_fn = function(file, bodySegments, fileIndex, bodyIndex
     }
     return sawTail;
   }
-  const [body, after] = bs;
+  const [body, need] = bs;
+  const after = partial ? fileLength : fileLength - need;
   while (fileIndex <= after) {
-    const m = __privateMethod(this, _Minimatch_instances, matchOne_fn).call(this, file.slice(0, fileIndex + body.length), body, partial, fileIndex, 0);
+    const key2 = bodyIndex * (file.length + 1) + fileIndex;
+    if (tried.has(key2))
+      return false;
+    tried.add(key2);
+    const m = __privateMethod(this, _Minimatch_instances, matchOne_fn).call(this, file, body, partial, fileIndex, 0, fileIndex + body.length);
     if (m && globStarDepth < this.maxGlobstarRecursion) {
-      const sub = __privateMethod(this, _Minimatch_instances, matchGlobStarBodySections_fn).call(this, file, bodySegments, fileIndex + body.length, bodyIndex + 1, partial, globStarDepth + 1, sawTail);
+      const sub = __privateMethod(this, _Minimatch_instances, matchGlobStarBodySections_fn).call(this, file, bodySegments, fileLength, fileIndex + body.length, bodyIndex + 1, partial, globStarDepth + 1, sawTail, tried);
       if (sub !== false) {
         return sub;
       }
     }
+    if (fileIndex === after)
+      break;
     const f = file[fileIndex];
     if (f === "." || f === ".." || !this.options.dot && f.startsWith(".")) {
       return false;
@@ -5104,28 +5883,18 @@ matchGlobStarBodySections_fn = function(file, bodySegments, fileIndex, bodyIndex
   }
   return partial || null;
 };
-matchOne_fn = function(file, pattern, partial, fileIndex, patternIndex) {
+matchOne_fn = function(file, pattern, partial, fileIndex, patternIndex, fileEnd = file.length) {
   let fi;
   let pi;
   let pl;
   let fl;
-  for (fi = fileIndex, pi = patternIndex, fl = file.length, pl = pattern.length; fi < fl && pi < pl; fi++, pi++) {
-    this.debug("matchOne loop");
+  for (fi = fileIndex, pi = patternIndex, fl = Math.min(fileEnd, file.length), pl = pattern.length; fi < fl && pi < pl; fi++, pi++) {
     let p = pattern[pi];
     let f = file[fi];
-    this.debug(pattern, p, f);
     if (p === false || p === GLOBSTAR) {
       return false;
     }
-    let hit;
-    if (typeof p === "string") {
-      hit = f === p;
-      this.debug("string match", p, f, hit);
-    } else {
-      hit = p.test(f);
-      this.debug("pattern match", p, f, hit);
-    }
-    if (!hit)
+    if (!portionMatch(p, f))
       return false;
   }
   if (fi === fl && pi === pl) {
@@ -5138,7 +5907,56 @@ matchOne_fn = function(file, pattern, partial, fileIndex, patternIndex) {
     throw new Error("wtf?");
   }
 };
-minimatch.AST = AST;
+// Expand braces, except numeric ranges such as {0..999} with at
+// least RANGE_MIN values. Each of those stays in its pattern as
+// `<mark>0..999<mark>`, for the Matcher to test. If a range might
+// be inside a [...] class, expand all of them instead.
+expandBraces_fn = function() {
+  const { pattern } = this;
+  if (this.options.nobrace)
+    return this.braceExpand();
+  let code = 57344;
+  while (pattern.includes(String.fromCharCode(code))) {
+    if (++code > 63743)
+      return this.braceExpand();
+  }
+  const mark = String.fromCharCode(code);
+  let found = false;
+  const marked = pattern.replace(rangeRe, (m, lo, hi) => {
+    const a = Number(lo);
+    const b = Number(hi);
+    if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b) || Math.abs(a - b) + 1 < RANGE_MIN) {
+      return m;
+    }
+    found = true;
+    return `${mark}${lo}..${hi}${mark}`;
+  });
+  if (!found)
+    return this.braceExpand();
+  const set2 = braceExpand(marked, this.options);
+  for (const p of set2) {
+    for (const portion of p.split("/")) {
+      const c = portion.indexOf("[");
+      if (c !== -1 && c < portion.lastIndexOf(mark)) {
+        return this.braceExpand();
+      }
+      if (!this.options.noext && inRepeatOrNegExt(portion, mark)) {
+        return this.braceExpand();
+      }
+    }
+  }
+  __privateSet(this, _rangeMark, mark);
+  return set2;
+};
+slashSplit_fn = function(p) {
+  if (this.preserveMultipleSlashes) {
+    return p.split("/");
+  } else if (this.isWindows && /^\/\/[^/]+/.test(p)) {
+    return ["", ...p.split(/\/+/)];
+  } else {
+    return p.split(/\/+/);
+  }
+};
 minimatch.Minimatch = Minimatch;
 minimatch.escape = escape;
 minimatch.unescape = unescape;
@@ -5165,7 +5983,7 @@ var CurrentVaultWordProvider = class {
     this.words = [];
   }
   async refreshWords(option) {
-    var _a2;
+    var _a5;
     this.clearWords();
     const currentDirname = this.appHelper.getCurrentDirname();
     const markdownFilePaths = this.app.vault.getMarkdownFiles().map((x) => x.path).filter((p) => this.includePrefixPatterns.every((x) => p.startsWith(x))).filter((p) => this.excludePrefixPatterns.every((x) => !p.startsWith(x))).filter((p) => !isMatchedGlobPatterns(p, this.excludePathGlobPatterns)).filter(
@@ -5196,7 +6014,7 @@ var CurrentVaultWordProvider = class {
     this.words = Object.values(wordByValue);
     for (const word of this.words) {
       pushWord(this.wordsByFirstLetter, word.value.charAt(0), word);
-      (_a2 = word.aliases) == null ? void 0 : _a2.forEach(
+      (_a5 = word.aliases) == null ? void 0 : _a5.forEach(
         (a) => pushWord(this.wordsByFirstLetter, a.charAt(0), word)
       );
     }
@@ -5227,7 +6045,7 @@ function unescape2(value) {
 }
 function jsonToWords(json, path2, systemCaretSymbol) {
   return json.words.map((x) => {
-    var _a2;
+    var _a5;
     return {
       value: x.displayed || x.value,
       description: x.description,
@@ -5235,7 +6053,7 @@ function jsonToWords(json, path2, systemCaretSymbol) {
       type: "customDictionary",
       createdPath: path2,
       insertedText: x.displayed ? x.value : void 0,
-      caretSymbol: (_a2 = json.caretSymbol) != null ? _a2 : systemCaretSymbol,
+      caretSymbol: (_a5 = json.caretSymbol) != null ? _a5 : systemCaretSymbol,
       ignoreSpaceAfterCompletion: json.ignoreSpaceAfterCompletion
     };
   });
@@ -5330,12 +6148,12 @@ var CustomDictionaryWordProvider = class {
     );
   }
   addWord(word, synonymOption) {
-    var _a2, _b;
+    var _a5, _b2;
     this.words.push(word);
     const wordWithSynonym = {
       ...word,
       aliases: [
-        ...(_a2 = word.aliases) != null ? _a2 : [],
+        ...(_a5 = word.aliases) != null ? _a5 : [],
         ...synonymAliases(word.value, synonymOption)
       ]
     };
@@ -5345,7 +6163,7 @@ var CustomDictionaryWordProvider = class {
       wordWithSynonym.value.charAt(0),
       wordWithSynonym
     );
-    (_b = wordWithSynonym.aliases) == null ? void 0 : _b.forEach(
+    (_b2 = wordWithSynonym.aliases) == null ? void 0 : _b2.forEach(
       (a) => pushWord(this.wordsByFirstLetter, a.charAt(0), wordWithSynonym)
     );
   }
@@ -5369,9 +6187,9 @@ function synonymAliases2(name) {
   const lessEmojiValue = excludeEmoji(name);
   return name === lessEmojiValue ? [] : [lessEmojiValue];
 }
-function frontMatterToWords(file, key, values) {
+function frontMatterToWords(file, key2, values) {
   return values.map((x) => ({
-    key,
+    key: key2,
     value: x,
     type: "frontMatter",
     createdPath: file.path,
@@ -5381,7 +6199,7 @@ function frontMatterToWords(file, key, values) {
 function pickWords(file, fm) {
   return Object.entries(fm).filter(
     ([_key, value]) => value != null && (typeof value === "string" || typeof value[0] === "string")
-  ).flatMap(([key, value]) => frontMatterToWords(file, key, value));
+  ).flatMap(([key2, value]) => frontMatterToWords(file, key2, value));
 }
 function extractAndUniqWords(wordsByCreatedPath) {
   return uniqBy(
@@ -5393,8 +6211,8 @@ function indexingWords(words) {
   const wordsByKey = groupBy(words, (x) => x.key);
   return Object.fromEntries(
     Object.entries(wordsByKey).map(
-      ([key, words2]) => [
-        key,
+      ([key2, words2]) => [
+        key2,
         groupBy(words2, (w) => w.value.charAt(0))
       ]
     )
@@ -5448,7 +6266,7 @@ var InternalLinkWordProvider = class {
     this.wordsByFirstLetter = {};
   }
   refreshWords(option) {
-    var _a2;
+    var _a5;
     this.clearWords();
     const resolvedInternalLinkWords = this.app.vault.getMarkdownFiles().filter((f) => {
       if (option.excludePathPrefixPatterns.some((x) => f.path.startsWith(x))) {
@@ -5520,12 +6338,12 @@ var InternalLinkWordProvider = class {
         ];
       }
     });
-    const unresolvedInternalLinkWords = option.excludeUnresolvedLinks ? [] : this.appHelper.searchPhantomLinks().map(({ path: path2, link }) => {
+    const unresolvedInternalLinkWords = option.excludeUnresolvedLinks ? [] : this.appHelper.searchPhantomLinks().map(({ path: path2, link: link2 }) => {
       return {
-        value: link,
+        value: link2,
         type: "internalLink",
         createdPath: path2,
-        aliases: synonymAliases(link, {
+        aliases: synonymAliases(link2, {
           emoji: option.makeSynonymAboutEmoji,
           accentsDiacritics: option.makeSynonymAboutAccentsDiacritics
         }),
@@ -5536,7 +6354,7 @@ var InternalLinkWordProvider = class {
     this.words = [...resolvedInternalLinkWords, ...unresolvedInternalLinkWords];
     for (const word of this.words) {
       pushWord(this.wordsByFirstLetter, word.value.charAt(0), word);
-      (_a2 = word.aliases) == null ? void 0 : _a2.forEach(
+      (_a5 = word.aliases) == null ? void 0 : _a5.forEach(
         (a) => pushWord(this.wordsByFirstLetter, a.charAt(0), word)
       );
     }
@@ -5579,21 +6397,21 @@ function calcScore(history, latestUpdated) {
 var SelectionHistoryStorage = class {
   constructor(data = {}, maxDaysToKeepHistory, maxNumberOfHistoryToKeep) {
     this.data = data;
-    const now2 = Date.now();
-    this.version = now2;
-    this.persistedVersion = now2;
+    const now = Date.now();
+    this.version = now;
+    this.persistedVersion = now;
     this.maxDaysToKeepHistory = maxDaysToKeepHistory;
     this.maxNumberOfHistoryToKeep = maxNumberOfHistoryToKeep;
   }
   // noinspection FunctionWithMultipleLoopsJS
   purge() {
-    var _a2;
-    const now2 = Date.now();
+    var _a5;
+    const now = Date.now();
     const times = [];
     for (const hit of Object.keys(this.data)) {
       for (const value of Object.keys(this.data[hit])) {
         for (const kind of Object.keys(this.data[hit][value])) {
-          if (this.maxDaysToKeepHistory && now2 - this.data[hit][value][kind].lastUpdated > this.maxDaysToKeepHistory * DAY) {
+          if (this.maxDaysToKeepHistory && now - this.data[hit][value][kind].lastUpdated > this.maxDaysToKeepHistory * DAY) {
             delete this.data[hit][value][kind];
           } else {
             times.push(this.data[hit][value][kind].lastUpdated);
@@ -5608,7 +6426,7 @@ var SelectionHistoryStorage = class {
       }
     }
     if (this.maxNumberOfHistoryToKeep) {
-      const threshold = (_a2 = times.sort((a, b) => a > b ? -1 : 1).slice(0, this.maxNumberOfHistoryToKeep).last()) != null ? _a2 : 0;
+      const threshold = (_a5 = times.sort((a, b) => a > b ? -1 : 1).slice(0, this.maxNumberOfHistoryToKeep).last()) != null ? _a5 : 0;
       for (const hit of Object.keys(this.data)) {
         for (const value of Object.keys(this.data[hit])) {
           for (const kind of Object.keys(this.data[hit][value])) {
@@ -5627,8 +6445,8 @@ var SelectionHistoryStorage = class {
     }
   }
   getSelectionHistory(word) {
-    var _a2, _b;
-    return (_b = (_a2 = this.data[word.hit]) == null ? void 0 : _a2[word.value]) == null ? void 0 : _b[word.type];
+    var _a5, _b2;
+    return (_b2 = (_a5 = this.data[word.hit]) == null ? void 0 : _a5[word.value]) == null ? void 0 : _b2[word.type];
   }
   increment(word) {
     if (!this.data[word.hit]) {
@@ -7509,11 +8327,11 @@ var InputDialog = class extends import_obsidian5.Modal {
     this.submitted = false;
   }
   onOpen() {
-    var _a2;
+    var _a5;
     this.titleEl.setText(this.args.title);
     this.inputEl = this.contentEl.createEl("input", {
       type: "text",
-      placeholder: (_a2 = this.args.placeholder) != null ? _a2 : "",
+      placeholder: (_a5 = this.args.placeholder) != null ? _a5 : "",
       cls: "carnelian-input-dialog-input",
       value: this.args.defaultValue
     });
@@ -7556,7 +8374,7 @@ var InputDialog = class extends import_obsidian5.Modal {
 
 // src/ui/popup-commands.ts
 async function selectWithCustomAliasImpl(popup, evt) {
-  var _a2, _b;
+  var _a5, _b2;
   if (!popup.context || evt.isComposing) {
     return null;
   }
@@ -7580,18 +8398,18 @@ async function selectWithCustomAliasImpl(popup, evt) {
     return { item, input, changed: false };
   }
   item.aliasMeta = {
-    origin: (_b = (_a2 = item.aliasMeta) == null ? void 0 : _a2.origin) != null ? _b : item.value
+    origin: (_b2 = (_a5 = item.aliasMeta) == null ? void 0 : _a5.origin) != null ? _b2 : item.value
   };
   item.value = input;
   return { item, input, changed: true };
 }
-function select(popup, evt, index) {
+function select(popup, evt, index2) {
   if (evt.isComposing) {
     return;
   }
-  if (index !== void 0) {
+  if (index2 !== void 0) {
     popup.setSelectionLock(false);
-    popup.suggestions.setSelectedItem(index, evt);
+    popup.suggestions.setSelectedItem(index2, evt);
   }
   if (popup.selectionLock) {
     popup.close();
@@ -7602,9 +8420,9 @@ function select(popup, evt, index) {
   }
 }
 async function selectWithCustomAlias(popup, evt) {
-  var _a2;
+  var _a5;
   const result = await selectWithCustomAliasImpl(popup, evt);
-  return (_a2 = result == null ? void 0 : result.item) != null ? _a2 : null;
+  return (_a5 = result == null ? void 0 : result.item) != null ? _a5 : null;
 }
 async function selectWithCustomAliasAndAddToAliases(popup, evt) {
   const result = await selectWithCustomAliasImpl(popup, evt);
@@ -7623,8 +8441,8 @@ async function selectWithCustomAliasAndAddToAliases(popup, evt) {
   await popup.app.fileManager.processFrontMatter(
     markdownFile,
     (frontmatter) => {
-      var _a2;
-      const aliases = (_a2 = (0, import_obsidian6.parseFrontMatterAliases)(frontmatter)) != null ? _a2 : [];
+      var _a5;
+      const aliases = (_a5 = (0, import_obsidian6.parseFrontMatterAliases)(frontmatter)) != null ? _a5 : [];
       if (!aliases.includes(input)) {
         frontmatter.aliases = [...aliases, input];
         updated = true;
@@ -7640,7 +8458,7 @@ async function selectWithCustomAliasAndAddToAliases(popup, evt) {
   return item;
 }
 function selectWithQueryAlias(popup, evt) {
-  var _a2, _b;
+  var _a5, _b2;
   if (!popup.context || evt.isComposing) {
     return null;
   }
@@ -7654,7 +8472,7 @@ function selectWithQueryAlias(popup, evt) {
     return null;
   }
   item.aliasMeta = {
-    origin: (_b = (_a2 = item.aliasMeta) == null ? void 0 : _a2.origin) != null ? _b : item.value
+    origin: (_b2 = (_a5 = item.aliasMeta) == null ? void 0 : _a5.origin) != null ? _b2 : item.value
   };
   item.valueForHistory = item.value;
   item.value = item.query;
@@ -7811,9 +8629,9 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
     await ins.updateSettings(settings);
     await ins.refreshIntelligentSuggestionPrioritization();
     ins.modifyEventRef = app.vault.on("modify", async (_) => {
-      var _a2;
+      var _a5;
       await ins.refreshCurrentFileTokens();
-      if ((_a2 = ins.selectionHistoryStorage) == null ? void 0 : _a2.shouldPersist) {
+      if ((_a5 = ins.selectionHistoryStorage) == null ? void 0 : _a5.shouldPersist) {
         ins.selectionHistoryStorage.syncPersistVersion();
         onPersistSelectionHistory();
       }
@@ -7858,15 +8676,15 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
     }
     const cursor = editor.getCursor();
     if (this.predictableCycleState) {
-      const state = this.predictableCycleState;
-      const currentCandidate = state.candidates[state.currentIndex];
-      const expectedCh = state.replacementStartCh + currentCandidate.length;
-      if (cursor.line === state.line && cursor.ch === expectedCh) {
-        state.currentIndex = (state.currentIndex + 1) % state.candidates.length;
-        const nextCandidate = state.candidates[state.currentIndex];
+      const state2 = this.predictableCycleState;
+      const currentCandidate = state2.candidates[state2.currentIndex];
+      const expectedCh = state2.replacementStartCh + currentCandidate.length;
+      if (cursor.line === state2.line && cursor.ch === expectedCh) {
+        state2.currentIndex = (state2.currentIndex + 1) % state2.candidates.length;
+        const nextCandidate = state2.candidates[state2.currentIndex];
         editor.replaceRange(
           nextCandidate,
-          { line: state.line, ch: state.replacementStartCh },
+          { line: state2.line, ch: state2.replacementStartCh },
           cursor
         );
         this.close();
@@ -7905,18 +8723,18 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
     this.debounceClose();
   }
   collectPredictableCandidates(editor, cursor, originalToken) {
-    var _a2, _b;
-    const seen = /* @__PURE__ */ new Set();
+    var _a5, _b2;
+    const seen2 = /* @__PURE__ */ new Set();
     const candidates = [];
     const addIfNew = (token) => {
-      if (token.startsWith(originalToken) && token !== originalToken && !seen.has(token)) {
-        seen.add(token);
+      if (token.startsWith(originalToken) && token !== originalToken && !seen2.has(token)) {
+        seen2.add(token);
         candidates.push(token);
       }
     };
     const visibleRange = this.appHelper.getVisibleLineRange();
-    const rangeStart = (_a2 = visibleRange == null ? void 0 : visibleRange.from) != null ? _a2 : Math.max(cursor.line - 50, 0);
-    const rangeEnd = (_b = visibleRange == null ? void 0 : visibleRange.to) != null ? _b : Math.min(cursor.line + 50, editor.lineCount() - 1);
+    const rangeStart = (_a5 = visibleRange == null ? void 0 : visibleRange.from) != null ? _a5 : Math.max(cursor.line - 50, 0);
+    const rangeEnd = (_b2 = visibleRange == null ? void 0 : visibleRange.to) != null ? _b2 : Math.min(cursor.line + 50, editor.lineCount() - 1);
     const textAbove = editor.getRange({ line: rangeStart, ch: 0 }, cursor);
     this.tokenizer.tokenize(textAbove).reverse().slice(1).forEach(addIfNew);
     const textBelow = editor.getRange(cursor, {
@@ -8064,8 +8882,8 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
         if (this.settings.excludeSelfInternalLink) {
           words = words.filter(
             (x) => {
-              var _a2;
-              return x.type !== "internalLink" || x.createdPath !== ((_a2 = this.appHelper.getActiveFile()) == null ? void 0 : _a2.path);
+              var _a5;
+              return x.type !== "internalLink" || x.createdPath !== ((_a5 = this.appHelper.getActiveFile()) == null ? void 0 : _a5.path);
             }
           );
         }
@@ -8094,9 +8912,9 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
     }, this.settings.delayMilliSeconds + 50);
     this.registerHotkeys();
   }
-  registerKeyAsIgnored(modifiers, key) {
+  registerKeyAsIgnored(modifiers, key2) {
     this.keymapEventHandler.push(
-      this.scope.register(modifiers, key, (evt) => {
+      this.scope.register(modifiers, key2, (evt) => {
         if (evt.isComposing) {
           return;
         }
@@ -8121,13 +8939,13 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
     const ipKeys = ["Enter", "Tab", "ArrowUp", "ArrowDown", "Home", "End"];
     this.scope.keys.filter(
       (x) => {
-        var _a2;
-        return ipKeys.map((x2) => x2.toLowerCase()).includes(((_a2 = x.key) != null ? _a2 : "").toLowerCase());
+        var _a5;
+        return ipKeys.map((x2) => x2.toLowerCase()).includes(((_a5 = x.key) != null ? _a5 : "").toLowerCase());
       }
     ).forEach((x) => this.scope.unregister(x));
     this.scope.keys.find((x) => {
-      var _a2;
-      return ((_a2 = x.key) == null ? void 0 : _a2.toLowerCase()) === "escape";
+      var _a5;
+      return ((_a5 = x.key) == null ? void 0 : _a5.toLowerCase()) === "escape";
     }).func = () => {
       this.close();
       return this.settings.propagateEsc;
@@ -8376,7 +9194,7 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
     );
   }
   onTrigger(cursor, editor) {
-    var _a2, _b, _c, _d, _e;
+    var _a5, _b2, _c2, _d, _e;
     const start = performance.now();
     const showDebugLog = (message) => {
       this.showDebugLog(() => `[onTrigger] ${message}`);
@@ -8439,13 +9257,13 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
       tokenized.length > this.settings.maxNumberOfWordsAsPhrase ? tokenized.length - this.settings.maxNumberOfWordsAsPhrase : 0
     );
     showDebugLog(`currentTokens is ${JSON.stringify(currentTokens)}`);
-    const currentPhrase = (_a2 = currentTokens.first()) == null ? void 0 : _a2.word;
+    const currentPhrase = (_a5 = currentTokens.first()) == null ? void 0 : _a5.word;
     showDebugLog(`currentPhrase is ${currentPhrase}`);
     if (!currentPhrase) {
       onReturnNull(`Don't show suggestions because currentPhrase is empty`);
       return null;
     }
-    const currentTokenSeparatedWhiteSpace = (_b = currentLineUntilCursor.split(" ").last()) != null ? _b : "";
+    const currentTokenSeparatedWhiteSpace = (_b2 = currentLineUntilCursor.split(" ").last()) != null ? _b2 : "";
     if (currentTokenSeparatedWhiteSpace === this.pastCurrentTokenSeparatedWhiteSpace && !this.runManually && !this.isOpen) {
       onReturnNull(
         `Don't show suggestions because currentTokenSeparatedWhiteSpace doesn't change`
@@ -8497,7 +9315,7 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
     this.contextStartCh = cursor.ch - currentPhrase.length;
     return {
       start: {
-        ch: cursor.ch - ((_e = (_d = (_c = currentTokens.last()) == null ? void 0 : _c.word) == null ? void 0 : _d.length) != null ? _e : 0),
+        ch: cursor.ch - ((_e = (_d = (_c2 = currentTokens.last()) == null ? void 0 : _c2.word) == null ? void 0 : _d.length) != null ? _e : 0),
         // For multi-word completion
         line: cursor.line
       },
@@ -8566,11 +9384,11 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
     );
     const applyQueryFirstLetterCaseIfNeeded = (value) => preserveFirstLetterCase ? applyQueryFirstLetterCase(value, query) : value;
     if ((this.settings.suggestInternalLinkWithAlias || forceWithAlias) && word.aliasMeta) {
-      const { link: link2 } = this.appHelper.optimizeMarkdownLinkText(
+      const { link: link3 } = this.appHelper.optimizeMarkdownLinkText(
         word.aliasMeta.origin
       );
       const displayed2 = applyQueryFirstLetterCaseIfNeeded(word.value);
-      return this.appHelper.useWikiLinks ? `[[${link2}|${displayed2}]]` : `[${displayed2}](${encodeSpace(link2)}.md)`;
+      return this.appHelper.useWikiLinks ? `[[${link3}|${displayed2}]]` : `[${displayed2}](${encodeSpace(link3)}.md)`;
     }
     const pattern = this.settings.insertAliasTransformedFromDisplayedInternalLink.enabled ? new RegExp(
       this.settings.insertAliasTransformedFromDisplayedInternalLink.beforeRegExp
@@ -8580,27 +9398,27 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
       pattern,
       this.settings.insertAliasTransformedFromDisplayedInternalLink.after
     ) : value;
-    const { displayed, link } = this.appHelper.optimizeMarkdownLinkText(
+    const { displayed, link: link2 } = this.appHelper.optimizeMarkdownLinkText(
       word.phantom ? word.value : word.createdPath
     );
     if (this.appHelper.newLinkFormat === "shortest" && displayed.includes("/")) {
       const alias2 = applyQueryFirstLetterCaseIfNeeded(word.value);
-      return this.appHelper.useWikiLinks ? `[[${link}|${alias2}]]` : `[${alias2}](${encodeSpace(link)}.md)`;
+      return this.appHelper.useWikiLinks ? `[[${link2}|${alias2}]]` : `[${alias2}](${encodeSpace(link2)}.md)`;
     }
     if (this.appHelper.useWikiLinks) {
-      if (match2(link)) {
-        const alias3 = applyQueryFirstLetterCaseIfNeeded(replaceByPattern(link));
-        return `[[${link}|${alias3}]]`;
+      if (match2(link2)) {
+        const alias3 = applyQueryFirstLetterCaseIfNeeded(replaceByPattern(link2));
+        return `[[${link2}|${alias3}]]`;
       }
       const alias2 = applyQueryFirstLetterCaseIfNeeded(displayed);
-      return alias2 !== link ? `[[${link}|${alias2}]]` : `[[${link}]]`;
+      return alias2 !== link2 ? `[[${link2}|${alias2}]]` : `[[${link2}]]`;
     }
     const displayedText = match2(displayed) ? replaceByPattern(displayed) : displayed;
     const alias = applyQueryFirstLetterCaseIfNeeded(displayedText);
-    return `[${alias}](${encodeSpace(link)}.md)`;
+    return `[${alias}](${encodeSpace(link2)}.md)`;
   }
   selectSuggestion(word) {
-    var _a2, _b;
+    var _a5, _b2;
     this.completionMode = this.matchStrategy.name;
     let forceWithAlias = false;
     let context = this.context;
@@ -8664,10 +9482,10 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
         )
       );
     }
-    (_a2 = this.selectionHistoryStorage) == null ? void 0 : _a2.increment(word);
+    (_a5 = this.selectionHistoryStorage) == null ? void 0 : _a5.increment(word);
     if (this.settings.showLogAboutPerformanceInConsole) {
       console.log("--- history ---");
-      console.log((_b = this.selectionHistoryStorage) == null ? void 0 : _b.data);
+      console.log((_b2 = this.selectionHistoryStorage) == null ? void 0 : _b2.data);
     }
     this.close();
     this.debounceClose();
@@ -8690,250 +9508,6811 @@ var AutoCompleteSuggest = class _AutoCompleteSuggest extends import_obsidian7.Ed
 };
 
 // src/ui/CustomDictionaryWordAddModal.ts
-var import_obsidian8 = require("obsidian");
+var import_obsidian9 = require("obsidian");
 
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/utils.js
-function noop() {
-}
-function assign(tar, src) {
-  for (const k in src) tar[k] = src[k];
-  return (
-    /** @type {T & S} */
-    tar
-  );
-}
-function run(fn) {
-  return fn();
-}
-function blank_object() {
-  return /* @__PURE__ */ Object.create(null);
-}
-function run_all(fns) {
-  fns.forEach(run);
-}
-function is_function(thing) {
-  return typeof thing === "function";
-}
-function safe_not_equal(a, b) {
-  return a != a ? b == b : a !== b || a && typeof a === "object" || typeof a === "function";
-}
-function is_empty(obj) {
-  return Object.keys(obj).length === 0;
-}
-function create_slot(definition, ctx, $$scope, fn) {
-  if (definition) {
-    const slot_ctx = get_slot_context(definition, ctx, $$scope, fn);
-    return definition[0](slot_ctx);
+// node_modules/.pnpm/esm-env@1.2.2/node_modules/esm-env/false.js
+var false_default = false;
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/shared/utils.js
+var is_array = Array.isArray;
+var index_of = Array.prototype.indexOf;
+var includes = Array.prototype.includes;
+var array_from = Array.from;
+var object_keys = Object.keys;
+var define_property = Object.defineProperty;
+var get_descriptor = Object.getOwnPropertyDescriptor;
+var get_descriptors = Object.getOwnPropertyDescriptors;
+var object_prototype = Object.prototype;
+var array_prototype = Array.prototype;
+var get_prototype_of = Object.getPrototypeOf;
+var is_extensible = Object.isExtensible;
+var noop = () => {
+};
+function run_all(arr) {
+  for (var i = 0; i < arr.length; i++) {
+    arr[i]();
   }
 }
-function get_slot_context(definition, ctx, $$scope, fn) {
-  return definition[1] && fn ? assign($$scope.ctx.slice(), definition[1](fn(ctx))) : $$scope.ctx;
-}
-function get_slot_changes(definition, $$scope, dirty, fn) {
-  if (definition[2] && fn) {
-    const lets = definition[2](fn(dirty));
-    if ($$scope.dirty === void 0) {
-      return lets;
-    }
-    if (typeof lets === "object") {
-      const merged = [];
-      const len = Math.max($$scope.dirty.length, lets.length);
-      for (let i = 0; i < len; i += 1) {
-        merged[i] = $$scope.dirty[i] | lets[i];
-      }
-      return merged;
-    }
-    return $$scope.dirty | lets;
-  }
-  return $$scope.dirty;
-}
-function update_slot_base(slot, slot_definition, ctx, $$scope, slot_changes, get_slot_context_fn) {
-  if (slot_changes) {
-    const slot_context = get_slot_context(slot_definition, ctx, $$scope, get_slot_context_fn);
-    slot.p(slot_context, slot_changes);
-  }
-}
-function get_all_dirty_from_scope($$scope) {
-  if ($$scope.ctx.length > 32) {
-    const dirty = [];
-    const length = $$scope.ctx.length / 32;
-    for (let i = 0; i < length; i++) {
-      dirty[i] = -1;
-    }
-    return dirty;
-  }
-  return -1;
-}
-function exclude_internal_props(props) {
-  const result = {};
-  for (const k in props) if (k[0] !== "$") result[k] = props[k];
-  return result;
-}
-function compute_rest_props(props, keys) {
-  const rest = {};
-  keys = new Set(keys);
-  for (const k in props) if (!keys.has(k) && k[0] !== "$") rest[k] = props[k];
-  return rest;
-}
-function null_to_empty(value) {
-  return value == null ? "" : value;
+function deferred() {
+  var resolve;
+  var reject;
+  var promise = new Promise((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
 }
 
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/globals.js
-var globals = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : (
-  // @ts-ignore Node typings have this
-  global
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/constants.js
+var DERIVED = 1 << 1;
+var EFFECT = 1 << 2;
+var RENDER_EFFECT = 1 << 3;
+var MANAGED_EFFECT = 1 << 24;
+var BLOCK_EFFECT = 1 << 4;
+var BRANCH_EFFECT = 1 << 5;
+var ROOT_EFFECT = 1 << 6;
+var BOUNDARY_EFFECT = 1 << 7;
+var PAUSED = 1 << 8;
+var CONNECTED = 1 << 9;
+var CLEAN = 1 << 10;
+var DIRTY = 1 << 11;
+var MAYBE_DIRTY = 1 << 12;
+var INERT = 1 << 13;
+var DESTROYED = 1 << 14;
+var REACTION_RAN = 1 << 15;
+var DESTROYING = 1 << 25;
+var EFFECT_TRANSPARENT = 1 << 16;
+var EAGER_EFFECT = 1 << 17;
+var HEAD_EFFECT = 1 << 18;
+var EFFECT_PRESERVED = 1 << 19;
+var USER_EFFECT = 1 << 20;
+var EFFECT_OFFSCREEN = 1 << 25;
+var REACTION_IS_UPDATING = 1 << 21;
+var ASYNC = 1 << 22;
+var ERROR_VALUE = 1 << 23;
+var HAS_ABORT_CONTROLLER = 1 << 27;
+var ASSIGNED = 1 << 26;
+var STATE_SYMBOL = /* @__PURE__ */ Symbol("$state");
+var COMPONENT_SYMBOL = /* @__PURE__ */ Symbol("component");
+var LEGACY_PROPS = /* @__PURE__ */ Symbol("legacy props");
+var PROXY_PATH_SYMBOL = /* @__PURE__ */ Symbol("proxy path");
+var ATTRIBUTES_CACHE = /* @__PURE__ */ Symbol("attributes");
+var CLASS_CACHE = /* @__PURE__ */ Symbol("class");
+var STYLE_CACHE = /* @__PURE__ */ Symbol("style");
+var TEXT_CACHE = /* @__PURE__ */ Symbol("text");
+var FORM_RESET_HANDLER = /* @__PURE__ */ Symbol("form reset");
+var HMR_ANCHOR = /* @__PURE__ */ Symbol("hmr anchor");
+var STALE_REACTION = new class StaleReactionError extends Error {
+  constructor() {
+    super(...arguments);
+    __publicField(this, "name", "StaleReactionError");
+    __publicField(this, "message", "The reaction that called `getAbortSignal()` was re-run or destroyed");
+  }
+}();
+var _a2;
+var IS_XHTML = (
+  // We gotta write it like this because after downleveling the pure comment may end up in the wrong location
+  !!((_a2 = globalThis.document) == null ? void 0 : _a2.contentType) && /* @__PURE__ */ globalThis.document.contentType.includes("xml")
+);
+var ELEMENT_NODE = 1;
+var TEXT_NODE = 3;
+var COMMENT_NODE = 8;
+var DOCUMENT_FRAGMENT_NODE = 11;
+var CUSTOM_RENDERER_NODE_TYPE_MAP = (
+  /** @type {const} */
+  {
+    fragment: DOCUMENT_FRAGMENT_NODE,
+    element: ELEMENT_NODE,
+    text: TEXT_NODE,
+    comment: COMMENT_NODE
+  }
 );
 
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/ResizeObserverSingleton.js
-var ResizeObserverSingleton = class _ResizeObserverSingleton {
-  /** @param {ResizeObserverOptions} options */
-  constructor(options) {
-    /**
-     * @private
-     * @readonly
-     * @type {WeakMap<Element, import('./private.js').Listener>}
-     */
-    __publicField(this, "_listeners", "WeakMap" in globals ? /* @__PURE__ */ new WeakMap() : void 0);
-    /**
-     * @private
-     * @type {ResizeObserver}
-     */
-    __publicField(this, "_observer");
-    /** @type {ResizeObserverOptions} */
-    __publicField(this, "options");
-    this.options = options;
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/constants.js
+var EACH_ITEM_REACTIVE = 1;
+var EACH_INDEX_REACTIVE = 1 << 1;
+var EACH_IS_CONTROLLED = 1 << 2;
+var EACH_IS_ANIMATED = 1 << 3;
+var EACH_ITEM_IMMUTABLE = 1 << 4;
+var PROPS_IS_IMMUTABLE = 1;
+var PROPS_IS_RUNES = 1 << 1;
+var PROPS_IS_UPDATED = 1 << 2;
+var PROPS_IS_BINDABLE = 1 << 3;
+var PROPS_IS_LAZY_INITIAL = 1 << 4;
+var TRANSITION_OUT = 1 << 1;
+var TRANSITION_GLOBAL = 1 << 2;
+var TEMPLATE_FRAGMENT = 1;
+var TEMPLATE_USE_SVG = 1 << 2;
+var TEMPLATE_USE_MATHML = 1 << 3;
+var HYDRATION_START = "[";
+var HYDRATION_START_ELSE = "[!";
+var HYDRATION_START_FAILED = "[?";
+var HYDRATION_END = "]";
+var HYDRATION_ERROR = {};
+var ELEMENT_PRESERVE_ATTRIBUTE_CASE = 1 << 1;
+var ELEMENT_IS_INPUT = 1 << 2;
+var UNINITIALIZED = /* @__PURE__ */ Symbol("uninitialized");
+var FILENAME = /* @__PURE__ */ Symbol("filename");
+var NAMESPACE_HTML = "http://www.w3.org/1999/xhtml";
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/warnings.js
+var bold = "font-weight: bold";
+var normal = "font-weight: normal";
+function await_reactivity_loss(name) {
+  if (false_default) {
+    console.warn(`%c[svelte] await_reactivity_loss
+%cDetected reactivity loss when reading \`${name}\`. This happens when state is read in an async function after an earlier \`await\`
+https://svelte.dev/e/await_reactivity_loss`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/await_reactivity_loss`);
   }
-  /**
-   * @param {Element} element
-   * @param {import('./private.js').Listener} listener
-   * @returns {() => void}
-   */
-  observe(element2, listener) {
-    this._listeners.set(element2, listener);
-    this._getObserver().observe(element2, this.options);
-    return () => {
-      this._listeners.delete(element2);
-      this._observer.unobserve(element2);
+}
+function await_waterfall(name, location) {
+  if (false_default) {
+    console.warn(`%c[svelte] await_waterfall
+%cAn async derived, \`${name}\` (${location}) was not read immediately after it resolved. This often indicates an unnecessary waterfall, which can slow down your app
+https://svelte.dev/e/await_waterfall`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/await_waterfall`);
+  }
+}
+function derived_inert() {
+  if (false_default) {
+    console.warn(`%c[svelte] derived_inert
+%cReading a derived belonging to a now-destroyed effect may result in stale values
+https://svelte.dev/e/derived_inert`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/derived_inert`);
+  }
+}
+function hydration_attribute_changed(attribute, html2, value) {
+  if (false_default) {
+    console.warn(`%c[svelte] hydration_attribute_changed
+%cThe \`${attribute}\` attribute on \`${html2}\` changed its value between server and client renders. The client value, \`${value}\`, will be ignored in favour of the server value
+https://svelte.dev/e/hydration_attribute_changed`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/hydration_attribute_changed`);
+  }
+}
+function hydration_mismatch(location) {
+  if (false_default) {
+    console.warn(
+      `%c[svelte] hydration_mismatch
+%c${location ? `Hydration failed because the initial UI does not match what was rendered on the server. The error occurred near ${location}` : "Hydration failed because the initial UI does not match what was rendered on the server"}
+https://svelte.dev/e/hydration_mismatch`,
+      bold,
+      normal
+    );
+  } else {
+    console.warn(`https://svelte.dev/e/hydration_mismatch`);
+  }
+}
+function lifecycle_double_unmount() {
+  if (false_default) {
+    console.warn(`%c[svelte] lifecycle_double_unmount
+%cTried to unmount a component that was not mounted
+https://svelte.dev/e/lifecycle_double_unmount`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/lifecycle_double_unmount`);
+  }
+}
+function select_multiple_invalid_value() {
+  if (false_default) {
+    console.warn(`%c[svelte] select_multiple_invalid_value
+%cThe \`value\` property of a \`<select multiple>\` element should be an array, but it received a non-array value. The selection will be kept as is.
+https://svelte.dev/e/select_multiple_invalid_value`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/select_multiple_invalid_value`);
+  }
+}
+function state_proxy_equality_mismatch(operator) {
+  if (false_default) {
+    console.warn(`%c[svelte] state_proxy_equality_mismatch
+%cReactive \`$state(...)\` proxies and the values they proxy have different identities. Because of this, comparisons with \`${operator}\` will produce unexpected results
+https://svelte.dev/e/state_proxy_equality_mismatch`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/state_proxy_equality_mismatch`);
+  }
+}
+function svelte_boundary_reset_noop() {
+  if (false_default) {
+    console.warn(`%c[svelte] svelte_boundary_reset_noop
+%cA \`<svelte:boundary>\` \`reset\` function only resets the boundary the first time it is called
+https://svelte.dev/e/svelte_boundary_reset_noop`, bold, normal);
+  } else {
+    console.warn(`https://svelte.dev/e/svelte_boundary_reset_noop`);
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/hydration.js
+var hydrating = false;
+function set_hydrating(value) {
+  hydrating = value;
+}
+var hydrate_node;
+function set_hydrate_node(node) {
+  if (node === null) {
+    hydration_mismatch();
+    throw HYDRATION_ERROR;
+  }
+  return hydrate_node = node;
+}
+function hydrate_next() {
+  return set_hydrate_node(get_next_sibling(hydrate_node));
+}
+function reset(node) {
+  if (!hydrating) return;
+  if (get_next_sibling(hydrate_node) !== null) {
+    hydration_mismatch();
+    throw HYDRATION_ERROR;
+  }
+  hydrate_node = node;
+}
+function next(count = 1) {
+  if (hydrating) {
+    var i = count;
+    var node = hydrate_node;
+    while (i--) {
+      node = /** @type {TemplateNode} */
+      get_next_sibling(node);
+    }
+    hydrate_node = node;
+  }
+}
+function skip_nodes(remove = true) {
+  var _a5;
+  var depth2 = 0;
+  var node = hydrate_node;
+  while (true) {
+    if (node_type(node) === COMMENT_NODE) {
+      var data = (_a5 = get_node_value(node)) != null ? _a5 : "";
+      if (data === HYDRATION_END) {
+        if (depth2 === 0) return node;
+        depth2 -= 1;
+      } else if (data === HYDRATION_START || data === HYDRATION_START_ELSE || // "[?" followed by the serialized error, for failed boundaries
+      data.startsWith(HYDRATION_START_FAILED) || // "[1", "[2", etc. for if blocks
+      data[0] === "[" && !isNaN(Number(data.slice(1)))) {
+        depth2 += 1;
+      }
+    }
+    var next2 = (
+      /** @type {TemplateNode} */
+      get_next_sibling(node)
+    );
+    if (remove) remove_node(node);
+    node = next2;
+  }
+}
+function read_hydration_instruction(node) {
+  var _a5;
+  if (!node || node_type(node) !== COMMENT_NODE) {
+    hydration_mismatch();
+    throw HYDRATION_ERROR;
+  }
+  return (_a5 = get_node_value(node)) != null ? _a5 : "";
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/reactivity/equality.js
+function equals(value) {
+  return value === this.v;
+}
+function safe_not_equal(a, b) {
+  return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
+}
+function safe_equals(value) {
+  return !safe_not_equal(value, this.v);
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/shared/errors.js
+function invalid_snippet() {
+  if (false_default) {
+    const error = new Error(`invalid_snippet
+Could not \`{@render}\` a non-snippet value
+https://svelte.dev/e/invalid_snippet`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/invalid_snippet`);
+  }
+}
+function invalid_snippet_nullish() {
+  if (false_default) {
+    const error = new Error(`invalid_snippet_nullish
+Could not \`{@render}\` snippet due to the expression being \`null\` or \`undefined\`. Consider using optional chaining \`{@render snippet?.()}\`
+https://svelte.dev/e/invalid_snippet_nullish`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/invalid_snippet_nullish`);
+  }
+}
+function invariant_violation(message) {
+  if (false_default) {
+    const error = new Error(`invariant_violation
+An invariant violation occurred, meaning Svelte's internal assumptions were flawed. This is a bug in Svelte, not your app \u2014 please open an issue at https://github.com/sveltejs/svelte, citing the following message: "${message}"
+https://svelte.dev/e/invariant_violation`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/invariant_violation`);
+  }
+}
+function lifecycle_outside_component(name) {
+  if (false_default) {
+    const error = new Error(`lifecycle_outside_component
+\`${name}(...)\` can only be used during component initialisation
+https://svelte.dev/e/lifecycle_outside_component`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/lifecycle_outside_component`);
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/errors.js
+function bind_invalid_checkbox_value() {
+  if (false_default) {
+    const error = new Error(`bind_invalid_checkbox_value
+Using \`bind:value\` together with a checkbox input is not allowed. Use \`bind:checked\` instead
+https://svelte.dev/e/bind_invalid_checkbox_value`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/bind_invalid_checkbox_value`);
+  }
+}
+function custom_renderer_unsupported_operation(operation) {
+  if (false_default) {
+    const error = new Error(`custom_renderer_unsupported_operation
+\`${operation}\` is not supported when rendering with a custom renderer
+https://svelte.dev/e/custom_renderer_unsupported_operation`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/custom_renderer_unsupported_operation`);
+  }
+}
+function derived_references_self() {
+  if (false_default) {
+    const error = new Error(`derived_references_self
+A derived value cannot reference itself recursively
+https://svelte.dev/e/derived_references_self`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/derived_references_self`);
+  }
+}
+function each_key_duplicate(a, b, value) {
+  if (false_default) {
+    const error = new Error(`each_key_duplicate
+${value ? `Keyed each block has duplicate key \`${value}\` at indexes ${a} and ${b}` : `Keyed each block has duplicate key at indexes ${a} and ${b}`}
+https://svelte.dev/e/each_key_duplicate`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/each_key_duplicate`);
+  }
+}
+function each_key_volatile(index2, a, b) {
+  if (false_default) {
+    const error = new Error(`each_key_volatile
+Keyed each block has key that is not idempotent \u2014 the key for item at index ${index2} was \`${a}\` but is now \`${b}\`. Keys must be the same each time for a given item
+https://svelte.dev/e/each_key_volatile`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/each_key_volatile`);
+  }
+}
+function effect_in_teardown(rune) {
+  if (false_default) {
+    const error = new Error(`effect_in_teardown
+\`${rune}\` cannot be used inside an effect cleanup function
+https://svelte.dev/e/effect_in_teardown`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/effect_in_teardown`);
+  }
+}
+function effect_in_unowned_derived() {
+  if (false_default) {
+    const error = new Error(`effect_in_unowned_derived
+Effect cannot be created inside a \`$derived\` value that was not itself created inside an effect
+https://svelte.dev/e/effect_in_unowned_derived`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/effect_in_unowned_derived`);
+  }
+}
+function effect_orphan(rune) {
+  if (false_default) {
+    const error = new Error(`effect_orphan
+\`${rune}\` can only be used inside an effect (e.g. during component initialisation)
+https://svelte.dev/e/effect_orphan`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/effect_orphan`);
+  }
+}
+function effect_update_depth_exceeded() {
+  if (false_default) {
+    const error = new Error(`effect_update_depth_exceeded
+Maximum update depth exceeded. This typically indicates that an effect reads and writes the same piece of state
+https://svelte.dev/e/effect_update_depth_exceeded`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/effect_update_depth_exceeded`);
+  }
+}
+function hydration_failed() {
+  if (false_default) {
+    const error = new Error(`hydration_failed
+Failed to hydrate the application
+https://svelte.dev/e/hydration_failed`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/hydration_failed`);
+  }
+}
+function invalid_bundler_config() {
+  if (false_default) {
+    const error = new Error(`invalid_bundler_config
+Svelte's DOM operations have not been initialized. This can happen if a bundler incorrectly removes side-effect-only imports. Check the \`sideEffects\` setting in your package.json
+https://svelte.dev/e/invalid_bundler_config`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/invalid_bundler_config`);
+  }
+}
+function props_invalid_value(key2) {
+  if (false_default) {
+    const error = new Error(`props_invalid_value
+Cannot do \`bind:${key2}={undefined}\` when \`${key2}\` has a fallback value
+https://svelte.dev/e/props_invalid_value`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/props_invalid_value`);
+  }
+}
+function rune_outside_svelte(rune) {
+  if (false_default) {
+    const error = new Error(`rune_outside_svelte
+The \`${rune}\` rune is only available inside \`.svelte\` and \`.svelte.js/ts\` files
+https://svelte.dev/e/rune_outside_svelte`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/rune_outside_svelte`);
+  }
+}
+function state_descriptors_fixed() {
+  if (false_default) {
+    const error = new Error(`state_descriptors_fixed
+Property descriptors defined on \`$state\` objects must contain \`value\` and always be \`enumerable\`, \`configurable\` and \`writable\`.
+https://svelte.dev/e/state_descriptors_fixed`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/state_descriptors_fixed`);
+  }
+}
+function state_prototype_fixed() {
+  if (false_default) {
+    const error = new Error(`state_prototype_fixed
+Cannot set prototype of \`$state\` object
+https://svelte.dev/e/state_prototype_fixed`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/state_prototype_fixed`);
+  }
+}
+function state_unsafe_mutation() {
+  if (false_default) {
+    const error = new Error(`state_unsafe_mutation
+Updating state inside \`$derived(...)\`, \`$inspect(...)\` or a template expression is forbidden. If the value should not be reactive, declare it without \`$state\`
+https://svelte.dev/e/state_unsafe_mutation`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/state_unsafe_mutation`);
+  }
+}
+function svelte_boundary_reset_onerror() {
+  if (false_default) {
+    const error = new Error(`svelte_boundary_reset_onerror
+A \`<svelte:boundary>\` \`reset\` function cannot be called while an error is still being handled
+https://svelte.dev/e/svelte_boundary_reset_onerror`);
+    error.name = "Svelte error";
+    throw error;
+  } else {
+    throw new Error(`https://svelte.dev/e/svelte_boundary_reset_onerror`);
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/flags/index.js
+var async_mode_flag = false;
+var legacy_mode_flag = false;
+var tracing_mode_flag = false;
+var custom_renderers_flag = false;
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/task.js
+var micro_tasks = [];
+function run_micro_tasks() {
+  var tasks = micro_tasks;
+  micro_tasks = [];
+  run_all(tasks);
+}
+function queue_micro_task(fn) {
+  if (micro_tasks.length === 0 && !is_flushing_sync) {
+    var tasks = micro_tasks;
+    queueMicrotask(() => {
+      if (tasks === micro_tasks) run_micro_tasks();
+    });
+  }
+  micro_tasks.push(fn);
+}
+function flush_tasks() {
+  while (micro_tasks.length > 0) {
+    run_micro_tasks();
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/reactivity/status.js
+var STATUS_MASK = ~(DIRTY | MAYBE_DIRTY | CLEAN);
+function set_signal_status(signal, status) {
+  signal.f = signal.f & STATUS_MASK | status;
+}
+function update_derived_status(derived2) {
+  if ((derived2.f & CONNECTED) !== 0 || derived2.edges === null) {
+    set_signal_status(derived2, CLEAN);
+  } else {
+    set_signal_status(derived2, MAYBE_DIRTY);
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/shared/dev.js
+function get_error(label) {
+  const error = new Error();
+  const stack2 = get_stack();
+  if (stack2.length === 0) {
+    return null;
+  }
+  stack2.unshift("\n");
+  define_property(error, "stack", {
+    value: stack2.join("\n")
+  });
+  define_property(error, "name", {
+    value: label
+  });
+  return (
+    /** @type {Error & { stack: string }} */
+    error
+  );
+}
+function get_stack() {
+  const limit = Error.stackTraceLimit;
+  Error.stackTraceLimit = Infinity;
+  const stack2 = new Error().stack;
+  Error.stackTraceLimit = limit;
+  if (!stack2) return [];
+  const lines = stack2.split("\n");
+  const new_lines = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const posixified = line.replaceAll("\\", "/");
+    if (line.trim() === "Error") {
+      continue;
+    }
+    if (line.includes("validate_each_keys")) {
+      return [];
+    }
+    if (posixified.includes("svelte/src/internal") || posixified.includes("node_modules/.vite")) {
+      continue;
+    }
+    new_lines.push(line);
+  }
+  return new_lines;
+}
+function invariant(condition, message) {
+  if (!false_default) {
+    throw new Error("invariant(...) was not guarded by if (DEV)");
+  }
+  if (!condition) invariant_violation(message);
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/context.js
+var component_context = null;
+function set_component_context(context) {
+  component_context = context;
+}
+var dev_stack = null;
+function set_dev_stack(stack2) {
+  dev_stack = stack2;
+}
+var dev_current_component_function = null;
+function set_dev_current_component_function(fn) {
+  dev_current_component_function = fn;
+}
+function push(props, runes = false, fn) {
+  component_context = {
+    p: component_context,
+    i: false,
+    c: null,
+    e: null,
+    s: props,
+    x: null,
+    r: (
+      /** @type {Effect} */
+      active_effect
+    ),
+    l: legacy_mode_flag && !runes ? { s: null, u: null, $: [] } : null
+  };
+  if (false_default) {
+    component_context.function = fn;
+    dev_current_component_function = fn;
+  }
+}
+function pop(component2) {
+  var _a5;
+  var context = (
+    /** @type {ComponentContext} */
+    component_context
+  );
+  var effects = context.e;
+  if (effects !== null) {
+    context.e = null;
+    for (var fn of effects) {
+      create_user_effect(fn);
+    }
+  }
+  if (component2 !== void 0) {
+    context.x = component2;
+  }
+  context.i = true;
+  component_context = context.p;
+  if (false_default) {
+    dev_current_component_function = (_a5 = component_context == null ? void 0 : component_context.function) != null ? _a5 : null;
+  }
+  return mark_as_component(component2);
+}
+function mark_as_component(component2 = {}) {
+  define_property(component2, COMPONENT_SYMBOL, { value: true });
+  return component2;
+}
+function is_runes() {
+  return !legacy_mode_flag || component_context !== null && component_context.l === null;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/custom-renderer/state.js
+var current_renderer = null;
+function set_renderer(value) {
+  current_renderer = value;
+}
+var depth = 0;
+var suspended_hydration_at = [];
+function push_renderer(value) {
+  var previous = current_renderer;
+  current_renderer = value;
+  depth += 1;
+  if (hydrating && value !== null) {
+    set_hydrating(false);
+    suspended_hydration_at.push(depth);
+  }
+  return previous;
+}
+function pop_renderer(previous) {
+  if (suspended_hydration_at[suspended_hydration_at.length - 1] === depth) {
+    suspended_hydration_at.pop();
+    set_hydrating(true);
+  }
+  depth -= 1;
+  current_renderer = previous;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/reactivity/async.js
+function flatten(blockers, sync, async2, fn) {
+  var parent = (
+    /** @type {Effect} */
+    active_effect
+  );
+  var deriveds = sync.map(is_runes() ? derived : derived_safe_equal);
+  if (false_default) {
+    deriveds.forEach((d, i) => {
+      d.label = sync[i].toString().replace("() => ", "").replaceAll("$.eager(() => ", "$state.eager(").replace(/\$\.get\((.+?)\)/g, (_, id) => id);
+    });
+  }
+  if (!async_mode_flag) {
+    fn(deriveds);
+    return;
+  }
+  var pending2 = blockers.filter((b) => !b.settled);
+  if (pending2.length > 0) {
+    var restore = capture();
+    var decrement_pending = increment_pending();
+    var p = pending2.length === 1 ? pending2[0].promise : Promise.all(pending2.map((b) => b.promise));
+    p.then(() => {
+      if ((parent.f & DESTROYED) !== 0) {
+        return;
+      }
+      restore(pending2[0].run.get_batch());
+      try {
+        run3();
+      } catch (error) {
+        invoke_error_boundary(error, parent);
+      }
+      unset_context();
+    }).finally(decrement_pending);
+  } else {
+    run3();
+  }
+  function run3() {
+    if (blockers.some((b) => b.failed)) return;
+    if (async2.length === 0) {
+      fn(deriveds);
+      return;
+    }
+    var signals = async2.map((fn2) => async_expression(fn2));
+    var effect2 = null;
+    block(() => {
+      for (var s of signals) {
+        if (is_uninitialized(s)) {
+          get(s);
+          return;
+        }
+      }
+      if (effect2 !== null) {
+        current_batch.revalidate_branch(effect2);
+      } else {
+        effect2 = branch(() => {
+          try {
+            fn([...deriveds, ...signals]);
+          } catch (error) {
+            invoke_error_boundary(error, parent);
+          }
+        });
+      }
+    }, EFFECT_TRANSPARENT);
+  }
+}
+function capture() {
+  var previous_effect = (
+    /** @type {Effect} */
+    active_effect
+  );
+  var previous_reaction = active_reaction;
+  var previous_component_context = component_context;
+  var previous_batch = (
+    /** @type {Batch} */
+    current_batch
+  );
+  var previous_renderer = custom_renderers_flag ? current_renderer : null;
+  if (false_default) {
+    var previous_dev_stack = dev_stack;
+  }
+  return function restore(batch = previous_batch) {
+    set_active_effect(previous_effect);
+    set_active_reaction(previous_reaction);
+    set_component_context(previous_component_context);
+    if (custom_renderers_flag) {
+      set_renderer(previous_renderer);
+    }
+    if (batch !== null && (previous_effect.f & DESTROYED) === 0) {
+      merge_target(batch).activate();
+    }
+    if (false_default) {
+      set_reactivity_loss_tracker(null);
+      set_dev_stack(previous_dev_stack);
+    }
+  };
+}
+var restored = false;
+function unset_context(deactivate_batch = true) {
+  var _a5;
+  restored = false;
+  set_active_effect(null);
+  set_active_reaction(null);
+  set_component_context(null);
+  if (custom_renderers_flag) {
+    set_renderer(null);
+  }
+  if (deactivate_batch) (_a5 = current_batch) == null ? void 0 : _a5.deactivate();
+  if (false_default) {
+    set_reactivity_loss_tracker(null);
+    set_dev_stack(null);
+  }
+}
+var current_runner = null;
+function increment_pending() {
+  var effect2 = (
+    /** @type {Effect} */
+    active_effect
+  );
+  var boundary2 = effect2.b;
+  var batch = merge_target(
+    /** @type {Batch} */
+    current_batch
+  );
+  batch.increment(effect2);
+  boundary2 == null ? void 0 : boundary2.update_effect_pending(1);
+  return () => {
+    boundary2 == null ? void 0 : boundary2.update_effect_pending(-1);
+    merge_target(batch).decrement(effect2);
+  };
+}
+function merge_target(batch) {
+  while (batch.merged !== null) batch = batch.merged;
+  return batch;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dev/debug.js
+function stringify_derived(fn) {
+  return `{${fn.toString().replace(/^async \(\) => /, "").replace(/^\(/, "").replace(/\$\.get\((.+?)\)/g, (_, name) => name).replace(/\$\.track_reactivity_loss\((.+?)\)\(\)/g, (_, name) => name).replace(/\)$/, "")}}`;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/reactivity/deriveds.js
+var reactivity_loss_tracker = null;
+function set_reactivity_loss_tracker(v) {
+  reactivity_loss_tracker = v;
+}
+var recent_async_deriveds = /* @__PURE__ */ new Set();
+// @__NO_SIDE_EFFECTS__
+function derived(fn) {
+  var flags2 = DERIVED | DIRTY;
+  if (active_effect !== null) {
+    active_effect.f |= EFFECT_PRESERVED;
+  }
+  const signal = {
+    ctx: component_context,
+    deps: null,
+    dv: null,
+    edges: null,
+    effects: null,
+    equals,
+    f: flags2,
+    fn,
+    reactions: null,
+    rv: 0,
+    v: (
+      /** @type {V} */
+      UNINITIALIZED
+    ),
+    wv: 0,
+    parent: active_effect,
+    ac: null
+  };
+  if (false_default && tracing_mode_flag) {
+    signal.created = get_error("created at");
+  }
+  return signal;
+}
+var OBSOLETE = /* @__PURE__ */ Symbol("obsolete");
+// @__NO_SIDE_EFFECTS__
+function async_expression(fn, label, location, onready) {
+  var signal = source(
+    /** @type {V} */
+    UNINITIALIZED
+  );
+  signal.f |= ASYNC;
+  if (false_default) signal.label = label != null ? label : stringify_derived(fn);
+  var deferreds = /* @__PURE__ */ new Set();
+  var runner = current_runner;
+  var resolver = runner && current_batch;
+  var waiting = runner && [];
+  function flush_waiting(continued = false) {
+    var fns = waiting;
+    if (fns === null) return;
+    waiting = continued ? null : [];
+    if (continued) resolver = null;
+    for (const fn2 of fns) fn2();
+  }
+  async_effect(() => {
+    var _a5, _b2;
+    var effect2 = (
+      /** @type {Effect} */
+      active_effect
+    );
+    if (false_default) {
+      reactivity_loss_tracker = { effect: effect2, effect_deps: /* @__PURE__ */ new Set(), warned: false };
+    }
+    var d = deferred();
+    try {
+      var result = fn();
+      if (result === UNINITIALIZED) return;
+      var promise = Promise.resolve(result);
+      var abort_signal2 = (_a5 = abort_controller) == null ? void 0 : _a5.signal;
+      promise.then(
+        (value) => {
+          unset_context();
+          if (!(abort_signal2 == null ? void 0 : abort_signal2.aborted)) d.resolve(value);
+        },
+        (e) => {
+          unset_context();
+          if ((abort_signal2 == null ? void 0 : abort_signal2.aborted) || e === STALE_REACTION && runner === null) {
+            return;
+          }
+          d.reject(e === STALE_REACTION ? OBSOLETE : e);
+        }
+      );
+    } catch (error) {
+      d.reject(error);
+    }
+    if (false_default) {
+      if (reactivity_loss_tracker) {
+        if (effect2.deps !== null) {
+          for (let i = 0; i < skipped_deps; i += 1) {
+            reactivity_loss_tracker.effect_deps.add(effect2.deps[i]);
+          }
+        }
+        if (new_deps !== null) {
+          for (let i = 0; i < new_deps.length; i += 1) {
+            reactivity_loss_tracker.effect_deps.add(new_deps[i]);
+          }
+        }
+      }
+      reactivity_loss_tracker = null;
+    }
+    var batch = (
+      /** @type {Batch} */
+      current_batch
+    );
+    var decrement_pending = increment_pending();
+    (_b2 = batch.async_deriveds.get(effect2)) == null ? void 0 : _b2.reject(OBSOLETE);
+    deferreds.add(d);
+    batch.async_deriveds.set(effect2, d);
+    const handler = (value, error = void 0) => {
+      if (false_default) {
+        invariant(view_batch === null, "Batch is currently active");
+        reactivity_loss_tracker = null;
+      }
+      if (waiting !== null && error !== OBSOLETE) {
+        resolver != null ? resolver : resolver = batch;
+        if (merge_target(batch) !== merge_target(resolver)) {
+          waiting.push(() => {
+            var obsolete = (effect2.f & DESTROYED) !== 0 || (batch.linked ? batch.async_deriveds.get(effect2) !== d : !merge_target(batch).linked);
+            handler(value, obsolete ? OBSOLETE : error);
+          });
+          return;
+        }
+      }
+      decrement_pending();
+      deferreds.delete(d);
+      if (error) {
+        if (waiting !== null && resolver !== null && (deferreds.size > 0 || error === OBSOLETE) && merge_target(resolver) === merge_target(batch) && merge_target(batch).async_deriveds.get(effect2) === d) {
+          resolver = null;
+          flush_waiting();
+          return;
+        } else if (error === OBSOLETE) {
+          return;
+        }
+      }
+      var same = signal.equals(value) && !error && (signal.f & ERROR_VALUE) === 0;
+      merge_target(batch).capture(signal, error != null ? error : value, same, !!error);
+      if (runner !== null) {
+        runner.switch(batch);
+        runner.continued.push(() => flush_waiting(true));
+        runner = null;
+      }
+      onready == null ? void 0 : onready(error);
+      onready = void 0;
+      if (false_default && location !== void 0 && !signal.equals(value)) {
+        recent_async_deriveds.add(signal);
+        setTimeout(() => {
+          if (recent_async_deriveds.has(signal) && (effect2.f & DESTROYED) === 0) {
+            await_waterfall(
+              /** @type {string} */
+              signal.label,
+              location
+            );
+            recent_async_deriveds.delete(signal);
+          }
+        });
+      }
     };
+    d.promise.then(handler, (e) => handler(null, e || "unknown"));
+  });
+  teardown(() => {
+    onready == null ? void 0 : onready(OBSOLETE);
+    onready = void 0;
+    for (const d of deferreds) {
+      d.reject(OBSOLETE);
+    }
+    if (waiting !== null) queueMicrotask(() => flush_waiting(true));
+  });
+  return signal;
+}
+function is_uninitialized(signal) {
+  var _a5, _b2;
+  return ((_b2 = (_a5 = batch_values) == null ? void 0 : _a5.get(signal)) != null ? _b2 : signal).v === UNINITIALIZED;
+}
+// @__NO_SIDE_EFFECTS__
+function user_derived(fn) {
+  const d = /* @__PURE__ */ derived(fn);
+  if (!async_mode_flag) push_reaction_value(d);
+  return d;
+}
+// @__NO_SIDE_EFFECTS__
+function derived_safe_equal(fn) {
+  const signal = /* @__PURE__ */ derived(fn);
+  signal.equals = safe_equals;
+  return signal;
+}
+function destroy_derived_effects(derived2) {
+  var effects = derived2.effects;
+  if (effects !== null) {
+    derived2.effects = null;
+    for (var i = 0; i < effects.length; i += 1) {
+      destroy_effect(
+        /** @type {Effect} */
+        effects[i]
+      );
+    }
+  }
+}
+var stack = [];
+function execute_derived(derived2) {
+  var prev_active_effect = active_effect;
+  var parent = derived2.parent;
+  if (!is_destroying_effect && parent !== null && derived2.v !== UNINITIALIZED && // if it was never evaluated before, it's guaranteed to fail downstream, so we try to execute instead
+  (parent.f & (DESTROYED | INERT)) !== 0) {
+    derived_inert();
+    update_derived_status(derived2);
+    return derived2.v;
+  }
+  if (false_default && includes.call(stack, derived2)) {
+    derived_references_self();
+  }
+  set_active_effect(parent);
+  var prev_eager_effects = eager_effects;
+  if (false_default) {
+    set_eager_effects(/* @__PURE__ */ new Set());
+    stack.push(derived2);
+  }
+  try {
+    destroy_derived_effects(derived2);
+    return update_reaction(derived2);
+  } finally {
+    set_active_effect(prev_active_effect);
+    if (false_default) {
+      set_eager_effects(prev_eager_effects);
+      stack.pop();
+    }
+  }
+}
+function update_derived(signal) {
+  var _a5;
+  var derived2 = (
+    /** @type {Derived} */
+    signal
+  );
+  if (!is_dirty(derived2)) return;
+  var records = (_a5 = view_batch) == null ? void 0 : _a5.records;
+  var record = records == null ? void 0 : records.get(derived2);
+  if (record !== void 0 && is_current(record.deps, record.dv)) {
+    records.delete(derived2);
+    promote_record(derived2, record);
+  } else {
+    execute_derived(derived2);
+  }
+}
+function get_view(derived2) {
+  var _a5, _b2;
+  var cache2 = (
+    /** @type {Map<Derived, Derived | DerivedRecord | BatchValue>} */
+    view_cache
+  );
+  var entry = cache2.get(derived2);
+  if (entry !== void 0) return entry;
+  if (derived_checks !== null && (derived2.f & CONNECTED) === 0) {
+    entry = get_view_check(derived2);
+    if (entry !== void 0) return entry;
+  }
+  var checks_version = derived_checks_version;
+  var batch = (
+    /** @type {Batch} */
+    view_batch
+  );
+  var written = (
+    /** @type {Map<Value, BatchValue>} */
+    batch_values.get(derived2)
+  );
+  var held = written != null ? written : derived2;
+  var assigned = written === void 0 ? (derived2.f & ASSIGNED) !== 0 : written.assigned;
+  var record = (
+    /** @type {DerivedRecord | undefined} */
+    batch.get_record(derived2)
+  );
+  if (assigned && !changed_since((record != null ? record : derived2).deps, held.wv)) {
+    entry = held;
+  } else if (record !== void 0 && is_current(record.deps, record.dv)) {
+    entry = record;
+  } else if (written === void 0 && !assigned && derived2.dv !== null && is_current(derived2.deps, derived2.dv)) {
+    entry = derived2;
+  } else {
+    execute_derived(derived2);
+    entry = /** @type {DerivedRecord | undefined} */
+    (_b2 = (_a5 = batch.records) == null ? void 0 : _a5.get(derived2)) != null ? _b2 : derived2;
+  }
+  if ((derived2.f & CONNECTED) !== 0) {
+    cache2.set(derived2, entry);
+  } else if (derived_checks !== null) {
+    set_view_check(derived2, entry, checks_version);
+  }
+  return entry;
+}
+function freeze_derived_effects(derived2) {
+  var _a5;
+  if (derived2.effects === null) return;
+  for (const e of derived2.effects) {
+    if (e.teardown || (e.f & HAS_ABORT_CONTROLLER) !== 0) {
+      (_a5 = e.teardown) == null ? void 0 : _a5.call(e);
+      abort_all(e);
+      if (e.fn !== null) e.teardown = noop;
+      remove_reactions(e);
+      destroy_effect_children(e);
+    }
+  }
+}
+function unfreeze_derived_effects(derived2) {
+  if (derived2.effects === null) return;
+  for (const e of derived2.effects) {
+    if (e.teardown && e.fn !== null) {
+      update_effect(e);
+    }
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/reactivity/batch.js
+var first_batch = null;
+var last_batch = null;
+var current_batch = null;
+var processing_batch = null;
+var teardown_context = null;
+function set_teardown_context(context) {
+  teardown_context = context;
+}
+function push_teardown_context(values) {
+  var context = teardown_context = {
+    reverted_values: new Map(teardown_context == null ? void 0 : teardown_context.reverted_values),
+    derived_cache: /* @__PURE__ */ new Map(),
+    parent: teardown_context
+  };
+  for (const [source2, value] of values != null ? values : []) context.reverted_values.set(source2, value);
+  return context;
+}
+function teardown_write(source2) {
+  for (var context = teardown_context; context !== null; context = context.parent) {
+    context.reverted_values.delete(source2);
+    context.derived_cache.clear();
+  }
+}
+var batch_values = null;
+var view_cache = null;
+var view_batch = null;
+var last_scheduled_effect = null;
+var rebases = /* @__PURE__ */ new Set();
+var pending_boundaries = /* @__PURE__ */ new Set();
+var is_flushing_sync = false;
+var collected_effects = null;
+var legacy_updates = null;
+var flush_count = 0;
+var source_stacks = /* @__PURE__ */ new Set();
+var seen = null;
+var count_deps = 0;
+var uid = 1;
+var last_processed = null;
+var _commit_callbacks, _discard_callbacks, _pending2, _decremented, _deferred, _unprocessed, _scheduled, _skipped_branches, _unskipped_branches, _committed, _decrement_queued, _Batch_instances, is_deferred_fn, skips_fn, resolve_fn, process_fn, process_step_fn, revalidate_fn, traverse_fn, find_earlier_batch_fn, intersects_fn, merge_fn, add_dirty_effect_fn, defer_effects_fn, commit_fn, run_callbacks_fn, add_fn, release_records_fn, move_to_front_fn, unlink_fn;
+var _Batch = class _Batch {
+  constructor() {
+    __privateAdd(this, _Batch_instances);
+    __publicField(this, "id", uid++);
+    /** True as soon as `#process` was called */
+    __publicField(this, "started", false);
+    __publicField(this, "linked", true);
+    /** @type {Batch | null} */
+    __publicField(this, "prev", null);
+    /** @type {Batch | null} */
+    __publicField(this, "next", null);
+    /** @type {Map<Effect, ReturnType<typeof deferred<any>>>} */
+    __publicField(this, "async_deriveds", /* @__PURE__ */ new Map());
+    /**
+     * The current values (and their versions) of any sources that are updated in this batch,
+     * including deriveds that were overridden via assignment — until it commits them (see `#commit`).
+     * Its keys are those of `this.previous`, plus the sources this batch gave their first value. `e` says whether
+     * the value is an error
+     * @type {Map<Value, BatchValue>}
+     */
+    __publicField(this, "current", /* @__PURE__ */ new Map());
+    /**
+     * The values (and their versions) of any sources that are updated in this batch _before_ those updates took place.
+     * For a derived, `assigned` says whether its value before was assigned, too (otherwise it was computed).
+     * A source that this batch gave its first value (e.g. an async expression that resolved for the first time) has
+     * no entry: there's no value from before it, so other views can't undo the write, and teardowns don't revert it.
+     * @type {Map<Value, BatchValue>}
+     */
+    __publicField(this, "previous", /* @__PURE__ */ new Map());
+    /**
+     * Results of reactions that belong to this batch rather than to the real world:
+     * deriveds evaluated in this batch's view of the world with values that are not the
+     * latest ones, and block/async effects that ran while this batch was processed.
+     * Effect records become global state when the batch commits (see `promote_record`)
+     * @type {Map<Reaction, BatchRecord> | null}
+     */
+    __publicField(this, "records", null);
+    /**
+     * Earlier batches whose changes are part of this batch's view of the world, because
+     * they intersect with it (this batch will be merged into them, see `#merge`)
+     * @type {Batch[]}
+     */
+    __publicField(this, "folded", []);
+    /**
+     * When the batch is committed (and the DOM is updated), we need to remove old branches
+     * and append new ones by calling the functions added inside (if/each/key/etc) blocks.
+     * Each callback maps to the writes that apply in the teardowns it causes, if it was added
+     * while block effects re-ran eagerly (see `eager_block_writes`)
+     * @type {Map<(batch: Batch) => void, Map<Value, BatchValue> | null>}
+     */
+    __privateAdd(this, _commit_callbacks, /* @__PURE__ */ new Map());
+    /**
+     * If a fork is discarded, we need to destroy any effects that are no longer needed
+     * (see `#commit_callbacks`)
+     * @type {Map<(batch: Batch) => void, Map<Value, BatchValue> | null>}
+     */
+    __privateAdd(this, _discard_callbacks, /* @__PURE__ */ new Map());
+    /**
+     * Async effects that are currently in flight
+     * @type {Map<Effect, number>}
+     */
+    __privateAdd(this, _pending2, /* @__PURE__ */ new Map());
+    /**
+     * Effects whose async work settled, waiting to be removed from `#pending`
+     * when this batch starts processing (so another batch flushing first doesn't
+     * treat this batch's boundary work as rendered before it flushes)
+     * @type {Effect[]}
+     */
+    __privateAdd(this, _decremented, []);
+    /**
+     * A deferred that resolves when the batch is committed, used with `settled()`
+     * TODO replace with Promise.withResolvers once supported widely enough
+     * @type {{ promise: Promise<void>, resolve: (value?: any) => void, reject: (reason: unknown) => void } | null}
+     */
+    __privateAdd(this, _deferred, null);
+    /**
+     * Effects to (re-)validate when this batch is processed next, and their status (DIRTY or MAYBE_DIRTY):
+     * those that were scheduled while it wasn't being processed (see {@link schedule}), and those whose run
+     * was deferred because it has pending work (see `#defer_effects`)
+     * @type {Map<Effect, number>}
+     */
+    __privateAdd(this, _unprocessed, /* @__PURE__ */ new Map());
+    /**
+     * Effects that were scheduled in this batch but not yet 'resolved' into the
+     * root effects that need to be flushed. Resolving — the upwards traversal that
+     * marks the path to each effect on the shared effect tree (see #resolve) — is
+     * deferred until the batch is processed, so that the markers are created and
+     * consumed within a single traversal. Scheduling into other batches (which can
+     * happen concurrently, e.g. while a batch is committed) can therefore never
+     * observe (and be confused by) this batch's markers.
+     * May contain duplicates — deduplication happens during resolving
+     * @type {Effect[]}
+     */
+    __privateAdd(this, _scheduled, []);
+    /**
+     * Branches that still exist, but will be destroyed when this batch
+     * is committed — we skip over these during `#process`
+     * @type {Set<Effect>}
+     */
+    __privateAdd(this, _skipped_branches, /* @__PURE__ */ new Set());
+    /**
+     * Branches that this batch selected (see `unskip_effect`). A branch that is offscreen until
+     * it is committed (see `EFFECT_OFFSCREEN`) only exists in the views of the batches that selected it
+     * @type {Set<Effect>}
+     */
+    __privateAdd(this, _unskipped_branches, /* @__PURE__ */ new Set());
+    __publicField(this, "is_fork", false);
+    /**
+     * The batch that this one was merged into, if any (see `#merge`). Its async work that is still in flight
+     * continues as part of that one
+     * @type {Batch | null}
+     */
+    __publicField(this, "merged", null);
+    /**
+     * Batches whose runs this batch aborted. Merge into them before waiting for pending work.
+     * Requests belong to this batch because a synchronous derived can abort outside traversal,
+     * before an unrelated batch is processed (e.g. a fork being committed).
+     * @type {Set<Batch>}
+     */
+    __publicField(this, "merge_requests", /* @__PURE__ */ new Set());
+    __privateAdd(this, _committed, false);
+    __privateAdd(this, _decrement_queued, false);
+    if (last_batch === null) {
+      first_batch = last_batch = this;
+    } else {
+      last_batch.next = this;
+      this.prev = last_batch;
+    }
+    last_batch = this;
   }
   /**
-   * @private
+   * Whether `effect` is inside a branch that this batch skips, i.e. doesn't exist in its view of the world
+   * @param {Effect} effect
    */
-  _getObserver() {
-    var _a2;
-    return (_a2 = this._observer) != null ? _a2 : this._observer = new ResizeObserver((entries) => {
-      var _a3;
-      for (const entry of entries) {
-        _ResizeObserverSingleton.entries.set(entry.target, entry);
-        (_a3 = this._listeners.get(entry.target)) == null ? void 0 : _a3(entry);
+  is_skipped(effect2) {
+    for (var e = (
+      /** @type {Effect | null} */
+      effect2
+    ); e !== null; e = e.parent) {
+      if (__privateMethod(this, _Batch_instances, skips_fn).call(this, e)) return true;
+    }
+    return false;
+  }
+  /**
+   * Whether async work in `effect` holds up this batch — or, with `root`, the boundary whose content `root` is.
+   * It doesn't if the effect is inside a branch that this batch skips (the branch is going to be destroyed),
+   * or inside a boundary that is pending (which shows its pending snippet in the meantime).
+   * Unlike a skipped branch, the content of a pending boundary does exist in the view of the batch: its
+   * effects are still re-validated (see `#revalidate`), they just don't keep the batch from committing
+   * @param {Effect} effect
+   * @param {Effect | null} [root]
+   */
+  is_blocked_by(effect2, root4 = null) {
+    if (!async_mode_flag) return false;
+    for (var e = (
+      /** @type {Effect | null} */
+      effect2
+    ); e !== null && e !== root4; e = e.parent) {
+      if (__privateMethod(this, _Batch_instances, skips_fn).call(this, e)) return false;
+      if ((e.f & (BOUNDARY_EFFECT | DESTROYED)) === BOUNDARY_EFFECT && /** @type {Boundary} */
+      e.b.is_pending) {
+        return false;
+      }
+    }
+    return e === root4;
+  }
+  /**
+   * Whether `root` (a boundary's `#main_effect`) exists and has no blocking pending async work in this batch's view
+   * @param {Effect} root
+   */
+  is_boundary_ready(root4) {
+    if (!async_mode_flag) return true;
+    for (var e = (
+      /** @type {Effect | null} */
+      root4
+    ); e !== null; e = e.parent) {
+      if ((e.f & (INERT | DESTROYED)) !== 0 || __privateMethod(this, _Batch_instances, skips_fn).call(this, e)) return false;
+    }
+    for (var b = first_batch; b !== null; b = b.next) {
+      if (b !== this && !__privateGet(b, _committed)) continue;
+      for (const effect2 of __privateGet(b, _pending2).keys()) {
+        if (this.is_blocked_by(effect2, root4)) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+  /**
+   * @param {Effect} effect
+   */
+  skip_effect(effect2) {
+    __privateGet(this, _skipped_branches).add(effect2);
+    __privateGet(this, _unskipped_branches).delete(effect2);
+  }
+  /**
+   * @param {Effect} effect
+   */
+  unskip_effect(effect2) {
+    if (__privateGet(this, _skipped_branches).delete(effect2) || !__privateGet(this, _unskipped_branches).has(effect2) && ((effect2.f & EFFECT_OFFSCREEN) !== 0 || this.folded.some((batch) => __privateGet(batch, _skipped_branches).has(effect2)))) {
+      this.revalidate_branch(effect2);
+    }
+    __privateGet(this, _unskipped_branches).add(effect2);
+  }
+  /**
+   * Like `unskip_effect`, for a branch that was just created offscreen while this batch is processed.
+   * Its effects ran in this batch's view of the world when they were created, so there's nothing to re-validate
+   * TODO can we skip revalidation in `unskip_effect` in more cases, by detecting whether things changed
+   * inside a branch while it was skipped?
+   * @param {Effect} effect
+   */
+  unskip_new_effect(effect2) {
+    __privateGet(this, _unskipped_branches).add(effect2);
+  }
+  /**
+   * @param {Effect} effect
+   */
+  revalidate_branch(effect2) {
+    for (var e = effect2.first; e !== null; e = e.next) {
+      var flags2 = e.f;
+      if ((flags2 & (DESTROYED | INERT)) === 0 && !__privateMethod(this, _Batch_instances, skips_fn).call(this, e)) {
+        if ((flags2 & (BRANCH_EFFECT | ROOT_EFFECT | EAGER_EFFECT)) === 0 && e.fn !== null) {
+          this.schedule(e, MAYBE_DIRTY);
+        }
+        this.revalidate_branch(e);
+      }
+    }
+  }
+  /**
+   * Associate a change to a given source with the current
+   * batch, noting its previous and current values (and versions).
+   * The source itself is only updated if this is its latest value, i.e. unless this
+   * is a fork (whose writes only exist in its own view of the world) or a later batch
+   * already wrote to it (e.g. because an async expression resolved in an earlier batch).
+   * @param {Value} source
+   * @param {any} value
+   * @param {boolean} same whether the value equals the real one (it can, if this batch sees another one, see
+   * `internal_set`) — in which case the source isn't updated, and the value gets the same version
+   * @param {boolean} [error] whether the value is an error (thrown when read, see `runtime.js#get`)
+   * @param {Effect[] | null} [updated_during_traversal]
+   */
+  capture(source2, value, same, error = false, updated_during_traversal = null) {
+    var previous = this.previous.get(source2);
+    var later = later_writer(this, source2);
+    if (previous === void 0) {
+      previous = later == null ? void 0 : later.previous.get(source2);
+      if (previous === void 0 && (source2.v !== UNINITIALIZED || (source2.f & (DERIVED | ASYNC)) === 0)) {
+        previous = {
+          v: source2.v,
+          wv: source2.wv,
+          e: (source2.f & ERROR_VALUE) !== 0,
+          assigned: (source2.f & ASSIGNED) !== 0
+        };
+      }
+      if (previous !== void 0) this.previous.set(source2, previous);
+    }
+    if (is_destroying_effect) {
+      teardown_write(source2);
+    } else if (previous !== void 0) {
+      teardown_context == null ? void 0 : teardown_context.reverted_values.set(source2, previous);
+      teardown_context == null ? void 0 : teardown_context.derived_cache.clear();
+    }
+    var entry = {
+      v: value,
+      wv: same ? source2.wv : increment_write_version(),
+      e: error,
+      // a write to a derived is an assignment
+      assigned: (source2.f & DERIVED) !== 0,
+      async: (source2.f & ASYNC) !== 0
+    };
+    this.current.set(source2, entry);
+    if (is_flushing_effects) {
+      (captured_writes != null ? captured_writes : captured_writes = /* @__PURE__ */ new Set()).add(source2);
+    }
+    batch_values == null ? void 0 : batch_values.set(source2, entry);
+    if (same) invalidate_derived_checks();
+    view_cache == null ? void 0 : view_cache.delete(
+      /** @type {Derived} */
+      source2
+    );
+    if (!this.is_fork && later !== null) later.previous.set(source2, entry);
+    if (!this.is_fork && !same && later === null) {
+      apply(source2, entry);
+    }
+    if (!same) {
+      seen = null;
+      count_deps = 0;
+      this.mark(source2, DIRTY, updated_during_traversal);
+      seen = null;
+      if (eager_effects_used && eager_effects.size > 0 && eager_effects_deferred === 0) {
+        flush_eager_effects();
+      }
+    }
+  }
+  deactivate() {
+    current_batch = processing_batch = batch_values = view_cache = view_batch = null;
+  }
+  flush() {
+    var _a5;
+    var context = push_teardown_context(this.previous);
+    try {
+      __privateMethod(this, _Batch_instances, process_fn).call(this);
+      if (rebases.size > 0) {
+        for (const batch of rebases) {
+          rebases.delete(batch);
+          if (batch.linked && !__privateGet(batch, _decrement_queued)) {
+            __privateMethod(_a5 = batch, _Batch_instances, process_fn).call(_a5);
+          }
+        }
+      }
+    } finally {
+      flush_count = 0;
+      last_scheduled_effect = null;
+      collected_effects = null;
+      legacy_updates = null;
+      teardown_context = context.parent;
+      this.deactivate();
+      if (false_default) {
+        for (const source2 of source_stacks) {
+          source2.updated = null;
+        }
+        source_stacks.clear();
+      }
+    }
+  }
+  discard() {
+    var _a5;
+    __privateMethod(this, _Batch_instances, run_callbacks_fn).call(this, __privateGet(this, _discard_callbacks));
+    for (const deferred2 of this.async_deriveds.values()) {
+      deferred2.reject(OBSOLETE);
+    }
+    __privateMethod(this, _Batch_instances, unlink_fn).call(this);
+    (_a5 = __privateGet(this, _deferred)) == null ? void 0 : _a5.resolve();
+  }
+  /**
+   * Make this batch's writes the real world, part of every other batch's view (see `#commit`).
+   * If it has pending work it stays linked, coming first from now on (see `#move_to_front`)
+   */
+  commit_writes() {
+    if (!async_mode_flag) return;
+    __privateSet(this, _committed, true);
+    __privateMethod(this, _Batch_instances, commit_fn).call(this);
+    if (this.linked && this.prev !== null) __privateMethod(this, _Batch_instances, move_to_front_fn).call(this);
+  }
+  /**
+   * @param {Effect} effect
+   */
+  increment(effect2) {
+    var _a5;
+    if (!async_mode_flag) return;
+    var count = (_a5 = __privateGet(this, _pending2).get(effect2)) != null ? _a5 : 0;
+    __privateGet(this, _pending2).set(effect2, count + 1);
+  }
+  /**
+   * @param {Effect} effect
+   */
+  decrement(effect2) {
+    if (!async_mode_flag) return;
+    __privateGet(this, _decremented).push(effect2);
+    if (__privateGet(this, _decrement_queued)) return;
+    __privateSet(this, _decrement_queued, true);
+    queue_micro_task(() => {
+      __privateSet(this, _decrement_queued, false);
+      if (this.linked) {
+        this.flush();
       }
     });
   }
+  /** @param {(batch: Batch) => void} fn */
+  oncommit(fn) {
+    __privateGet(this, _commit_callbacks).set(fn, (eager_block_writes == null ? void 0 : eager_block_writes.size) ? eager_block_writes : null);
+  }
+  /** @param {(batch: Batch) => void} fn */
+  ondiscard(fn) {
+    __privateGet(this, _discard_callbacks).set(fn, (eager_block_writes == null ? void 0 : eager_block_writes.size) ? eager_block_writes : null);
+  }
+  settled() {
+    var _a5;
+    return ((_a5 = __privateGet(this, _deferred)) != null ? _a5 : __privateSet(this, _deferred, deferred())).promise;
+  }
+  static ensure() {
+    if (current_batch === null) {
+      const batch = current_batch = new _Batch();
+      if (processing_batch === null && !is_flushing_sync) {
+        queue_micro_task(() => {
+          if (!batch.started) {
+            batch.flush();
+          }
+        });
+      }
+    }
+    return current_batch;
+  }
+  /**
+   * Make this the current batch, and its view of the world the active one
+   */
+  activate() {
+    var _a5;
+    current_batch = this;
+    view_batch = this;
+    if (last_processed !== this.id) last_processed = null;
+    if (!async_mode_flag) {
+      batch_values = view_cache = null;
+      return;
+    }
+    this.folded = [];
+    if (!this.is_fork && this.prev === null && this.next === null) {
+      batch_values = view_cache = null;
+      return;
+    }
+    batch_values = new Map(this.current);
+    view_cache = /* @__PURE__ */ new Map();
+    for (let batch = first_batch; batch !== null; batch = batch.next) {
+      if (batch === this || batch.is_fork) continue;
+      if (batch.id < this.id && __privateMethod(_a5 = batch, _Batch_instances, intersects_fn).call(_a5, this)) {
+        this.folded.push(batch);
+      } else {
+        for (const [source2, previous] of batch.previous) {
+          if (!batch_values.has(source2) && ((source2.f & DERIVED) !== 0 || !source2.equals(previous.v))) {
+            batch_values.set(source2, previous);
+          }
+        }
+      }
+    }
+  }
+  /**
+   * The record of `reaction` in this batch's view of the world, i.e. that of this batch
+   * or of the (earlier) batches whose changes it includes, if any
+   * @param {Reaction} reaction
+   * @returns {BatchRecord | undefined}
+   */
+  get_record(reaction) {
+    var _a5, _b2;
+    var record = (_a5 = this.records) == null ? void 0 : _a5.get(reaction);
+    var i = this.folded.length;
+    while (record === void 0 && i--) {
+      record = (_b2 = this.folded[i].records) == null ? void 0 : _b2.get(reaction);
+    }
+    return record;
+  }
+  /**
+   * @param {Value} signal
+   * @param {number} status should be DIRTY or MAYBE_DIRTY
+   * @param {Effect[] | null} [updated_during_traversal]
+   * @returns {void}
+   */
+  mark(signal, status, updated_during_traversal = null) {
+    var reactions = signal.reactions;
+    if (reactions === null) return;
+    var runes = is_runes();
+    var length = reactions.length;
+    count_deps += length;
+    if (count_deps > 1e5 && seen === null) seen = /* @__PURE__ */ new Set();
+    if (seen !== null) {
+      if (seen.has(signal)) return;
+      seen.add(signal);
+    }
+    for (var i = 0; i < length; i++) {
+      var reaction = reactions[i];
+      var flags2 = reaction.f;
+      if (!runes && reaction === active_effect) continue;
+      var not_dirty = (flags2 & DIRTY) === 0;
+      if (eager_effects_used && (flags2 & EAGER_EFFECT) !== 0) {
+        if (!this.is_fork) {
+          if (not_dirty) {
+            set_signal_status(reaction, status);
+          }
+          eager_effects.add(
+            /** @type {Effect} */
+            reaction
+          );
+        }
+      } else if ((flags2 & DERIVED) !== 0) {
+        if (not_dirty) {
+          set_signal_status(reaction, status);
+        }
+        var derived2 = (
+          /** @type {Derived} */
+          reaction
+        );
+        view_cache == null ? void 0 : view_cache.delete(derived2);
+        this.mark(derived2, MAYBE_DIRTY, updated_during_traversal);
+      } else if (not_dirty) {
+        var effect2 = (
+          /** @type {Effect} */
+          reaction
+        );
+        if ((flags2 & BLOCK_EFFECT) !== 0 && eager_block_effects !== null) {
+          set_signal_status(effect2, status);
+          eager_block_effects.add(effect2);
+        }
+        if (updated_during_traversal !== null) {
+          set_signal_status(effect2, status);
+          updated_during_traversal.push(effect2);
+        } else {
+          this.schedule(effect2, status);
+        }
+      }
+    }
+  }
+  /**
+   * Schedule `effect` to be (re-)validated when this batch is processed. Its status only applies right
+   * away if this is the batch that the current flush processes (next), or if a reaction is running (which
+   * may have read what changed). Otherwise, whether an effect is dirty depends on this batch's view of the
+   * world, so other batches (which may be processed first) mustn't see it: it is kept with this batch until
+   * it is processed, and then checked against the exact versions of its dependencies (i.e. MAYBE_DIRTY)
+   * @param {Effect} effect
+   * @param {number} status DIRTY or MAYBE_DIRTY
+   */
+  schedule(effect2, status) {
+    last_scheduled_effect = effect2;
+    if (view_batch !== null && view_batch !== this && effect2 !== active_reaction) {
+      __privateMethod(this, _Batch_instances, add_dirty_effect_fn).call(this, effect2, (effect2.f & REACTION_IS_UPDATING) !== 0 ? status : MAYBE_DIRTY);
+      return;
+    }
+    if (processing_batch !== this && active_reaction === null) {
+      if (this.prev !== null || this.next !== null || this.is_fork) {
+        __privateMethod(this, _Batch_instances, add_dirty_effect_fn).call(this, effect2, MAYBE_DIRTY);
+        return;
+      }
+      status = MAYBE_DIRTY;
+    }
+    __privateMethod(this, _Batch_instances, add_fn).call(this, effect2, status);
+  }
 };
-ResizeObserverSingleton.entries = "WeakMap" in globals ? /* @__PURE__ */ new WeakMap() : void 0;
-
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/dom.js
-var is_hydrating = false;
-function start_hydrating() {
-  is_hydrating = true;
-}
-function end_hydrating() {
-  is_hydrating = false;
-}
-function append(target, node) {
-  target.appendChild(node);
-}
-function append_styles(target, style_sheet_id, styles) {
-  const append_styles_to = get_root_for_style(target);
-  if (!append_styles_to.getElementById(style_sheet_id)) {
-    const style = element("style");
-    style.id = style_sheet_id;
-    style.textContent = styles;
-    append_stylesheet(append_styles_to, style);
+_commit_callbacks = new WeakMap();
+_discard_callbacks = new WeakMap();
+_pending2 = new WeakMap();
+_decremented = new WeakMap();
+_deferred = new WeakMap();
+_unprocessed = new WeakMap();
+_scheduled = new WeakMap();
+_skipped_branches = new WeakMap();
+_unskipped_branches = new WeakMap();
+_committed = new WeakMap();
+_decrement_queued = new WeakMap();
+_Batch_instances = new WeakSet();
+is_deferred_fn = function() {
+  if (!async_mode_flag) return false;
+  if (this.is_fork) return true;
+  for (const effect2 of __privateGet(this, _pending2).keys()) {
+    if (this.is_blocked_by(effect2)) {
+      return true;
+    }
+  }
+  return false;
+};
+/**
+ * Whether `effect` is a branch that this batch skips, or that only exists offscreen for other batches
+ * @param {Effect} effect
+ */
+skips_fn = function(effect2) {
+  return __privateGet(this, _skipped_branches).has(effect2) || (effect2.f & EFFECT_OFFSCREEN) !== 0 && !__privateGet(this, _unskipped_branches).has(effect2);
+};
+/**
+ * Convert the effects that were scheduled in this batch into the root effects
+ * that need to be traversed, marking the path to each effect (by clearing the
+ * `CLEAN` flag on ancestor branches) so that the traversal can find them.
+ * This happens right before traversal rather than at scheduling time, so that
+ * the markers left on the (shared) effect tree are created and consumed within
+ * a single traversal — scheduling into other batches can never observe them
+ * @returns {Effect[]}
+ */
+resolve_fn = function() {
+  var roots = [];
+  for (const effect2 of __privateGet(this, _scheduled)) {
+    if ((effect2.f & DESTROYED) !== 0 || (effect2.f & (DIRTY | MAYBE_DIRTY)) === 0) continue;
+    var e = effect2;
+    var covered = false;
+    while (e.parent !== null) {
+      e = e.parent;
+      var flags2 = e.f;
+      if ((flags2 & (ROOT_EFFECT | BRANCH_EFFECT)) !== 0) {
+        if ((flags2 & CLEAN) === 0) {
+          covered = true;
+          break;
+        }
+        e.f ^= CLEAN;
+      }
+    }
+    if (!covered) {
+      roots.push(e);
+    }
+  }
+  __privateSet(this, _scheduled, []);
+  return roots;
+};
+process_fn = function() {
+  var _a5;
+  var batch = this;
+  while (batch !== null) {
+    batch = __privateMethod(_a5 = batch, _Batch_instances, process_step_fn).call(_a5);
+  }
+};
+/**
+ * Processes this batch and returns the batch that needs to be processed next, if any
+ * @returns {Batch | null}
+ */
+process_step_fn = function() {
+  var _a5, _b2, _c2, _d, _e;
+  current_batch = processing_batch = this;
+  if (__privateGet(this, _decremented).length > 0) {
+    for (const effect2 of __privateGet(this, _decremented)) {
+      var count = (_a5 = __privateGet(this, _pending2).get(effect2)) != null ? _a5 : 0;
+      if (count <= 1) {
+        __privateGet(this, _pending2).delete(effect2);
+      } else {
+        __privateGet(this, _pending2).set(effect2, count - 1);
+      }
+    }
+    __privateGet(this, _decremented).length = 0;
+  }
+  teardown_context == null ? void 0 : teardown_context.derived_cache.clear();
+  if (async_mode_flag && this.started && last_processed !== this.id) {
+    __privateMethod(this, _Batch_instances, revalidate_fn).call(this, this.current.keys());
+  }
+  this.started = true;
+  last_processed = this.id;
+  if (__privateGet(this, _unprocessed).size > 0) {
+    for (const [e, status] of __privateGet(this, _unprocessed)) __privateMethod(this, _Batch_instances, add_fn).call(this, e, status);
+    __privateGet(this, _unprocessed).clear();
+  }
+  if (false_default) {
+    for (const value of this.current.keys()) {
+      source_stacks.add(value);
+    }
+  }
+  this.activate();
+  var effects = collected_effects = [];
+  var render_effects = [];
+  var updates = legacy_updates = [];
+  while (__privateGet(this, _scheduled).length > 0) {
+    if (flush_count++ > 1e3) {
+      __privateMethod(this, _Batch_instances, unlink_fn).call(this);
+      infinite_loop_guard();
+    }
+    for (const root4 of __privateMethod(this, _Batch_instances, resolve_fn).call(this)) {
+      try {
+        __privateMethod(this, _Batch_instances, traverse_fn).call(this, root4, effects, render_effects);
+      } catch (e) {
+        reset_branch(root4, true);
+        if (!__privateMethod(this, _Batch_instances, is_deferred_fn).call(this)) this.discard();
+        throw e;
+      }
+    }
+    if (__privateGet(this, _scheduled).length > 0) {
+      for (const effect2 of render_effects) __privateGet(this, _scheduled).push(effect2);
+      for (const effect2 of effects) __privateGet(this, _scheduled).push(effect2);
+      render_effects.length = 0;
+      effects.length = 0;
+    }
+  }
+  current_batch = null;
+  if (updates.length > 0) {
+    var batch = _Batch.ensure();
+    for (const e of updates) {
+      if ((e.f & CLEAN) === 0) batch.schedule(e, MAYBE_DIRTY);
+    }
+  }
+  collected_effects = null;
+  legacy_updates = null;
+  if (this.merge_requests.size > 0) {
+    const sorted = Array.from(this.merge_requests, merge_target).filter((batch2) => batch2 !== this && batch2.linked && !batch2.is_fork).sort((a, b) => a.id - b.id);
+    this.merge_requests.clear();
+    if (sorted.length > 0) {
+      __privateMethod(this, _Batch_instances, defer_effects_fn).call(this, render_effects);
+      __privateMethod(this, _Batch_instances, defer_effects_fn).call(this, effects);
+      var target = this;
+      var i = sorted.length;
+      while (i--) {
+        var earlier = sorted[i];
+        if (earlier === target) continue;
+        __privateMethod(_b2 = earlier, _Batch_instances, merge_fn).call(_b2, target);
+        target = earlier;
+      }
+      return target;
+    }
+  }
+  if (__privateMethod(this, _Batch_instances, is_deferred_fn).call(this)) {
+    __privateMethod(this, _Batch_instances, defer_effects_fn).call(this, render_effects);
+    __privateMethod(this, _Batch_instances, defer_effects_fn).call(this, effects);
+    for (const e of __privateGet(this, _skipped_branches)) {
+      reset_branch(e);
+    }
+    if (updates.length > 0) {
+      return (
+        /** @type {Batch} */
+        /** @type {unknown} */
+        current_batch
+      );
+    }
+    return null;
+  }
+  const earlier_batch = __privateMethod(this, _Batch_instances, find_earlier_batch_fn).call(this);
+  if (earlier_batch) {
+    __privateMethod(this, _Batch_instances, defer_effects_fn).call(this, render_effects);
+    __privateMethod(this, _Batch_instances, defer_effects_fn).call(this, effects);
+    __privateMethod(_c2 = earlier_batch, _Batch_instances, merge_fn).call(_c2, this);
+    return earlier_batch;
+  }
+  if (async_mode_flag && pending_boundaries.size > 0) {
+    for (const boundary2 of pending_boundaries) {
+      if (boundary2.is_ready(this)) {
+        boundary2.reveal();
+        boundary2.queue_effects(effects);
+      }
+    }
+  }
+  __privateMethod(this, _Batch_instances, release_records_fn).call(this, true);
+  __privateMethod(this, _Batch_instances, run_callbacks_fn).call(this, __privateGet(this, _commit_callbacks));
+  var was_flushing_effects = is_flushing_effects;
+  var previous_captured_writes = captured_writes;
+  try {
+    is_flushing_effects = true;
+    var earlier_writes = flush_queued_effects(render_effects);
+    if (custom_renderers_flag && before_effects !== null) {
+      before_effects();
+    }
+    flush_queued_effects(effects, earlier_writes);
+  } finally {
+    is_flushing_effects = was_flushing_effects;
+    captured_writes = previous_captured_writes;
+  }
+  (_d = __privateGet(this, _deferred)) == null ? void 0 : _d.resolve();
+  var next_batch = (
+    /** @type {Batch | null} */
+    /** @type {unknown} */
+    current_batch
+  );
+  if (__privateGet(this, _pending2).size === 0 && (__privateGet(this, _scheduled).length === 0 || next_batch !== null)) {
+    __privateMethod(this, _Batch_instances, unlink_fn).call(this);
+  }
+  if (async_mode_flag) {
+    this.commit_writes();
+  }
+  if (next_batch !== null) {
+    if (teardown_context !== null) {
+      for (const [source2, snapshot2] of teardown_context.reverted_values) {
+        if (((_e = next_batch.previous.get(source2)) == null ? void 0 : _e.wv) !== snapshot2.wv) {
+          teardown_context.reverted_values.delete(source2);
+        }
+      }
+    }
+  }
+  return next_batch;
+};
+/**
+ * Schedule the reactions that (transitively) depend on `sources` for re-validation in this batch.
+ * They are marked MAYBE_DIRTY, which means that they are only re-run if the exact versions
+ * of their dependencies differ from the ones they last saw (in this batch's view of the world)
+ * @param {Iterable<Source>} sources
+ */
+revalidate_fn = function(sources) {
+  if (!async_mode_flag) return;
+  var values = new Set(sources);
+  var effects = /* @__PURE__ */ new Set();
+  for (const value of values) {
+    var reactions = value.reactions;
+    if (reactions === null) continue;
+    for (const reaction of reactions) {
+      var flags2 = reaction.f;
+      if ((flags2 & DERIVED) !== 0) {
+        if ((flags2 & CLEAN) !== 0) set_signal_status(reaction, MAYBE_DIRTY);
+        values.add(
+          /** @type {Derived} */
+          reaction
+        );
+        continue;
+      }
+      var effect2 = (
+        /** @type {Effect} */
+        reaction
+      );
+      if (effects.has(effect2)) continue;
+      effects.add(effect2);
+      if ((flags2 & (EAGER_EFFECT | INERT | DESTROYED)) === 0 && // branches that this batch skips don't exist in its view of the world
+      !this.is_skipped(effect2)) {
+        this.schedule(effect2, MAYBE_DIRTY);
+      }
+    }
+  }
+};
+/**
+ * Traverse the effect tree, executing effects or stashing
+ * them for later execution as appropriate
+ * @param {Effect} root
+ * @param {Effect[]} effects
+ * @param {Effect[]} render_effects
+ */
+traverse_fn = function(root4, effects, render_effects) {
+  root4.f ^= CLEAN;
+  var effect2 = root4.first;
+  while (effect2 !== null) {
+    var flags2 = effect2.f;
+    var is_branch = (flags2 & (BRANCH_EFFECT | ROOT_EFFECT)) !== 0;
+    var is_skippable_branch = is_branch && (flags2 & CLEAN) !== 0;
+    var skip = is_skippable_branch || (flags2 & (INERT | EAGER_EFFECT)) !== 0 || __privateMethod(this, _Batch_instances, skips_fn).call(this, effect2);
+    if (!skip && effect2.fn !== null) {
+      if (is_branch) {
+        effect2.f ^= CLEAN;
+      } else if ((flags2 & EFFECT) !== 0) {
+        effects.push(effect2);
+      } else if (async_mode_flag && (flags2 & (RENDER_EFFECT | MANAGED_EFFECT)) !== 0) {
+        render_effects.push(effect2);
+      } else if (is_dirty(effect2)) {
+        update_effect(effect2);
+      }
+      var child2 = effect2.first;
+      if (child2 !== null) {
+        effect2 = child2;
+        continue;
+      }
+    }
+    while (effect2 !== null) {
+      var next2 = effect2.next;
+      if (next2 !== null) {
+        effect2 = next2;
+        break;
+      }
+      effect2 = effect2.parent;
+    }
+  }
+};
+find_earlier_batch_fn = function() {
+  for (var batch = this.prev; batch !== null; batch = batch.prev) {
+    if (!batch.is_fork && __privateMethod(this, _Batch_instances, intersects_fn).call(this, batch)) return batch;
+  }
+  return null;
+};
+/** @param {Batch} batch */
+intersects_fn = function(batch) {
+  for (const source2 of this.current.keys()) {
+    if (batch.current.has(source2)) return true;
+  }
+  return false;
+};
+/**
+ * Take over the writes of a later batch that depends on this one, because it finished first
+ * or aborted one of this batch's runs.
+ * Values it produced (async results, deriveds) remain valid; block effects select their
+ * branches again for this batch, if needed (their selections are keyed by batch)
+ * @param {Batch} batch
+ */
+merge_fn = function(batch) {
+  var _a5, _b2, _c2, _d, _e, _f;
+  for (const target of batch.merge_requests) this.merge_requests.add(target);
+  batch.merge_requests.clear();
+  for (const [source2, entry] of batch.current) {
+    if (!this.previous.has(source2)) {
+      const previous = batch.previous.get(source2);
+      if (previous) this.previous.set(source2, previous);
+    }
+    this.current.set(source2, entry);
+  }
+  for (const [effect2, deferred2] of batch.async_deriveds) {
+    const d = this.async_deriveds.get(effect2);
+    if (d && d !== deferred2) deferred2.promise.then(d.resolve, d.reject);
+    this.async_deriveds.set(effect2, deferred2);
+  }
+  for (const [reaction, record] of (_a5 = batch.records) != null ? _a5 : []) {
+    if ((reaction.f & BLOCK_EFFECT) === 0) {
+      var replaced = (_b2 = this.records) == null ? void 0 : _b2.get(reaction);
+      ((_c2 = this.records) != null ? _c2 : this.records = /* @__PURE__ */ new Map()).set(reaction, record);
+      (_d = batch.records) == null ? void 0 : _d.delete(reaction);
+      abort_record(reaction, replaced);
+    }
+  }
+  batch.async_deriveds.clear();
+  if (__privateGet(batch, _pending2).size > 0) {
+    for (const [effect2, count] of __privateGet(batch, _pending2)) {
+      __privateGet(this, _pending2).set(effect2, ((_e = __privateGet(this, _pending2).get(effect2)) != null ? _e : 0) + count);
+    }
+    __privateGet(batch, _pending2).clear();
+  }
+  if (__privateGet(batch, _decremented).length > 0) {
+    for (const effect2 of __privateGet(batch, _decremented)) {
+      __privateGet(this, _decremented).push(effect2);
+    }
+    __privateGet(batch, _decremented).length = 0;
+  }
+  if (__privateGet(batch, _unprocessed).size > 0) {
+    for (const [effect2, status] of __privateGet(batch, _unprocessed)) {
+      __privateMethod(this, _Batch_instances, add_dirty_effect_fn).call(this, effect2, status);
+    }
+    __privateGet(batch, _unprocessed).clear();
+  }
+  const discard = () => batch.discard();
+  this.oncommit(discard);
+  this.ondiscard(discard);
+  batch.merged = this;
+  __privateMethod(_f = batch, _Batch_instances, unlink_fn).call(_f);
+};
+/**
+ * Note that `effect` needs to be (re-)validated, without downgrading a DIRTY effect to MAYBE_DIRTY
+ * @param {Effect} effect
+ * @param {number} status DIRTY or MAYBE_DIRTY
+ */
+add_dirty_effect_fn = function(effect2, status) {
+  if (status === DIRTY || __privateGet(this, _unprocessed).get(effect2) !== DIRTY) {
+    __privateGet(this, _unprocessed).set(effect2, status);
+  }
+};
+/**
+ * @param {Effect[]} effects
+ */
+defer_effects_fn = function(effects) {
+  for (var i = 0; i < effects.length; i += 1) {
+    var effect2 = effects[i];
+    var status = effect2.f & (DIRTY | MAYBE_DIRTY);
+    if (status !== 0) {
+      __privateMethod(this, _Batch_instances, add_dirty_effect_fn).call(this, effect2, effect2.dv === null ? MAYBE_DIRTY : status);
+      set_signal_status(effect2, CLEAN);
+    }
+  }
+};
+commit_fn = function() {
+  var _a5;
+  if (!async_mode_flag) return;
+  for (let batch = first_batch; batch !== null; batch = batch.next) {
+    if (batch === this) continue;
+    var is_earlier = batch.id < this.id;
+    var sources = [];
+    for (const [source2, entry] of this.current) {
+      var own = batch.current.get(source2);
+      if (own !== void 0) {
+        if (is_earlier && entry.v !== own.v && !own.async) {
+          batch.current.set(source2, entry);
+        } else {
+          continue;
+        }
+      }
+      sources.push(source2);
+    }
+    if (!batch.started || batch.current.size === 0) continue;
+    var obsolete = true;
+    for (const source2 of batch.current.keys()) {
+      if (!this.current.has(source2)) {
+        obsolete = false;
+        break;
+      }
+    }
+    if (obsolete && is_earlier) {
+      batch.discard();
+    } else if (sources.length > 0) {
+      if (false_default && !__privateGet(batch, _decrement_queued)) {
+        invariant(__privateGet(batch, _scheduled).length === 0, "Batch has scheduled effects");
+      }
+      __privateMethod(_a5 = batch, _Batch_instances, revalidate_fn).call(_a5, sources);
+      rebases.add(batch);
+    }
+  }
+  this.current.clear();
+  this.previous.clear();
+};
+/**
+ * Runs the commit/discard callbacks.
+ * A callback that was added while block effects re-ran eagerly detaches the branches that such a run
+ * deselected (see `flush_queued_effects`). The teardowns it causes see the writes that applied in the
+ * run's view, like they would have during the run: of the values that the current teardown context
+ * reverts, the writes of the effects that ran before the one whose writes caused the run are restored.
+ * Callbacks run untracked, because a batch can commit while an effect runs (e.g. one that calls `flushSync`)
+ * @param {Map<(batch: Batch) => void, Map<Value, BatchValue> | null>} callbacks
+ */
+run_callbacks_fn = function(callbacks) {
+  untrack(() => {
+    for (const [fn, writes] of callbacks) {
+      if (writes === null) {
+        fn(this);
+        continue;
+      }
+      var context = push_teardown_context();
+      for (const [source2, write] of writes) {
+        if (context.reverted_values.has(source2)) context.reverted_values.set(source2, write);
+      }
+      try {
+        fn(this);
+      } finally {
+        teardown_context = context.parent;
+      }
+    }
+  });
+  callbacks.clear();
+};
+/**
+ * @param {Effect} effect
+ * @param {number} status
+ */
+add_fn = function(effect2, status) {
+  if ((effect2.f & DIRTY) === 0) {
+    set_signal_status(effect2, status);
+  }
+  __privateGet(this, _scheduled).push(effect2);
+};
+/** @param {boolean} commit whether the effects' runs become global state */
+release_records_fn = function(commit = false) {
+  var _a5, _b2;
+  var records = this.records;
+  if (records === null) return;
+  this.records = null;
+  for (const [reaction, record] of records) {
+    if ((reaction.f & (DERIVED | DESTROYED)) === 0) {
+      var replaced = (reaction.f & ASYNC) !== 0 && is_outdated(record) && !is_outdated(reaction);
+      if (commit && !replaced) {
+        promote_record(reaction, record);
+        if ((reaction.f & ASYNC) !== 0) {
+          for (let b = first_batch; b !== null; b = b.next) {
+            if (b !== this && !((_a5 = b.records) == null ? void 0 : _a5.has(reaction))) {
+              (_b2 = b.async_deriveds.get(
+                /** @type {Effect} */
+                reaction
+              )) == null ? void 0 : _b2.reject(OBSOLETE);
+            }
+          }
+        }
+      }
+      prune_edges(reaction);
+    }
+    abort_record(reaction, record);
+  }
+};
+/**
+ * A batch that committed while work inside a pending boundary was in flight stays linked, so that the results
+ * arrive in it. Its writes are the real world now, part of every other batch's view, so it comes first from now
+ * on: This ensures logic about who sees what values in intersects/merge/etc work correctly.
+ */
+move_to_front_fn = function() {
+  if (!async_mode_flag) return;
+  var prev = (
+    /** @type {Batch} */
+    this.prev
+  );
+  var first = (
+    /** @type {Batch} */
+    first_batch
+  );
+  prev.next = this.next;
+  if (this.next === null) last_batch = prev;
+  else this.next.prev = prev;
+  this.prev = null;
+  this.next = first;
+  first.prev = first_batch = this;
+  this.id = first.id - 1;
+};
+unlink_fn = function() {
+  if (!this.linked) return;
+  var prev = this.prev;
+  var next2 = this.next;
+  if (prev === null) {
+    first_batch = next2;
+  } else {
+    prev.next = next2;
+  }
+  if (next2 === null) {
+    last_batch = prev;
+  } else {
+    next2.prev = prev;
+  }
+  this.linked = false;
+  __privateMethod(this, _Batch_instances, release_records_fn).call(this);
+};
+var Batch = _Batch;
+var before_effects = null;
+function flushSync(fn) {
+  var was_flushing_sync = is_flushing_sync;
+  var previous_view_batch = view_batch !== current_batch ? view_batch : null;
+  is_flushing_sync = true;
+  try {
+    var result;
+    if (fn) {
+      flushSync();
+      result = fn();
+    }
+    while (true) {
+      flush_tasks();
+      if (current_batch === null) {
+        return (
+          /** @type {T} */
+          result
+        );
+      }
+      current_batch.flush();
+    }
+  } finally {
+    is_flushing_sync = was_flushing_sync;
+    view_batch = previous_view_batch;
   }
 }
-function get_root_for_style(node) {
-  if (!node) return document;
-  const root = node.getRootNode ? node.getRootNode() : node.ownerDocument;
-  if (root && /** @type {ShadowRoot} */
-  root.host) {
-    return (
-      /** @type {ShadowRoot} */
-      root
+function infinite_loop_guard() {
+  var _a5;
+  if (false_default) {
+    var updates = /* @__PURE__ */ new Map();
+    for (
+      const source2 of
+      /** @type {Batch} */
+      current_batch.current.keys()
+    ) {
+      for (const [stack2, update2] of (_a5 = source2.updated) != null ? _a5 : []) {
+        var entry = updates.get(stack2);
+        if (!entry) {
+          entry = { error: update2.error, count: 0 };
+          updates.set(stack2, entry);
+        }
+        entry.count += update2.count;
+      }
+    }
+    for (const update2 of updates.values()) {
+      if (update2.error) {
+        console.error(update2.error);
+      }
+    }
+  }
+  try {
+    effect_update_depth_exceeded();
+  } catch (error) {
+    if (false_default) {
+      define_property(error, "stack", { value: "" });
+    }
+    invoke_error_boundary(error, last_scheduled_effect);
+  }
+}
+var is_flushing_effects = false;
+var captured_writes = null;
+var eager_block_effects = null;
+var eager_block_writes = null;
+function defer_if_pending(effect2) {
+  if ((effect2.f & (EFFECT | REACTION_RAN)) !== EFFECT) return false;
+  for (var boundary2 = effect2.b; boundary2 !== null; boundary2 = boundary2.parent) {
+    if (boundary2.is_pending) {
+      boundary2.defer_effect(effect2);
+      return true;
+    }
+  }
+  return false;
+}
+function flush_queued_effects(effects, earlier_writes = null) {
+  var length = effects.length;
+  if (length === 0) return earlier_writes;
+  var i = 0;
+  while (i < length) {
+    var effect2 = effects[i++];
+    if ((effect2.f & (DESTROYED | INERT)) === 0 && // don't run if already marked for destruction in the next batch
+    // (this can happen if an effect writes a value which e.g. makes an if block falsy)
+    !(current_batch == null ? void 0 : current_batch.is_skipped(effect2)) && !defer_if_pending(effect2) && is_dirty(effect2)) {
+      eager_block_effects = /* @__PURE__ */ new Set();
+      var version = write_version;
+      update_effect(effect2);
+      if (effect2.edges === null && effect2.first === null && effect2.nodes === null && effect2.teardown === null && effect2.ac === null) {
+        unlink_effect(effect2);
+      }
+      if ((eager_block_effects == null ? void 0 : eager_block_effects.size) > 0) {
+        var previous_teardown_context = teardown_context;
+        if (earlier_writes !== null) push_teardown_context(earlier_writes);
+        var previous_eager_block_writes = eager_block_writes;
+        eager_block_writes = new Map(earlier_writes);
+        try {
+          for (const e of eager_block_effects) {
+            if ((e.f & (DESTROYED | INERT)) !== 0 || (current_batch == null ? void 0 : current_batch.is_skipped(e))) continue;
+            const ordered_effects = [e];
+            let ancestor = e.parent;
+            while (ancestor !== null) {
+              if (eager_block_effects.has(ancestor)) {
+                eager_block_effects.delete(ancestor);
+                ordered_effects.push(ancestor);
+              }
+              ancestor = ancestor.parent;
+            }
+            for (let j = ordered_effects.length - 1; j >= 0; j--) {
+              const e2 = ordered_effects[j];
+              if ((e2.f & (DESTROYED | INERT)) !== 0 || (current_batch == null ? void 0 : current_batch.is_skipped(e2))) continue;
+              update_effect(e2);
+            }
+          }
+        } finally {
+          eager_block_writes = previous_eager_block_writes;
+          eager_block_effects == null ? void 0 : eager_block_effects.clear();
+          teardown_context = previous_teardown_context;
+        }
+      }
+      if (write_version !== version && current_batch !== null && captured_writes !== null) {
+        for (const value of captured_writes) {
+          var write = current_batch.current.get(value);
+          if (write !== void 0 && write.wv > version) {
+            (earlier_writes != null ? earlier_writes : earlier_writes = /* @__PURE__ */ new Map()).set(value, write);
+          }
+        }
+      }
+    }
+    captured_writes == null ? void 0 : captured_writes.clear();
+  }
+  eager_block_effects = null;
+  return earlier_writes;
+}
+function later_writer(batch, source2) {
+  var later = batch.next;
+  while (later !== null && (later.is_fork || !later.current.has(source2))) {
+    later = later.next;
+  }
+  return later;
+}
+function apply(source2, entry) {
+  invalidate_derived_checks();
+  source2.v = entry.v;
+  source2.wv = entry.wv;
+  source2.f = entry.e ? source2.f | ERROR_VALUE : source2.f & ~ERROR_VALUE;
+  if ((source2.f & DERIVED) !== 0) {
+    source2.f |= ASSIGNED;
+    update_derived_status(
+      /** @type {Derived} */
+      source2
     );
   }
-  return node.ownerDocument;
 }
-function append_stylesheet(node, style) {
-  append(
-    /** @type {Document} */
-    node.head || node,
-    style
+function in_real_world(fn) {
+  var previous_batch_values = batch_values;
+  var previous_view_cache = view_cache;
+  var previous_view_batch = view_batch;
+  batch_values = view_cache = view_batch = null;
+  try {
+    fn();
+  } finally {
+    batch_values = previous_batch_values;
+    view_cache = previous_view_cache;
+    view_batch = previous_view_batch;
+  }
+}
+function reset_branch(effect2, force = false) {
+  if (!force && (effect2.f & BRANCH_EFFECT) !== 0 && (effect2.f & CLEAN) !== 0) {
+    return;
+  }
+  set_signal_status(effect2, CLEAN);
+  var e = effect2.first;
+  while (e !== null) {
+    reset_branch(e, force);
+    e = e.next;
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dev/tracing.js
+var tracing_expressions = null;
+function tag(source2, label) {
+  source2.label = label;
+  tag_proxy(source2.v, label);
+  return source2;
+}
+function tag_proxy(value, label) {
+  var update_path;
+  try {
+    update_path = value == null ? void 0 : value[PROXY_PATH_SYMBOL];
+  } catch (e) {
+    return value;
+  }
+  update_path == null ? void 0 : update_path.call(value, label);
+  return value;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/reactivity/sources.js
+var eager_effects = /* @__PURE__ */ new Set();
+function set_eager_effects(v) {
+  eager_effects = v;
+}
+var eager_effects_deferred = 0;
+function defer_eager_effects() {
+  eager_effects_deferred++;
+}
+function flush_deferred_eager_effects() {
+  if (--eager_effects_deferred === 0 && eager_effects.size > 0) {
+    flush_eager_effects();
+  }
+}
+function source(v, stack2) {
+  var signal = {
+    f: 0,
+    v,
+    reactions: null,
+    equals,
+    rv: 0,
+    wv: 0
+  };
+  if (false_default && tracing_mode_flag) {
+    signal.created = stack2 != null ? stack2 : get_error("created at");
+    signal.updated = null;
+    signal.set_during_effect = false;
+    signal.trace = null;
+  }
+  return signal;
+}
+// @__NO_SIDE_EFFECTS__
+function state(v, stack2) {
+  const s = source(v, stack2);
+  push_reaction_value(s);
+  return s;
+}
+// @__NO_SIDE_EFFECTS__
+function mutable_source(initial_value, immutable = false, trackable = true) {
+  var _a5, _b2;
+  const s = source(initial_value);
+  if (!immutable) {
+    s.equals = safe_equals;
+  }
+  if (legacy_mode_flag && trackable && component_context !== null && component_context.l !== null) {
+    ((_b2 = (_a5 = component_context.l).s) != null ? _b2 : _a5.s = []).push(s);
+  }
+  return s;
+}
+function check_mutation(source2) {
+  if (active_reaction !== null && // since we are untracking the function inside `$inspect.with` we need to add this check
+  // to ensure we error if state is set inside an inspect effect
+  (!untracking || (active_reaction.f & EAGER_EFFECT) !== 0) && is_runes() && (active_reaction.f & (DERIVED | BLOCK_EFFECT | ASYNC | EAGER_EFFECT)) !== 0 && (current_sources === null || !current_sources.has(source2))) {
+    state_unsafe_mutation();
+  }
+}
+function set(source2, value, should_proxy = false) {
+  check_mutation(source2);
+  return unchecked_set(source2, value, should_proxy);
+}
+function unchecked_set(source2, value, should_proxy = false) {
+  let new_value = should_proxy ? proxy(value) : value;
+  if (false_default) {
+    tag_proxy(
+      new_value,
+      /** @type {string} */
+      source2.label
+    );
+  }
+  return internal_set(source2, new_value, legacy_updates);
+}
+function internal_set(source2, value, updated_during_traversal = null) {
+  var _a5, _b2, _c2, _d;
+  var same = source2.equals(value) && (source2.f & ERROR_VALUE) === 0;
+  var entry = (_a5 = batch_values) == null ? void 0 : _a5.get(source2);
+  if (!same || entry !== void 0 && (entry.e || !source2.equals.call(entry, value))) {
+    var batch = Batch.ensure();
+    if ((source2.f & (DERIVED | DIRTY | ASSIGNED)) === (DERIVED | DIRTY)) {
+      execute_derived(
+        /** @type {Derived} */
+        source2
+      );
+    }
+    batch.capture(source2, value, same, false, updated_during_traversal);
+    if (false_default) {
+      if (tracing_mode_flag || active_effect !== null) {
+        (_b2 = source2.updated) != null ? _b2 : source2.updated = /* @__PURE__ */ new Map();
+        source_stacks.add(source2);
+        const count = ((_d = (_c2 = source2.updated.get("")) == null ? void 0 : _c2.count) != null ? _d : 0) + 1;
+        source2.updated.set("", { error: (
+          /** @type {any} */
+          null
+        ), count });
+        if (tracing_mode_flag || count > 5) {
+          const error = get_error("updated at");
+          if (error !== null) {
+            let entry2 = source2.updated.get(error.stack);
+            if (!entry2) {
+              entry2 = { error, count: 0 };
+              source2.updated.set(error.stack, entry2);
+            }
+            entry2.count++;
+          }
+        }
+      }
+      if (active_effect !== null) {
+        source2.set_during_effect = true;
+      }
+    }
+    if (is_runes() && active_effect !== null && (active_effect.f & CLEAN) !== 0 && (active_effect.f & (BRANCH_EFFECT | ROOT_EFFECT)) === 0) {
+      if (untracked_writes === null) {
+        set_untracked_writes([source2]);
+      } else {
+        untracked_writes.push(source2);
+      }
+    }
+  } else if (is_destroying_effect) {
+    teardown_write(source2);
+  }
+  return value;
+}
+function flush_eager_effects() {
+  in_real_world(run_eager_effects);
+}
+function run_eager_effects() {
+  for (const effect2 of eager_effects) {
+    if ((effect2.f & CLEAN) !== 0) {
+      set_signal_status(effect2, MAYBE_DIRTY);
+    }
+    let dirty;
+    try {
+      dirty = is_dirty(effect2);
+    } catch (e) {
+      dirty = true;
+    }
+    if (dirty) {
+      update_effect(effect2);
+    }
+  }
+  eager_effects.clear();
+}
+function unchecked_increment(source2) {
+  unchecked_set(source2, source2.v + 1);
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/proxy.js
+var regex_is_valid_identifier = /^[a-zA-Z_$][a-zA-Z_$0-9]*$/;
+function batch_value(source2) {
+  var _a5, _b2;
+  return ((_b2 = (_a5 = batch_values) == null ? void 0 : _a5.get(source2)) != null ? _b2 : source2).v;
+}
+function observed_value(source2) {
+  var _a5, _b2, _c2;
+  var entry = is_destroying_effect && source2.wv <= teardown_version ? (_a5 = teardown_context) == null ? void 0 : _a5.reverted_values.get(source2) : void 0;
+  return ((_c2 = entry != null ? entry : (_b2 = batch_values) == null ? void 0 : _b2.get(source2)) != null ? _c2 : source2).v;
+}
+function proxy(value) {
+  if (typeof value !== "object" || value === null || STATE_SYMBOL in value || COMPONENT_SYMBOL in value) {
+    return value;
+  }
+  const prototype = get_prototype_of(value);
+  if (prototype !== object_prototype && prototype !== array_prototype) {
+    return value;
+  }
+  var sources = /* @__PURE__ */ new Map();
+  var is_proxied_array = is_array(value);
+  var version = state(0);
+  var stack2 = false_default && tracing_mode_flag ? get_error("created at") : null;
+  var parent_version = update_version;
+  var with_parent = (fn) => {
+    if (update_version === parent_version) {
+      return fn();
+    }
+    var reaction = active_reaction;
+    var version2 = update_version;
+    set_active_reaction(null);
+    set_update_version(parent_version);
+    var result = fn();
+    set_active_reaction(reaction);
+    set_update_version(version2);
+    return result;
+  };
+  if (is_proxied_array) {
+    sources.set("length", state(
+      /** @type {any[]} */
+      value.length,
+      stack2
+    ));
+    if (false_default) {
+      value = /** @type {any} */
+      inspectable_array(
+        /** @type {any[]} */
+        value
+      );
+    }
+  }
+  var path2 = "";
+  let updating = false;
+  function update_path(new_path) {
+    if (updating) return;
+    updating = true;
+    path2 = new_path;
+    tag(version, `${path2} version`);
+    for (const [prop2, source2] of sources) {
+      tag(source2, get_label(path2, prop2));
+    }
+    updating = false;
+  }
+  var initial_source = (prop2, descriptor) => with_parent(() => {
+    var value2 = (descriptor == null ? void 0 : descriptor.writable) ? descriptor.value : UNINITIALIZED;
+    var s = state(value2, stack2);
+    try {
+      s.v = proxy(value2);
+    } catch (e) {
+    }
+    if (false_default) {
+      tag(s, get_label(path2, prop2));
+    }
+    return s;
+  });
+  return new Proxy(
+    /** @type {any} */
+    value,
+    {
+      defineProperty(_, prop2, descriptor) {
+        if (!("value" in descriptor) || descriptor.configurable === false || descriptor.enumerable === false || descriptor.writable === false) {
+          state_descriptors_fixed();
+        }
+        check_mutation(version);
+        var s = sources.get(prop2);
+        if (s === void 0) {
+          with_parent(() => {
+            var s2 = state(descriptor.value, stack2);
+            sources.set(prop2, s2);
+            if (false_default && typeof prop2 === "string") {
+              tag(s2, get_label(path2, prop2));
+            }
+            return s2;
+          });
+        } else {
+          unchecked_set(s, descriptor.value, true);
+        }
+        return true;
+      },
+      deleteProperty(target, prop2) {
+        check_mutation(version);
+        var s = sources.get(prop2);
+        if (s === void 0 && prop2 in target) {
+          s = initial_source(prop2, get_descriptor(target, prop2));
+          sources.set(prop2, s);
+        }
+        if (s !== void 0) {
+          unchecked_set(s, UNINITIALIZED);
+          unchecked_increment(version);
+        }
+        return true;
+      },
+      get(target, prop2, receiver) {
+        var _a5;
+        if (prop2 === STATE_SYMBOL) {
+          return value;
+        }
+        if (false_default && prop2 === PROXY_PATH_SYMBOL) {
+          return update_path;
+        }
+        var s = sources.get(prop2);
+        var exists = prop2 in target;
+        if (s === void 0 && (!exists || ((_a5 = get_descriptor(target, prop2)) == null ? void 0 : _a5.writable))) {
+          s = with_parent(() => {
+            var p = proxy(exists ? target[prop2] : UNINITIALIZED);
+            var s2 = state(p, stack2);
+            if (false_default) {
+              tag(s2, get_label(path2, prop2));
+            }
+            return s2;
+          });
+          sources.set(prop2, s);
+        }
+        if (s !== void 0) {
+          var v = get(s);
+          return v === UNINITIALIZED ? void 0 : v;
+        }
+        return Reflect.get(target, prop2, receiver);
+      },
+      getOwnPropertyDescriptor(target, prop2) {
+        var _a5;
+        (_a5 = this.has) == null ? void 0 : _a5.call(this, target, prop2);
+        var descriptor = Reflect.getOwnPropertyDescriptor(target, prop2);
+        var s = sources.get(prop2);
+        if (s !== void 0) {
+          var value2 = get(s);
+          if (value2 === UNINITIALIZED) {
+            return void 0;
+          }
+          if (descriptor && "value" in descriptor) {
+            descriptor.value = value2;
+          } else {
+            return {
+              enumerable: true,
+              configurable: true,
+              value: value2,
+              writable: true
+            };
+          }
+        }
+        return descriptor;
+      },
+      has(target, prop2) {
+        var _a5;
+        if (prop2 === STATE_SYMBOL) {
+          return true;
+        }
+        var s = sources.get(prop2);
+        var has = s === void 0 && Reflect.has(target, prop2);
+        if (s !== void 0 || (active_effect !== null || active_reaction !== null) && (!has || ((_a5 = get_descriptor(target, prop2)) == null ? void 0 : _a5.writable))) {
+          if (s === void 0) {
+            s = with_parent(() => {
+              var p = has ? proxy(target[prop2]) : UNINITIALIZED;
+              var s2 = state(p, stack2);
+              if (false_default) {
+                tag(s2, get_label(path2, prop2));
+              }
+              return s2;
+            });
+            sources.set(prop2, s);
+          }
+          var value2 = get(s);
+          return value2 !== UNINITIALIZED;
+        }
+        return has;
+      },
+      set(target, prop2, value2, receiver) {
+        check_mutation(version);
+        var s = sources.get(prop2);
+        var has = prop2 in target;
+        if (is_proxied_array && prop2 === "length") {
+          for (var i = value2; i < batch_value(
+            /** @type {Source<number>} */
+            s
+          ); i += 1) {
+            var other_s = sources.get(i + "");
+            if (other_s === void 0 && i in target) {
+              other_s = initial_source(i + "", get_descriptor(target, i));
+              sources.set(i + "", other_s);
+            }
+            if (other_s !== void 0) {
+              unchecked_set(other_s, UNINITIALIZED);
+            }
+          }
+        }
+        var descriptor = get_descriptor(target, prop2);
+        if (s === void 0) {
+          if (!has || (descriptor == null ? void 0 : descriptor.writable)) {
+            s = initial_source(prop2, descriptor);
+            unchecked_set(s, proxy(value2));
+            sources.set(prop2, s);
+          }
+        } else {
+          has = batch_value(s) !== UNINITIALIZED;
+          var p = with_parent(() => proxy(value2));
+          unchecked_set(s, p);
+        }
+        if (descriptor == null ? void 0 : descriptor.set) {
+          descriptor.set.call(receiver, value2);
+        }
+        if (!has) {
+          if (is_proxied_array && typeof prop2 === "string") {
+            var ls = (
+              /** @type {Source<number>} */
+              sources.get("length")
+            );
+            var n = Number(prop2);
+            if (Number.isInteger(n) && n >= batch_value(ls)) {
+              unchecked_set(ls, n + 1);
+            }
+          }
+          unchecked_increment(version);
+        }
+        return true;
+      },
+      ownKeys(target) {
+        get(version);
+        var own_keys = Reflect.ownKeys(target).filter((key3) => {
+          var source3 = sources.get(key3);
+          return source3 === void 0 || observed_value(source3) !== UNINITIALIZED;
+        });
+        for (var [key2, source2] of sources) {
+          if (observed_value(source2) !== UNINITIALIZED && !(key2 in target)) {
+            own_keys.push(key2);
+          }
+        }
+        return own_keys;
+      },
+      setPrototypeOf() {
+        state_prototype_fixed();
+      }
+    }
   );
-  return style.sheet;
 }
-function insert(target, node, anchor) {
-  target.insertBefore(node, anchor || null);
+function get_label(path2, prop2) {
+  var _a5;
+  if (typeof prop2 === "symbol") return `${path2}[Symbol(${(_a5 = prop2.description) != null ? _a5 : ""})]`;
+  if (regex_is_valid_identifier.test(prop2)) return `${path2}.${prop2}`;
+  return /^\d+$/.test(prop2) ? `${path2}[${prop2}]` : `${path2}['${prop2}']`;
 }
-function detach(node) {
-  if (node.parentNode) {
-    node.parentNode.removeChild(node);
+function get_proxied_value(value) {
+  try {
+    if (value !== null && typeof value === "object" && STATE_SYMBOL in value) {
+      return value[STATE_SYMBOL];
+    }
+  } catch (e) {
+  }
+  return value;
+}
+function is(a, b) {
+  return Object.is(get_proxied_value(a), get_proxied_value(b));
+}
+var ARRAY_MUTATING_METHODS = /* @__PURE__ */ new Set([
+  "copyWithin",
+  "fill",
+  "pop",
+  "push",
+  "reverse",
+  "shift",
+  "sort",
+  "splice",
+  "unshift"
+]);
+function inspectable_array(array) {
+  return new Proxy(array, {
+    get(target, prop2, receiver) {
+      var value = Reflect.get(target, prop2, receiver);
+      if (!ARRAY_MUTATING_METHODS.has(
+        /** @type {string} */
+        prop2
+      )) {
+        return value;
+      }
+      return function(...args) {
+        defer_eager_effects();
+        try {
+          return value.apply(this, args);
+        } finally {
+          flush_deferred_eager_effects();
+        }
+      };
+    }
+  });
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dev/equality.js
+function init_array_prototype_warnings() {
+  const array_prototype2 = Array.prototype;
+  const cleanup = Array.__svelte_cleanup;
+  if (cleanup) {
+    cleanup();
+  }
+  const { indexOf, lastIndexOf, includes: includes2 } = array_prototype2;
+  array_prototype2.indexOf = function(item, from_index) {
+    const index2 = indexOf.call(this, item, from_index);
+    if (index2 === -1) {
+      for (let i = from_index != null ? from_index : 0; i < this.length; i += 1) {
+        if (get_proxied_value(this[i]) === item) {
+          state_proxy_equality_mismatch("array.indexOf(...)");
+          break;
+        }
+      }
+    }
+    return index2;
+  };
+  array_prototype2.lastIndexOf = function(item, from_index) {
+    const index2 = lastIndexOf.call(this, item, from_index != null ? from_index : this.length - 1);
+    if (index2 === -1) {
+      for (let i = 0; i <= (from_index != null ? from_index : this.length - 1); i += 1) {
+        if (get_proxied_value(this[i]) === item) {
+          state_proxy_equality_mismatch("array.lastIndexOf(...)");
+          break;
+        }
+      }
+    }
+    return index2;
+  };
+  array_prototype2.includes = function(item, from_index) {
+    const has = includes2.call(this, item, from_index);
+    if (!has) {
+      for (let i = 0; i < this.length; i += 1) {
+        if (get_proxied_value(this[i]) === item) {
+          state_proxy_equality_mismatch("array.includes(...)");
+          break;
+        }
+      }
+    }
+    return has;
+  };
+  Array.__svelte_cleanup = () => {
+    array_prototype2.indexOf = indexOf;
+    array_prototype2.lastIndexOf = lastIndexOf;
+    array_prototype2.includes = includes2;
+  };
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/operations.js
+var $window;
+var $document;
+var is_firefox;
+var first_child_getter = invalid_bundler_config;
+var next_sibling_getter = invalid_bundler_config;
+function init_operations() {
+  if ($window !== void 0) {
+    return;
+  }
+  $window = window;
+  $document = document;
+  var element_prototype = Element.prototype;
+  var node_prototype = Node.prototype;
+  var text_prototype = Text.prototype;
+  first_child_getter = get_descriptor(node_prototype, "firstChild").get;
+  next_sibling_getter = get_descriptor(node_prototype, "nextSibling").get;
+  if (is_extensible(element_prototype)) {
+    element_prototype[CLASS_CACHE] = void 0;
+    element_prototype[ATTRIBUTES_CACHE] = null;
+    element_prototype[STYLE_CACHE] = void 0;
+    element_prototype.__e = void 0;
+  }
+  if (is_extensible(text_prototype)) {
+    text_prototype[TEXT_CACHE] = void 0;
+  }
+  if (false_default) {
+    is_firefox = /Firefox/.test(navigator.userAgent);
+    define_property(element_prototype, "__svelte_meta", {
+      value: null,
+      enumerable: false,
+      writable: true,
+      configurable: true
+    });
+    init_array_prototype_warnings();
   }
 }
-function destroy_each(iterations, detaching) {
-  for (let i = 0; i < iterations.length; i += 1) {
-    if (iterations[i]) iterations[i].d(detaching);
+function create_text(value) {
+  if (current_renderer) return (
+    /** @type {Text} */
+    current_renderer.createText(value)
+  );
+  return document.createTextNode(value);
+}
+function create_hydration_text() {
+  if (current_renderer) return (
+    /** @type {Text} */
+    current_renderer.createText("")
+  );
+  return document.createTextNode("");
+}
+function create_anchor() {
+  if (current_renderer) return (
+    /** @type {Text} */
+    current_renderer.createComment("")
+  );
+  return document.createTextNode("");
+}
+// @__NO_SIDE_EFFECTS__
+function get_first_child(node) {
+  if (current_renderer)
+    return (
+      /** @type {TemplateNode | null} */
+      current_renderer.getFirstChild(node)
+    );
+  return (
+    /** @type {TemplateNode | null} */
+    first_child_getter.call(node)
+  );
+}
+// @__NO_SIDE_EFFECTS__
+function get_next_sibling(node) {
+  if (current_renderer)
+    return (
+      /** @type {TemplateNode | null} */
+      current_renderer.getNextSibling(node)
+    );
+  return (
+    /** @type {TemplateNode | null} */
+    next_sibling_getter.call(node)
+  );
+}
+function child(node, is_text) {
+  if (!hydrating) {
+    return /* @__PURE__ */ get_first_child(node);
+  }
+  var child2 = /* @__PURE__ */ get_first_child(hydrate_node);
+  if (child2 === null) {
+    child2 = /** @type {TemplateNode} */
+    append_child(hydrate_node, create_hydration_text());
+  } else if (is_text && node_type(child2) !== TEXT_NODE) {
+    var text2 = create_hydration_text();
+    insert_before(child2, text2);
+    set_hydrate_node(text2);
+    return text2;
+  }
+  if (is_text) {
+    merge_text_nodes(
+      /** @type {Text} */
+      child2
+    );
+  }
+  set_hydrate_node(child2);
+  return child2;
+}
+function first_child(node, is_text = false) {
+  if (!hydrating) {
+    var first = /* @__PURE__ */ get_first_child(node);
+    if (is_comment(first) && get_node_value(first) === "") return /* @__PURE__ */ get_next_sibling(first);
+    return first;
+  }
+  if (is_text) {
+    if (node_type(hydrate_node) !== TEXT_NODE) {
+      var text2 = create_hydration_text();
+      if (hydrate_node) insert_before(hydrate_node, text2);
+      set_hydrate_node(text2);
+      return text2;
+    }
+    merge_text_nodes(
+      /** @type {Text} */
+      hydrate_node
+    );
+  }
+  return hydrate_node;
+}
+function only_child(node, is_text = false) {
+  if (!hydrating) {
+    return /* @__PURE__ */ get_first_child(node);
+  }
+  var first = child(node, is_text);
+  reset(node);
+  return first;
+}
+function sibling(node, count = 1, is_text = false) {
+  let next_sibling = hydrating ? hydrate_node : node;
+  var last_sibling;
+  while (count--) {
+    last_sibling = next_sibling;
+    next_sibling = /** @type {TemplateNode} */
+    /* @__PURE__ */ get_next_sibling(next_sibling);
+  }
+  if (!hydrating) {
+    return next_sibling;
+  }
+  if (is_text) {
+    if (node_type(next_sibling) !== TEXT_NODE) {
+      var text2 = create_hydration_text();
+      if (next_sibling === null) {
+        if (last_sibling) insert_after(last_sibling, text2);
+      } else {
+        insert_before(next_sibling, text2);
+      }
+      set_hydrate_node(text2);
+      return text2;
+    }
+    merge_text_nodes(
+      /** @type {Text} */
+      next_sibling
+    );
+  }
+  set_hydrate_node(next_sibling);
+  return next_sibling;
+}
+function clear_text_content(node) {
+  if (current_renderer) {
+    var child2 = current_renderer.getFirstChild(node);
+    while (child2 !== null) {
+      var next2 = current_renderer.getNextSibling(child2);
+      current_renderer.remove(child2);
+      child2 = next2;
+    }
+    return;
+  }
+  node.textContent = "";
+}
+function should_defer_append() {
+  if (!async_mode_flag && eager_block_writes === null) return false;
+  var flags2 = (
+    /** @type {Effect} */
+    active_effect.f
+  );
+  return (flags2 & REACTION_RAN) !== 0;
+}
+function create_element(tag2, namespace, is2) {
+  if (current_renderer) {
+    return current_renderer.createElement(tag2);
+  }
+  if (namespace == null || namespace === NAMESPACE_HTML) {
+    return (
+      /** @type {T extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[T] : Element} */
+      is2 ? document.createElement(tag2, { is: is2 }) : document.createElement(tag2)
+    );
+  }
+  return (
+    /** @type {T extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[T] : Element} */
+    is2 ? document.createElementNS(namespace, tag2, { is: is2 }) : document.createElementNS(namespace, tag2)
+  );
+}
+function create_fragment() {
+  if (current_renderer) return (
+    /** @type {DocumentFragment} */
+    current_renderer.createFragment()
+  );
+  return document.createDocumentFragment();
+}
+function set_attribute(element2, key2, value = "") {
+  if (current_renderer) {
+    current_renderer.setAttribute(element2, key2, value);
+    return;
+  }
+  if (key2.startsWith("xlink:")) {
+    element2.setAttributeNS("http://www.w3.org/1999/xlink", key2, value);
+    return;
+  }
+  return element2.setAttribute(key2, value);
+}
+function merge_text_nodes(text2) {
+  if (current_renderer) return;
+  if (
+    /** @type {string} */
+    text2.nodeValue.length < 65536
+  ) {
+    return;
+  }
+  let next2 = text2.nextSibling;
+  while (next2 !== null && node_type(next2) === TEXT_NODE) {
+    next2.remove();
+    text2.nodeValue += /** @type {string} */
+    next2.nodeValue;
+    next2 = text2.nextSibling;
   }
 }
-function element(name) {
-  return document.createElement(name);
+function is_comment(node) {
+  if (current_renderer) return !!node && node_type(node) === COMMENT_NODE;
+  return node instanceof Comment;
 }
-function svg_element(name) {
-  return document.createElementNS("http://www.w3.org/2000/svg", name);
-}
-function text(data) {
-  return document.createTextNode(data);
-}
-function space() {
-  return text(" ");
-}
-function listen(node, event, handler, options) {
-  node.addEventListener(event, handler, options);
-  return () => node.removeEventListener(event, handler, options);
-}
-function attr(node, attribute, value) {
-  if (value == null) node.removeAttribute(attribute);
-  else if (node.getAttribute(attribute) !== value) node.setAttribute(attribute, value);
-}
-function set_svg_attributes(node, attributes) {
-  for (const key in attributes) {
-    attr(node, key, attributes[key]);
+function node_type(node) {
+  if (node == null) return void 0;
+  if (current_renderer) {
+    const type = current_renderer.getNodeType(node);
+    return CUSTOM_RENDERER_NODE_TYPE_MAP[type];
   }
+  return node.nodeType;
 }
-function children(element2) {
-  return Array.from(element2.childNodes);
+function node_name(node) {
+  if (current_renderer) {
+    return "";
+  }
+  return node.nodeName;
 }
-function set_data(text2, data) {
-  data = "" + data;
-  if (text2.data === data) return;
-  text2.data = /** @type {string} */
-  data;
+function get_last_child(node) {
+  if (current_renderer)
+    return (
+      /** @type {TemplateNode | null} */
+      current_renderer.getLastChild(node)
+    );
+  return (
+    /** @type {TemplateNode | null} */
+    node.lastChild
+  );
 }
-function set_input_value(input, value) {
-  input.value = value == null ? "" : value;
+function get_parent_node(node) {
+  if (current_renderer)
+    return (
+      /** @type {TemplateNode | null} */
+      current_renderer.getParent(node)
+    );
+  return (
+    /** @type {TemplateNode | null} */
+    node.parentNode
+  );
 }
-function set_style(node, key, value, important) {
+function append_child(parent, child2) {
+  if (current_renderer) {
+    current_renderer.insert(parent, child2, null);
+    return child2;
+  }
+  return parent.appendChild(child2);
+}
+function insert_before(ref_node, new_node) {
+  if (current_renderer) {
+    var parent = current_renderer.getParent(ref_node);
+    current_renderer.insert(parent, new_node, ref_node);
+    return;
+  }
+  ref_node.before(new_node);
+}
+function insert_after(ref_node, new_node) {
+  if (current_renderer) {
+    var parent = current_renderer.getParent(ref_node);
+    var next2 = current_renderer.getNextSibling(ref_node);
+    current_renderer.insert(parent, new_node, next2);
+    return;
+  }
+  ref_node.after(new_node);
+}
+function remove_node(node) {
+  if (current_renderer) {
+    current_renderer.remove(node);
+    return;
+  }
+  node.remove();
+}
+function remove_child(parent, child2) {
+  if (current_renderer) {
+    current_renderer.remove(child2);
+    return child2;
+  }
+  return (
+    /** @type {ChildNode} */
+    parent.removeChild(child2)
+  );
+}
+function set_text_content(node, value) {
+  if (current_renderer) {
+    custom_renderer_unsupported_operation("textContent");
+  }
+  node.textContent = value;
+}
+function set_node_value(node, value) {
+  if (current_renderer) {
+    current_renderer.setText(node, value);
+    return;
+  }
+  node.nodeValue = value;
+}
+function get_node_value(node) {
+  if (current_renderer) return current_renderer.getText(node);
+  return node.nodeValue;
+}
+function set_renderer_property(renderer, element2, name, value) {
   if (value == null) {
-    node.style.removeProperty(key);
+    renderer.removeAttribute(element2, name);
   } else {
-    node.style.setProperty(key, value, important ? "important" : "");
+    renderer.setAttribute(element2, name, value);
   }
 }
-function select_option(select2, value, mounting) {
-  for (let i = 0; i < select2.options.length; i += 1) {
-    const option = select2.options[i];
-    if (option.__value === value) {
+function get_attribute(element2, name) {
+  if (current_renderer) return current_renderer.getAttribute(element2, name);
+  return element2.getAttribute(name);
+}
+function remove_attribute(element2, name) {
+  if (current_renderer) {
+    current_renderer.removeAttribute(element2, name);
+    return;
+  }
+  element2.removeAttribute(name);
+}
+function has_attribute(element2, name) {
+  if (current_renderer) return current_renderer.hasAttribute(element2, name);
+  return element2.hasAttribute(name);
+}
+function set_inner_html(element2, value) {
+  if (current_renderer) {
+    custom_renderer_unsupported_operation("innerHTML");
+  }
+  element2.innerHTML = value;
+}
+function import_node2(node, deep) {
+  if (current_renderer) {
+    custom_renderer_unsupported_operation("importNode");
+  }
+  return document.importNode(node, deep);
+}
+function add_event_listener(target, type, handler, options) {
+  if (current_renderer) {
+    current_renderer.addEventListener(target, type, handler, options);
+    return;
+  }
+  target.addEventListener(type, handler, options);
+}
+function class_list_toggle(element2, name, force) {
+  element2.classList.toggle(name, force);
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/error-handling.js
+var adjustments = /* @__PURE__ */ new WeakMap();
+function handle_error(error) {
+  var effect2 = active_effect;
+  if (effect2 === null) {
+    return error;
+  }
+  if (false_default && error instanceof Error && !adjustments.has(error)) {
+    adjustments.set(error, get_adjustments(error, effect2));
+  }
+  if ((effect2.f & REACTION_RAN) === 0 && (effect2.f & EFFECT) === 0) {
+    if (false_default && !effect2.parent && error instanceof Error) {
+      apply_adjustments(error);
+    }
+    throw error;
+  }
+  invoke_error_boundary(error, effect2);
+}
+function invoke_error_boundary(error, effect2) {
+  if (error === HYDRATION_ERROR) {
+    throw error;
+  }
+  if (effect2 !== null && (effect2.f & DESTROYED) !== 0) {
+    return;
+  }
+  while (effect2 !== null) {
+    if ((effect2.f & BOUNDARY_EFFECT) !== 0 && (effect2.f & (DESTROYED | DESTROYING)) === 0) {
+      if ((effect2.f & REACTION_RAN) === 0) {
+        throw error;
+      }
+      try {
+        effect2.b.error(error);
+        return;
+      } catch (e) {
+        error = e;
+      }
+    }
+    effect2 = effect2.parent;
+  }
+  if (false_default && error instanceof Error) {
+    apply_adjustments(error);
+  }
+  throw error;
+}
+function get_adjustments(error, effect2) {
+  var _a5, _b2, _c2;
+  const message_descriptor = get_descriptor(error, "message");
+  if (message_descriptor && !message_descriptor.configurable) return;
+  var indent = is_firefox ? "  " : "	";
+  var component_stack = `
+${indent}in ${((_a5 = effect2.fn) == null ? void 0 : _a5.name) || "<unknown>"}`;
+  var context = effect2.ctx;
+  while (context !== null) {
+    component_stack += `
+${indent}in ${(_b2 = context.function) == null ? void 0 : _b2[FILENAME].split("/").pop()}`;
+    context = context.p;
+  }
+  return {
+    message: error.message + `
+${component_stack}
+`,
+    stack: (_c2 = error.stack) == null ? void 0 : _c2.split("\n").filter((line) => !line.includes("svelte/src/internal")).join("\n")
+  };
+}
+function apply_adjustments(error) {
+  const adjusted = adjustments.get(error);
+  if (adjusted) {
+    define_property(error, "message", {
+      value: adjusted.message
+    });
+    define_property(error, "stack", {
+      value: adjusted.stack
+    });
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/reactivity/effects.js
+function validate_effect(rune) {
+  if (active_effect === null) {
+    if (active_reaction === null) {
+      effect_orphan(rune);
+    }
+    effect_in_unowned_derived();
+  }
+  if (is_destroying_effect) {
+    effect_in_teardown(rune);
+  }
+}
+function push_effect(effect2, parent_effect) {
+  var parent_last = parent_effect.last;
+  if (parent_last === null) {
+    parent_effect.last = parent_effect.first = effect2;
+  } else {
+    parent_last.next = effect2;
+    effect2.prev = parent_last;
+    parent_effect.last = effect2;
+  }
+}
+function create_effect(type, fn) {
+  var _a5;
+  var parent = active_effect;
+  if (false_default) {
+    while (parent !== null && (parent.f & EAGER_EFFECT) !== 0) {
+      parent = parent.parent;
+    }
+  }
+  if (parent !== null && (parent.f & INERT) !== 0) {
+    type |= INERT;
+  }
+  var effect2 = {
+    ctx: component_context,
+    deps: null,
+    dv: null,
+    edges: null,
+    nodes: null,
+    f: type | DIRTY | CONNECTED,
+    first: null,
+    fn,
+    last: null,
+    next: null,
+    parent,
+    b: parent && parent.b,
+    prev: null,
+    teardown: null,
+    wv: 0,
+    ac: null,
+    r: current_renderer
+  };
+  if (false_default) {
+    effect2.component_function = dev_current_component_function;
+  }
+  var e = effect2;
+  if ((type & EFFECT) !== 0) {
+    if (collected_effects !== null) {
+      collected_effects.push(effect2);
+    } else {
+      Batch.ensure().schedule(effect2, DIRTY);
+    }
+  } else if (fn !== null) {
+    try {
+      update_effect(effect2);
+    } catch (e2) {
+      destroy_effect(effect2);
+      throw e2;
+    }
+    if (e.edges === null && e.teardown === null && e.nodes === null && e.first === e.last && // either `null`, or a singular child
+    (e.f & EFFECT_PRESERVED) === 0) {
+      e = e.first;
+      if ((type & BLOCK_EFFECT) !== 0 && (type & EFFECT_TRANSPARENT) !== 0 && e !== null) {
+        e.f |= EFFECT_TRANSPARENT;
+      }
+    }
+  }
+  if (e !== null) {
+    e.parent = parent;
+    if (parent !== null) {
+      push_effect(e, parent);
+    }
+    if (active_reaction !== null && (active_reaction.f & DERIVED) !== 0 && (type & ROOT_EFFECT) === 0) {
+      var derived2 = (
+        /** @type {Derived} */
+        active_reaction
+      );
+      ((_a5 = derived2.effects) != null ? _a5 : derived2.effects = []).push(e);
+    }
+  }
+  return effect2;
+}
+function effect_tracking() {
+  return active_reaction !== null && !untracking;
+}
+function teardown(fn) {
+  const effect2 = create_effect(RENDER_EFFECT, null);
+  set_signal_status(effect2, CLEAN);
+  effect2.teardown = fn;
+  return effect2;
+}
+function user_effect(fn) {
+  var _a5;
+  validate_effect("$effect");
+  if (false_default) {
+    define_property(fn, "name", {
+      value: "$effect"
+    });
+  }
+  var flags2 = (
+    /** @type {Effect} */
+    active_effect.f
+  );
+  var defer = !active_reaction && (flags2 & BRANCH_EFFECT) !== 0 && component_context !== null && !component_context.i;
+  if (defer) {
+    var context = (
+      /** @type {ComponentContext} */
+      component_context
+    );
+    ((_a5 = context.e) != null ? _a5 : context.e = []).push(fn);
+  } else {
+    return create_user_effect(fn);
+  }
+}
+function create_user_effect(fn) {
+  return create_effect(EFFECT | USER_EFFECT, fn);
+}
+var eager_effects_used = false;
+function effect_root(fn) {
+  Batch.ensure();
+  const effect2 = create_effect(ROOT_EFFECT | EFFECT_PRESERVED, fn);
+  return () => {
+    destroy_effect(effect2);
+  };
+}
+function component_root(fn) {
+  Batch.ensure();
+  const effect2 = create_effect(ROOT_EFFECT | EFFECT_PRESERVED, fn);
+  return (options = {}) => {
+    return new Promise((fulfil) => {
+      if (options.outro) {
+        pause_effect(effect2, () => {
+          destroy_effect(effect2);
+          fulfil(void 0);
+        });
+      } else {
+        destroy_effect(effect2);
+        fulfil(void 0);
+      }
+    });
+  };
+}
+function effect(fn) {
+  return create_effect(EFFECT, fn);
+}
+function async_effect(fn) {
+  return create_effect(ASYNC | EFFECT_PRESERVED, fn);
+}
+function render_effect(fn, flags2 = 0) {
+  return create_effect(RENDER_EFFECT | flags2, fn);
+}
+function template_effect(fn, sync = [], async2 = [], blockers = []) {
+  flatten(blockers, sync, async2, (values) => {
+    create_effect(RENDER_EFFECT, () => {
+      fn(...values.map(get));
+    });
+  });
+}
+function block(fn, flags2 = 0) {
+  var effect2 = create_effect(BLOCK_EFFECT | flags2, fn);
+  if (false_default) {
+    effect2.dev_stack = dev_stack;
+  }
+  return effect2;
+}
+function managed(fn, flags2 = 0) {
+  var effect2 = create_effect(MANAGED_EFFECT | flags2, fn);
+  if (false_default) {
+    effect2.dev_stack = dev_stack;
+  }
+  return effect2;
+}
+function branch(fn) {
+  return create_effect(BRANCH_EFFECT | EFFECT_PRESERVED, fn);
+}
+function execute_effect_teardown(effect2) {
+  var teardown2 = effect2.teardown;
+  if (teardown2 !== null) {
+    const previously_destroying_effect = is_destroying_effect;
+    const previous_teardown_version = teardown_version;
+    const previous_teardown_context = teardown_context;
+    const previous_reaction = active_reaction;
+    set_is_destroying_effect(true);
+    set_active_reaction(null);
+    try {
+      teardown2.call(null);
+    } catch (error) {
+      invoke_error_boundary(error, effect2.parent);
+    } finally {
+      set_is_destroying_effect(previously_destroying_effect, previous_teardown_version);
+      set_teardown_context(previous_teardown_context);
+      set_active_reaction(previous_reaction);
+    }
+  }
+}
+function destroy_effect_children(signal, remove_dom = false) {
+  var effect2 = signal.first;
+  signal.first = signal.last = null;
+  while (effect2 !== null) {
+    abort_all(effect2);
+    var next2 = effect2.next;
+    if ((effect2.f & ROOT_EFFECT) !== 0) {
+      effect2.parent = null;
+    } else {
+      destroy_effect(effect2, remove_dom);
+    }
+    effect2 = next2;
+  }
+}
+function destroy_block_effect_children(signal) {
+  var effect2 = signal.first;
+  while (effect2 !== null) {
+    var next2 = effect2.next;
+    if ((effect2.f & BRANCH_EFFECT) === 0) {
+      destroy_effect(effect2);
+    }
+    effect2 = next2;
+  }
+}
+function destroy_effect(effect2, remove_dom = true) {
+  var removed = false;
+  var previous_renderer = custom_renderers_flag ? push_renderer(effect2.r) : null;
+  try {
+    if ((remove_dom || (effect2.f & HEAD_EFFECT) !== 0) && effect2.nodes !== null && effect2.nodes.end !== null) {
+      remove_effect_dom(
+        effect2.nodes.start,
+        /** @type {TemplateNode} */
+        effect2.nodes.end
+      );
+      removed = true;
+    }
+    effect2.f |= DESTROYING;
+    destroy_effect_children(effect2, remove_dom && !removed);
+    remove_reactions(effect2);
+    var transitions = effect2.nodes && effect2.nodes.t;
+    if (transitions !== null) {
+      for (const transition2 of transitions) {
+        transition2.stop();
+      }
+    }
+    execute_effect_teardown(effect2);
+  } finally {
+    if (custom_renderers_flag) pop_renderer(previous_renderer);
+  }
+  effect2.f ^= DESTROYING;
+  effect2.f |= DESTROYED;
+  var parent = effect2.parent;
+  if (parent !== null && parent.first !== null) {
+    unlink_effect(effect2);
+  }
+  if (false_default) {
+    effect2.component_function = null;
+  }
+  effect2.next = effect2.prev = effect2.teardown = effect2.ctx = effect2.deps = effect2.dv = effect2.edges = effect2.fn = effect2.nodes = effect2.ac = effect2.b = effect2.r = null;
+}
+function remove_effect_dom(node, end) {
+  while (node !== null) {
+    var next2 = node === end ? null : get_next_sibling(node);
+    remove_node(
+      /** @type {ChildNode} */
+      node
+    );
+    node = next2;
+  }
+}
+function unlink_effect(effect2) {
+  var parent = effect2.parent;
+  var prev = effect2.prev;
+  var next2 = effect2.next;
+  if (prev !== null) prev.next = next2;
+  if (next2 !== null) next2.prev = prev;
+  if (parent !== null) {
+    if (parent.first === effect2) parent.first = next2;
+    if (parent.last === effect2) parent.last = prev;
+  }
+}
+function pause_effect(effect2, callback, destroy = true) {
+  var transitions = [];
+  effect2.f |= PAUSED;
+  pause_children(effect2, transitions, true);
+  var fn = () => {
+    if (destroy) destroy_effect(effect2);
+    if (callback) callback();
+  };
+  var remaining = transitions.length;
+  if (remaining > 0) {
+    var context = teardown_context;
+    var check = () => {
+      if (!--remaining) {
+        var previous_context = teardown_context;
+        try {
+          if (context) {
+            context.derived_cache.clear();
+            set_teardown_context(context);
+          }
+          fn();
+        } finally {
+          if (context) set_teardown_context(previous_context);
+        }
+      }
+    };
+    for (var transition2 of transitions) {
+      transition2.out(check);
+    }
+  } else {
+    fn();
+  }
+}
+function pause_children(effect2, transitions, local) {
+  if ((effect2.f & INERT) !== 0) return;
+  effect2.f ^= INERT;
+  var t = effect2.nodes && effect2.nodes.t;
+  if (t !== null) {
+    for (const transition2 of t) {
+      if (transition2.is_global || local) {
+        transitions.push(transition2);
+      }
+    }
+  }
+  var child2 = effect2.first;
+  while (child2 !== null) {
+    var sibling2 = child2.next;
+    if ((child2.f & ROOT_EFFECT) === 0) {
+      var transparent = (child2.f & EFFECT_TRANSPARENT) !== 0 || // If this is a branch effect without a block effect parent,
+      // it means the parent block effect was pruned. In that case,
+      // transparency information was transferred to the branch effect.
+      (child2.f & BRANCH_EFFECT) !== 0 && (effect2.f & BLOCK_EFFECT) !== 0;
+      pause_children(child2, transitions, transparent ? local : false);
+    }
+    child2 = sibling2;
+  }
+}
+function resume_effect(effect2) {
+  effect2.f &= ~PAUSED;
+  resume_children(effect2, true);
+}
+function resume_children(effect2, local) {
+  var _a5;
+  if ((effect2.f & PAUSED) !== 0) return;
+  if ((effect2.f & INERT) === 0) return;
+  effect2.f ^= INERT;
+  var needs_reveal = async_mode_flag && (effect2.f & BOUNDARY_EFFECT) !== 0 && ((_a5 = effect2.b) == null ? void 0 : _a5.is_pending);
+  if ((effect2.f & CLEAN) === 0 || needs_reveal) {
+    Batch.ensure().schedule(effect2, MAYBE_DIRTY);
+  }
+  var child2 = effect2.first;
+  while (child2 !== null) {
+    var sibling2 = child2.next;
+    var transparent = (child2.f & EFFECT_TRANSPARENT) !== 0 || (child2.f & BRANCH_EFFECT) !== 0;
+    resume_children(child2, transparent ? local : false);
+    child2 = sibling2;
+  }
+  var t = effect2.nodes && effect2.nodes.t;
+  if (t !== null) {
+    for (const transition2 of t) {
+      if (transition2.is_global || local) {
+        transition2.in();
+      }
+    }
+  }
+}
+function move_effect(effect2, fragment) {
+  if (!effect2.nodes) return;
+  var previous_renderer = custom_renderers_flag ? push_renderer(effect2.r) : null;
+  try {
+    var node = effect2.nodes.start;
+    var end = effect2.nodes.end;
+    while (node !== null) {
+      var next2 = node === end ? null : get_next_sibling(node);
+      append_child(fragment, node);
+      node = next2;
+    }
+  } finally {
+    if (custom_renderers_flag) pop_renderer(previous_renderer);
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/legacy.js
+var captured_signals = null;
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/misc.js
+function remove_textarea_child(dom) {
+  if (hydrating && get_first_child(dom) !== null) {
+    clear_text_content(dom);
+  }
+}
+var listening_to_form_reset = false;
+function add_form_reset_listener() {
+  if (!listening_to_form_reset) {
+    listening_to_form_reset = true;
+    add_event_listener(
+      document,
+      "reset",
+      (evt) => {
+        Promise.resolve().then(() => {
+          var _a5;
+          if (!evt.defaultPrevented) {
+            for (
+              const e of
+              /**@type {HTMLFormElement} */
+              evt.target.elements
+            ) {
+              (_a5 = e[FORM_RESET_HANDLER]) == null ? void 0 : _a5.call(e);
+            }
+          }
+        });
+      },
+      // In the capture phase to guarantee we get noticed of it (no possibility of stopPropagation)
+      { capture: true }
+    );
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/bindings/shared.js
+function without_reactive_context(fn) {
+  var previous_reaction = active_reaction;
+  var previous_effect = active_effect;
+  set_active_reaction(null);
+  set_active_effect(null);
+  try {
+    return fn();
+  } finally {
+    set_active_reaction(previous_reaction);
+    set_active_effect(previous_effect);
+  }
+}
+function listen_to_event_and_reset_event(element2, event2, handler, on_reset = handler) {
+  element2.addEventListener(event2, () => without_reactive_context(handler));
+  const prev = (
+    /** @type {any} */
+    element2[FORM_RESET_HANDLER]
+  );
+  if (prev) {
+    element2[FORM_RESET_HANDLER] = () => {
+      prev();
+      on_reset(true);
+    };
+  } else {
+    element2[FORM_RESET_HANDLER] = () => on_reset(true);
+  }
+  add_form_reset_listener();
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/runtime.js
+var is_destroying_effect = false;
+var teardown_version = 0;
+function set_is_destroying_effect(value, version = write_version) {
+  is_destroying_effect = value;
+  teardown_version = version;
+}
+var teardown_run = { v: void 0, wv: 0, e: false, assigned: false };
+var active_reaction = null;
+var untracking = false;
+function set_active_reaction(reaction) {
+  active_reaction = reaction;
+}
+var active_effect = null;
+function set_active_effect(effect2) {
+  active_effect = effect2;
+}
+var current_sources = null;
+function push_reaction_value(value) {
+  if (active_reaction !== null && (!async_mode_flag && (active_reaction.f & REACTION_IS_UPDATING) !== 0 || (active_reaction.f & DERIVED) !== 0)) {
+    (current_sources != null ? current_sources : current_sources = /* @__PURE__ */ new Set()).add(value);
+  }
+}
+var new_deps = null;
+var skipped_deps = 0;
+var view_read_versions = null;
+var untracked_writes = null;
+function set_untracked_writes(value) {
+  untracked_writes = value;
+}
+var write_version = 1;
+var read_version = 0;
+var update_version = read_version;
+function set_update_version(value) {
+  update_version = value;
+}
+var checked_deps = 0;
+var derived_checks = null;
+var derived_checks_version = 0;
+function invalidate_derived_checks() {
+  if (checked_deps !== 0) {
+    derived_checks == null ? void 0 : derived_checks.clear();
+    derived_checks_version++;
+  }
+}
+function end_derived_checks() {
+  checked_deps = 0;
+  derived_checks = null;
+}
+function get_view_check(derived2) {
+  if (derived_checks === null) return;
+  var check = derived_checks.get(derived2);
+  if (check && check.entry.wv === check.wv) return check.entry;
+}
+function set_view_check(derived2, entry, version) {
+  if (derived_checks !== null && version === derived_checks_version) {
+    derived_checks.set(derived2, { entry, wv: entry.wv });
+  }
+}
+function increment_write_version(is_derived = false) {
+  if (!is_derived) invalidate_derived_checks();
+  return ++write_version;
+}
+function version_of(signal) {
+  var _a5;
+  if (batch_values === null) {
+    update_derived(signal);
+    return signal.wv;
+  }
+  if ((signal.f & DERIVED) !== 0) {
+    return get_view(
+      /** @type {Derived} */
+      signal
+    ).wv;
+  }
+  return ((_a5 = batch_values.get(signal)) != null ? _a5 : signal).wv;
+}
+function is_current(deps, dv) {
+  if (deps !== null) {
+    if (checked_deps !== 0 && batch_values !== null) {
+      checked_deps += dv.length;
+      if (checked_deps > 1e5) derived_checks != null ? derived_checks : derived_checks = /* @__PURE__ */ new Map();
+    }
+    for (var i = 0; i < dv.length; i++) {
+      if (version_of(deps[i]) !== dv[i]) return false;
+    }
+  }
+  return true;
+}
+function changed_since(deps, wv, unchanged = null) {
+  if (deps !== null) {
+    for (var i = 0; i < deps.length; i++) {
+      var dep = deps[i];
+      if ((dep.f & DERIVED) === 0) {
+        if (version_of(dep) > wv) return true;
+        continue;
+      }
+      var run3 = (
+        /** @type {Derived} */
+        dep
+      );
+      if (batch_values === null) {
+        update_derived(
+          /** @type {Derived} */
+          dep
+        );
+      } else {
+        run3 = get_view(
+          /** @type {Derived} */
+          dep
+        );
+      }
+      if (run3.wv > wv) {
+        var assigned = run3 === dep ? (dep.f & ASSIGNED) !== 0 : !("dv" in run3);
+        if (assigned) return true;
+        if (unchanged === null) {
+          unchanged = /* @__PURE__ */ new Set();
+        } else if (unchanged.has(run3)) {
+          continue;
+        }
+        if (changed_since(
+          /** @type {DerivedRecord} */
+          run3.deps,
+          wv,
+          unchanged
+        )) {
+          return true;
+        }
+        unchanged.add(run3);
+      }
+    }
+  }
+  return false;
+}
+function run_of(reaction) {
+  var _a5;
+  return (reaction.f & (BLOCK_EFFECT | ASYNC)) !== 0 && ((_a5 = view_batch) == null ? void 0 : _a5.get_record(reaction)) || reaction;
+}
+function is_dirty(reaction) {
+  var flags2 = reaction.f;
+  if ((flags2 & (DIRTY | MAYBE_DIRTY)) === 0) {
+    return false;
+  }
+  if ((flags2 & ASSIGNED) !== 0) {
+    if (changed_since(reaction.deps, reaction.wv)) return true;
+  } else if ((flags2 & DIRTY) !== 0) {
+    return true;
+  } else {
+    var run3 = run_of(reaction);
+    var deps = run3.deps;
+    var dv = run3.dv;
+    if (dv === null) return true;
+    if (batch_values === null) {
+      var checking = checked_deps !== 0;
+      var checks_version = derived_checks_version;
+      if (checking) {
+        checked_deps += dv.length;
+        if (checked_deps > 1e5) {
+          derived_checks != null ? derived_checks : derived_checks = /* @__PURE__ */ new Map();
+          if ((flags2 & CONNECTED) === 0 && derived_checks.get(
+            /** @type {Derived} */
+            reaction
+          ) === null) {
+            return false;
+          }
+        }
+      }
+      for (var i = 0, length = dv.length; i < length; i++) {
+        var dependency = (
+          /** @type {Value[]} */
+          deps[i]
+        );
+        update_derived(dependency);
+        if (dependency.wv !== dv[i]) return true;
+      }
+      if (checking && (flags2 & (CONNECTED | DERIVED)) === DERIVED && checks_version === derived_checks_version) {
+        derived_checks == null ? void 0 : derived_checks.set(
+          /** @type {Derived} */
+          reaction,
+          null
+        );
+      }
+    } else if (!is_current(deps, dv)) {
+      return true;
+    }
+  }
+  if ((flags2 & CONNECTED) !== 0) {
+    set_signal_status(reaction, CLEAN);
+  }
+  return false;
+}
+function schedule_possible_effect_self_invalidation(value, effect2, seen2) {
+  var reactions = value.reactions;
+  if (reactions === null) return;
+  if (!async_mode_flag && current_sources !== null && current_sources.has(value)) {
+    return;
+  }
+  for (var i = 0; i < reactions.length; i++) {
+    var reaction = reactions[i];
+    if ((reaction.f & DERIVED) !== 0) {
+      var derived2 = (
+        /** @type {Derived} */
+        reaction
+      );
+      seen2 != null ? seen2 : seen2 = /* @__PURE__ */ new Set();
+      if (seen2.has(derived2)) continue;
+      seen2.add(derived2);
+      schedule_possible_effect_self_invalidation(derived2, effect2, seen2);
+    } else if (effect2 === reaction) {
+      var batch = (
+        /** @type {Batch} */
+        current_batch
+      );
+      batch.schedule(effect2, seen2 === void 0 ? DIRTY : MAYBE_DIRTY);
+    }
+  }
+}
+var abort_controller = null;
+var abort_signals_used = false;
+function abort_signal(controller) {
+  if (abort_signals_used && controller) {
+    without_reactive_context(() => controller.abort(STALE_REACTION));
+  }
+}
+function abort_record(reaction, record, rerun = false) {
+  var _a5;
+  if (!abort_signals_used || !(record == null ? void 0 : record.ac)) return;
+  for (var b = first_batch; b !== null; b = b.next) {
+    if (((_a5 = b.records) == null ? void 0 : _a5.get(reaction)) === record && !(rerun && (b === view_batch || supersedes(current_batch, b)))) {
+      return;
+    }
+  }
+  abort_signal(record.ac);
+  record.ac = null;
+}
+function abort_replaced(reaction, flags2) {
+  var _a5, _b2, _c2;
+  var batch = current_batch;
+  var is_derived = (flags2 & DERIVED) !== 0;
+  if (is_derived && is_destroying_effect) return;
+  var real = batch === null || !batch.is_fork;
+  abort_record(reaction, (_b2 = (_a5 = view_batch) == null ? void 0 : _a5.records) == null ? void 0 : _b2.get(reaction), true);
+  if (is_derived ? batch_values === null || real && is_outdated(reaction) : real) {
+    abort_signal(reaction.ac);
+  }
+  for (var b = first_batch; b !== null; b = b.next) {
+    if (supersedes(batch, b)) abort_record(reaction, (_c2 = b.records) == null ? void 0 : _c2.get(reaction), true);
+  }
+}
+function set_global_signal(reaction) {
+  abort_signal(reaction.ac);
+  reaction.ac = abort_controller;
+}
+function is_outdated({ deps, dv }) {
+  return dv === null || dv.some((version, i) => (
+    /** @type {Value[]} */
+    deps[i].wv !== version
+  ));
+}
+function supersedes(batch, other) {
+  return batch !== null && !batch.is_fork && !other.is_fork && other.id < batch.id && (batch_values === null || other.previous.size === 0 || batch.folded.includes(other));
+}
+function abort_all(reaction) {
+  var _a5;
+  if (!abort_signals_used || (reaction.f & HAS_ABORT_CONTROLLER) === 0) return false;
+  reaction.f ^= HAS_ABORT_CONTROLLER;
+  abort_signal(reaction.ac);
+  reaction.ac = null;
+  for (var b = first_batch; b !== null; b = b.next) {
+    var record = (_a5 = b.records) == null ? void 0 : _a5.get(reaction);
+    if (record == null ? void 0 : record.ac) {
+      abort_signal(record.ac);
+      record.ac = null;
+    }
+  }
+  return true;
+}
+function is_recorded_effect(flags2) {
+  if ((flags2 & ASYNC) === 0 && (flags2 & (BLOCK_EFFECT | REACTION_RAN)) !== (BLOCK_EFFECT | REACTION_RAN)) {
+    return false;
+  }
+  return view_batch !== null && view_batch === current_batch;
+}
+function update_reaction(reaction) {
+  const batch = current_batch;
+  var previous_deps = new_deps;
+  var previous_skipped_deps = skipped_deps;
+  var previous_view_read_versions = view_read_versions;
+  var previous_untracked_writes = untracked_writes;
+  var previous_reaction = active_reaction;
+  var previous_sources = current_sources;
+  var previous_component_context = component_context;
+  var previous_untracking = untracking;
+  var previous_update_version = update_version;
+  var flags2 = reaction.f;
+  new_deps = /** @type {null | Value[]} */
+  null;
+  skipped_deps = 0;
+  view_read_versions = null;
+  untracked_writes = null;
+  active_reaction = (flags2 & (BRANCH_EFFECT | ROOT_EFFECT)) === 0 ? reaction : null;
+  current_sources = null;
+  set_component_context(reaction.ctx);
+  untracking = false;
+  update_version = ++read_version;
+  var previous_abort_controller = abort_controller;
+  abort_controller = null;
+  if (abort_signals_used && (flags2 & HAS_ABORT_CONTROLLER) !== 0) {
+    abort_replaced(reaction, flags2);
+  }
+  try {
+    reaction.f |= REACTION_IS_UPDATING;
+    var fn = (
+      /** @type {Function} */
+      reaction.fn
+    );
+    var result = fn();
+    reaction.f |= REACTION_RAN;
+    update_dependencies(reaction, flags2, result, false);
+    if (is_runes() && untracked_writes !== null && !untracking && // bail out if the effect didn't read anything
+    (new_deps !== null || skipped_deps > 0) && (reaction.f & (DERIVED | MAYBE_DIRTY | DIRTY)) === 0) {
+      for (var i = 0; i < /** @type {Source[]} */
+      untracked_writes.length; i++) {
+        schedule_possible_effect_self_invalidation(
+          untracked_writes[i],
+          /** @type {Effect} */
+          reaction
+        );
+      }
+    }
+    if (previous_reaction !== null && previous_reaction !== reaction) {
+      read_version++;
+      if (previous_reaction.deps !== null) {
+        for (let i2 = 0; i2 < previous_skipped_deps; i2 += 1) {
+          previous_reaction.deps[i2].rv = read_version;
+        }
+      }
+      if (previous_deps !== null) {
+        for (const dep of previous_deps) {
+          dep.rv = read_version;
+        }
+      }
+      if (untracked_writes !== null) {
+        if (previous_untracked_writes === null) {
+          previous_untracked_writes = untracked_writes;
+        } else {
+          previous_untracked_writes.push(.../** @type {Source[]} */
+          untracked_writes);
+        }
+      }
+    }
+    return result;
+  } catch (error) {
+    var value = error;
+    try {
+      value = handle_error(error);
+    } finally {
+      update_dependencies(reaction, flags2, value, value === error);
+    }
+    return value;
+  } finally {
+    var signal = (
+      /** @type {AbortController | null} */
+      abort_controller == null ? void 0 : abort_controller.signal
+    );
+    if (abort_signals_used && batch !== null && signal !== void 0) {
+      signal.addEventListener("abort", () => {
+        if (current_batch !== null) {
+          const target = merge_target(batch);
+          if (target !== current_batch && target.linked && !target.is_fork) {
+            current_batch.merge_requests.add(target);
+          }
+        }
+      });
+    }
+    reaction.f ^= REACTION_IS_UPDATING;
+    new_deps = previous_deps;
+    skipped_deps = previous_skipped_deps;
+    view_read_versions = previous_view_read_versions;
+    untracked_writes = previous_untracked_writes;
+    active_reaction = previous_reaction;
+    current_sources = previous_sources;
+    set_component_context(previous_component_context);
+    untracking = previous_untracking;
+    update_version = previous_update_version;
+    abort_controller = previous_abort_controller;
+  }
+}
+function update_dependencies(reaction, flags2, value, error) {
+  var deps = reaction.deps;
+  var length = skipped_deps + (new_deps === null ? 0 : new_deps.length);
+  var dv = reaction.dv;
+  if ((reaction.f & DESTROYED) !== 0) {
+    abort_signal(abort_controller);
+    return;
+  }
+  if (abort_signals_used && abort_controller !== null && (reaction.f & HAS_ABORT_CONTROLLER) === 0) {
+    abort_signal(abort_controller);
+    abort_controller = null;
+  }
+  if ((flags2 & DERIVED) !== 0 && is_destroying_effect) {
+    var wv = 0;
+    for (var j = 0; j < length; j++) {
+      var dep = j < skipped_deps ? (
+        /** @type {Value[]} */
+        deps[j]
+      ) : (
+        /** @type {Value[]} */
+        new_deps[j - skipped_deps]
+      );
+      wv = Math.max(wv, teardown_version_of(dep));
+    }
+    teardown_run = {
+      v: value,
+      wv,
+      e: error,
+      assigned: (flags2 & ASSIGNED) !== 0
+    };
+    return;
+  }
+  if ((flags2 & DERIVED) !== 0 && batch_values === null && first_batch !== null && first_batch.next !== null) {
+    keep_global_run(
+      /** @type {Derived} */
+      reaction,
+      flags2
+    );
+  }
+  if (new_deps === null && batch_values === null && dv !== null && length === (deps == null ? void 0 : deps.length) && reaction.edges === deps && (flags2 & (BLOCK_EFFECT | ASYNC)) === 0) {
+    for (var i = 0; i < length; i++) dv[i] = deps[i].wv;
+    if (dv.length !== length) dv.length = length;
+    if ((flags2 & DERIVED) !== 0) set_derived_value(
+      /** @type {Derived} */
+      reaction,
+      value,
+      error
+    );
+    if (abort_signals_used && (reaction.ac || abort_controller)) set_global_signal(reaction);
+    return;
+  }
+  update_record(reaction, flags2, length, value, error);
+}
+function set_derived_value(derived2, value, error) {
+  var flags2 = derived2.f & ~ASSIGNED;
+  if (error || (flags2 & ERROR_VALUE) !== 0 || !derived2.equals(value)) {
+    derived2.v = value;
+    derived2.wv = increment_write_version(true);
+    flags2 = error ? flags2 | ERROR_VALUE : flags2 & ~ERROR_VALUE;
+  }
+  derived2.f = flags2;
+  update_derived_status(derived2);
+}
+function update_record(reaction, flags2, length, value, error) {
+  var _a5, _b2, _c2, _d, _e, _f, _g, _h, _i;
+  var should_record = is_recorded_effect(flags2);
+  if (batch_values !== null && (flags2 & DERIVED) !== 0) {
+    var written = batch_values.get(
+      /** @type {Derived} */
+      reaction
+    );
+    if (written !== void 0 && written.wv !== /** @type {Derived} */
+    reaction.wv) {
+      should_record = true;
+    }
+  }
+  var deps = reaction.deps;
+  var read = deps;
+  if (new_deps !== null || skipped_deps !== (deps == null ? void 0 : deps.length)) {
+    read = skipped_deps === 0 ? new_deps : (
+      /** @type {Value[]} */
+      deps.slice(0, skipped_deps).concat(new_deps != null ? new_deps : [])
+    );
+  }
+  var dv = !should_record && batch_values === null && reaction.dv !== null ? reaction.dv : [];
+  for (var i = 0; i < length; i++) {
+    var dep = (
+      /** @type {Value[]} */
+      read[i]
+    );
+    dv[i] = seen_version(dep);
+    if (batch_values !== null && (flags2 & DERIVED) !== 0 && (dv[i] !== dep.wv || (dep.f & (DERIVED | CLEAN)) === DERIVED)) {
+      should_record = true;
+    }
+  }
+  if (dv.length !== length) dv.length = length;
+  if (!should_record && batch_values !== null && (flags2 & DERIVED) !== 0) {
+    keep_global_run(
+      /** @type {Derived} */
+      reaction,
+      flags2
+    );
+  }
+  var keep = should_record || has_batch_record(reaction);
+  var tracking = effect_tracking() && (reaction.f & CONNECTED) !== 0;
+  var edges = reaction.edges;
+  if (should_record && edges !== null) {
+    if (new_deps !== null) {
+      reaction.edges = edges = edges.slice();
+      for (dep of new_deps) {
+        if (!includes.call(edges, dep)) {
+          edges.push(dep);
+          if (tracking) ((_a5 = dep.reactions) != null ? _a5 : dep.reactions = []).push(reaction);
+        }
+      }
+    }
+  } else if (!keep && edges === deps) {
+    if (edges !== null) {
+      for (i = skipped_deps; i < edges.length; i++) remove_reaction(reaction, edges[i]);
+    }
+    if (tracking && new_deps !== null) {
+      for (dep of new_deps) ((_b2 = dep.reactions) != null ? _b2 : dep.reactions = []).push(reaction);
+    }
+    reaction.edges = read;
+  } else {
+    var added = new Set(read);
+    if (keep) {
+      for (var b = first_batch; b !== null; b = b.next) {
+        for (dep of (_e = (_d = (_c2 = b.records) == null ? void 0 : _c2.get(reaction)) == null ? void 0 : _d.deps) != null ? _e : []) added.add(dep);
+      }
+    }
+    var next2 = keep ? Array.from(added) : read;
+    for (dep of edges != null ? edges : []) {
+      if (!added.delete(dep)) remove_reaction(reaction, dep);
+    }
+    if (tracking) {
+      for (dep of added) ((_f = dep.reactions) != null ? _f : dep.reactions = []).push(reaction);
+    }
+    reaction.edges = next2;
+  }
+  if (should_record) {
+    var batch = (
+      /** @type {Batch} */
+      view_batch
+    );
+    ((_g = batch.records) != null ? _g : batch.records = /* @__PURE__ */ new Map()).set(
+      reaction,
+      (flags2 & DERIVED) !== 0 ? {
+        deps: read,
+        dv,
+        v: value,
+        e: error,
+        wv: derived_version(
+          /** @type {Derived} */
+          reaction,
+          batch,
+          value,
+          error
+        ),
+        ac: abort_controller
+      } : { deps: read, dv, ac: abort_controller }
+    );
+  } else {
+    reaction.deps = read;
+    reaction.dv = dv;
+    if (abort_signals_used && (reaction.ac || abort_controller)) set_global_signal(reaction);
+    if ((flags2 & DERIVED) !== 0) {
+      set_derived_value(
+        /** @type {Derived} */
+        reaction,
+        value,
+        error
+      );
+      (_i = (_h = view_batch) == null ? void 0 : _h.records) == null ? void 0 : _i.delete(reaction);
+    }
+  }
+}
+function keep_global_run(derived2, flags2) {
+  var _a5, _b2;
+  var dv = derived2.dv;
+  if (
+    // no valid run, or one that doesn't depend on anything — which is only run again if it was invalidated
+    dv === null || dv.length === 0 || // an assigned value isn't a run, see `get_view`
+    (flags2 & ASSIGNED) !== 0
+  ) {
+    return;
+  }
+  var record;
+  var ac = abort_signals_used ? derived2.ac : null;
+  var live = ac !== null && current_batch !== null && current_batch.is_fork && !ac.signal.aborted;
+  for (var batch = first_batch; batch !== null; batch = batch.next) {
+    if (batch !== view_batch && !((_a5 = batch.records) == null ? void 0 : _a5.has(derived2))) {
+      if (ac === null || live || supersedes(current_batch, batch)) {
+        record != null ? record : record = {
+          deps: derived2.deps,
+          dv: dv.slice(),
+          v: derived2.v,
+          wv: derived2.wv,
+          e: (flags2 & ERROR_VALUE) !== 0
+        };
+        ((_b2 = batch.records) != null ? _b2 : batch.records = /* @__PURE__ */ new Map()).set(derived2, record);
+      }
+    }
+  }
+  if (live && record !== void 0) {
+    record.ac = ac;
+    derived2.ac = null;
+  }
+}
+function seen_version(signal) {
+  var _a5, _b2;
+  if (batch_values === null) return signal.wv;
+  if ((signal.f & DERIVED) !== 0) {
+    var cache2 = (
+      /** @type {Map<Derived, Derived | DerivedRecord | BatchValue>} */
+      view_cache
+    );
+    var cached = cache2.get(
+      /** @type {Derived} */
+      signal
+    );
+    if (cached !== void 0) return cached.wv;
+    return (_a5 = view_read_versions == null ? void 0 : view_read_versions.get(
+      /** @type {Derived} */
+      signal
+    )) != null ? _a5 : -1;
+  }
+  return ((_b2 = batch_values.get(signal)) != null ? _b2 : signal).wv;
+}
+function derived_version(derived2, batch, value, error) {
+  if (!error) {
+    var previous = (
+      /** @type {DerivedRecord | undefined} */
+      batch.get_record(derived2)
+    );
+    if (previous !== void 0 && !previous.e && derived2.equals.call(previous, value)) {
+      return previous.wv;
+    }
+    if ((derived2.f & ERROR_VALUE) === 0 && derived2.equals(value)) return derived2.wv;
+  }
+  return increment_write_version(true);
+}
+function promote_record(reaction, record) {
+  var _a5;
+  reaction.deps = record.deps;
+  reaction.dv = (reaction.f & DERIVED) !== 0 ? record.dv.slice() : record.dv;
+  if ((reaction.f & DERIVED) !== 0) {
+    var derived2 = (
+      /** @type {Derived} */
+      reaction
+    );
+    derived2.v = record.v;
+    derived2.wv = /** @type {number} */
+    record.wv;
+    derived2.f = (record.e ? derived2.f | ERROR_VALUE : derived2.f & ~ERROR_VALUE) & ~ASSIGNED;
+    update_derived_status(derived2);
+  }
+  if (abort_signals_used) abort_signal(reaction.ac);
+  reaction.ac = (_a5 = record.ac) != null ? _a5 : null;
+  record.ac = null;
+}
+function has_batch_record(reaction) {
+  var _a5;
+  for (var batch = first_batch; batch !== null; batch = batch.next) {
+    if ((_a5 = batch.records) == null ? void 0 : _a5.has(reaction)) return true;
+  }
+  return false;
+}
+function prune_edges(effect2) {
+  var edges = effect2.edges;
+  var deps = effect2.deps;
+  if (edges === deps || has_batch_record(effect2)) return;
+  for (
+    var dep of
+    /** @type {Value[]} */
+    edges
+  ) {
+    if (deps === null || !includes.call(deps, dep)) remove_reaction(effect2, dep);
+  }
+  effect2.edges = deps;
+}
+function add_reaction(signal, reaction) {
+  var _a5;
+  var reactions = (_a5 = signal.reactions) != null ? _a5 : signal.reactions = [];
+  if (!includes.call(reactions, reaction)) reactions.push(reaction);
+}
+function remove_reaction(signal, dependency) {
+  var _a5, _b2, _c2;
+  let reactions = dependency.reactions;
+  if (reactions !== null) {
+    var index2 = index_of.call(reactions, signal);
+    if (index2 !== -1) {
+      var new_length = reactions.length - 1;
+      if (new_length === 0) {
+        reactions = dependency.reactions = null;
+      } else {
+        reactions[index2] = reactions[new_length];
+        reactions.pop();
+      }
+    }
+  }
+  if (reactions === null && (dependency.f & DERIVED) !== 0 && // Destroying a child effect while updating a parent effect can cause a dependency to appear
+  // to be unused, when in fact it is used by the currently-updating parent. Checking `new_deps`
+  // allows us to skip the expensive work of disconnecting and immediately reconnecting it
+  (new_deps === null || !includes.call(new_deps, dependency))) {
+    var derived2 = (
+      /** @type {Derived} */
+      dependency
+    );
+    if ((derived2.f & CONNECTED) !== 0) {
+      derived2.f ^= CONNECTED;
+      (_a5 = view_cache) == null ? void 0 : _a5.delete(derived2);
+    }
+    if (derived2.v !== UNINITIALIZED) {
+      update_derived_status(derived2);
+    }
+    if (abort_signals_used && abort_all(derived2)) {
+      invalidate_derived_checks();
+      set_signal_status(derived2, DIRTY);
+      derived2.dv = null;
+      for (var b = first_batch; b !== null; b = b.next) (_b2 = b.records) == null ? void 0 : _b2.delete(derived2);
+      (_c2 = view_cache) == null ? void 0 : _c2.delete(derived2);
+    }
+    freeze_derived_effects(derived2);
+    remove_reactions(derived2);
+  }
+}
+function remove_reactions(signal) {
+  var dependencies = signal.edges;
+  if (dependencies === null) return;
+  for (var i = 0; i < dependencies.length; i++) {
+    remove_reaction(signal, dependencies[i]);
+  }
+}
+function update_effect(effect2) {
+  var _a5;
+  var flags2 = effect2.f;
+  if ((flags2 & DESTROYED) !== 0) {
+    return;
+  }
+  set_signal_status(effect2, CLEAN);
+  var previous_effect = active_effect;
+  active_effect = effect2;
+  var previous_renderer = custom_renderers_flag ? push_renderer(effect2.r) : null;
+  if (false_default) {
+    var previous_component_fn = dev_current_component_function;
+    set_dev_current_component_function(effect2.component_function);
+    var previous_stack = (
+      /** @type {any} */
+      dev_stack
+    );
+    set_dev_stack((_a5 = effect2.dev_stack) != null ? _a5 : dev_stack);
+  }
+  try {
+    if ((flags2 & (BLOCK_EFFECT | MANAGED_EFFECT)) !== 0) {
+      destroy_block_effect_children(effect2);
+    } else {
+      destroy_effect_children(effect2);
+    }
+    execute_effect_teardown(effect2);
+    var teardown2 = update_reaction(effect2);
+    effect2.teardown = typeof teardown2 === "function" ? teardown2 : null;
+    effect2.wv = write_version;
+    if (false_default && tracing_mode_flag && (effect2.f & DIRTY) !== 0 && effect2.edges !== null) {
+      for (var dep of effect2.edges) {
+        if (dep.set_during_effect) {
+          dep.wv = increment_write_version();
+          dep.set_during_effect = false;
+        }
+      }
+    }
+  } finally {
+    active_effect = previous_effect;
+    if (custom_renderers_flag) pop_renderer(previous_renderer);
+    if (false_default) {
+      set_dev_current_component_function(previous_component_fn);
+      set_dev_stack(previous_stack);
+    }
+  }
+}
+async function tick() {
+  if (async_mode_flag) {
+    return new Promise((f) => {
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(() => f());
+      }
+      setTimeout(() => f());
+    });
+  }
+  await Promise.resolve();
+  flushSync();
+}
+function get(signal) {
+  var _a5;
+  var flags2 = signal.f;
+  var is_derived = (flags2 & DERIVED) !== 0;
+  var should_connect = false;
+  (_a5 = captured_signals) == null ? void 0 : _a5.add(signal);
+  var late_reader = null;
+  if (active_reaction !== null && !untracking) {
+    var destroyed = active_effect !== null && (active_effect.f & DESTROYED) !== 0;
+    if (!destroyed && (current_sources === null || !current_sources.has(signal))) {
+      should_connect = is_derived && (signal.f & CONNECTED) === 0 && (active_reaction.f & CONNECTED) !== 0;
+      var deps = active_reaction.deps;
+      if ((active_reaction.f & REACTION_IS_UPDATING) !== 0) {
+        if (signal.rv < read_version) {
+          signal.rv = read_version;
+          if (new_deps === null && deps !== null && deps[skipped_deps] === signal) {
+            skipped_deps++;
+          } else if (new_deps === null) {
+            new_deps = [signal];
+          } else {
+            new_deps.push(signal);
+          }
+        }
+      } else {
+        late_reader = active_reaction;
+        var edges = active_reaction.edges;
+        if (edges === null || !includes.call(edges, signal)) {
+          active_reaction.edges = edges === null ? [signal] : [...edges, signal];
+        }
+        add_reaction(signal, active_reaction);
+      }
+    }
+  }
+  if (false_default) {
+    if (!untracking && // By checking that no batch is active we filter out false positives.
+    // reactivity_loss_tracker is only reset after a microtask, so if a flush happens
+    // before that, we get warnings for things we shouldn't warn on.
+    view_batch === null && reactivity_loss_tracker && !reactivity_loss_tracker.warned && (reactivity_loss_tracker.effect.f & REACTION_IS_UPDATING) === 0 && !reactivity_loss_tracker.effect_deps.has(signal)) {
+      reactivity_loss_tracker.warned = true;
+      await_reactivity_loss(
+        /** @type {string} */
+        signal.label
+      );
+      var trace2 = get_error("traced at");
+      if (trace2) console.warn(trace2);
+    }
+    recent_async_deriveds.delete(signal);
+    if (tracing_mode_flag && !untracking && tracing_expressions !== null && active_reaction !== null && tracing_expressions.reaction === active_reaction) {
+      if (signal.trace) {
+        signal.trace();
+      } else {
+        trace2 = get_error("traced at");
+        if (trace2) {
+          var entry = tracing_expressions.entries.get(signal);
+          if (entry === void 0) {
+            entry = { traces: [] };
+            tracing_expressions.entries.set(signal, entry);
+          }
+          var last = entry.traces[entry.traces.length - 1];
+          if (trace2.stack !== (last == null ? void 0 : last.stack)) {
+            entry.traces.push(trace2);
+          }
+        }
+      }
+    }
+  }
+  if (is_destroying_effect) {
+    var held = teardown_view(signal);
+    if (held !== void 0) {
+      if (held.e) throw held.v;
+      return held.v;
+    }
+  }
+  var view;
+  if (is_derived) {
+    var derived2 = (
+      /** @type {Derived} */
+      signal
+    );
+    var is_new = (derived2.f & REACTION_RAN) === 0;
+    if (should_connect) {
+      derived2.f |= CONNECTED;
+    }
+    if ((flags2 & CONNECTED) === 0 && !is_new && checked_deps === 0) {
+      checked_deps = 1;
+      try {
+        if (batch_values === null) {
+          update_derived(derived2);
+        } else {
+          view = get_view(derived2);
+        }
+      } finally {
+        end_derived_checks();
+      }
+    } else if (batch_values === null) {
+      update_derived(derived2);
+    } else {
+      view = get_view(derived2);
+    }
+    if (view !== void 0 && (derived2.f & CONNECTED) === 0 && active_reaction !== null && !untracking && (active_reaction.f & REACTION_IS_UPDATING) !== 0) {
+      var seen2 = (view_read_versions != null ? view_read_versions : view_read_versions = /* @__PURE__ */ new Map()).get(derived2);
+      view_read_versions.set(derived2, seen2 === void 0 || seen2 === view.wv ? view.wv : -1);
+    }
+    if (should_connect && !is_new) {
+      unfreeze_derived_effects(derived2);
+      reconnect(derived2);
+    }
+  } else if (batch_values !== null) {
+    view = batch_values.get(signal);
+  }
+  if (late_reader !== null) {
+    record_late_read(late_reader, signal, view === void 0 ? signal.wv : view.wv);
+  }
+  if (view !== void 0 && view !== signal) {
+    if (view.e) throw view.v;
+    return view.v;
+  }
+  if ((signal.f & ERROR_VALUE) !== 0) {
+    throw signal.v;
+  }
+  return signal.v;
+}
+function record_late_read(reaction, signal, version) {
+  var run3 = run_of(reaction);
+  var deps = run3.deps;
+  if (run3.dv !== null && (deps === null || !includes.call(deps, signal))) {
+    run3.deps = deps === null ? [signal] : [...deps, signal];
+    run3.dv.push(version);
+  }
+}
+function reconnect(derived2) {
+  derived2.f |= CONNECTED;
+  if (derived2.edges === null) return;
+  for (const dep of derived2.edges) {
+    add_reaction(dep, derived2);
+    if ((dep.f & DERIVED) !== 0 && (dep.f & CONNECTED) === 0) {
+      unfreeze_derived_effects(
+        /** @type {Derived} */
+        dep
+      );
+      reconnect(
+        /** @type {Derived} */
+        dep
+      );
+    }
+  }
+}
+function teardown_view(signal) {
+  var _a5, _b2, _c2, _d, _e;
+  var written = signal.wv > teardown_version ? void 0 : (_a5 = teardown_context) == null ? void 0 : _a5.reverted_values.get(signal);
+  if ((signal.f & DERIVED) === 0) return written;
+  var derived2 = (
+    /** @type {Derived} */
+    signal
+  );
+  var cache2 = ((_b2 = teardown_context) != null ? _b2 : push_teardown_context()).derived_cache;
+  var record = cache2.get(derived2);
+  if (record !== void 0) return record;
+  var held = written != null ? written : (_c2 = batch_values) == null ? void 0 : _c2.get(derived2);
+  var assigned = held === void 0 ? (derived2.f & ASSIGNED) !== 0 : held.assigned;
+  var dv = held === void 0 && !assigned ? derived2.dv : null;
+  var deps = (_d = derived2.deps) != null ? _d : [];
+  var holds = assigned || dv !== null;
+  var length = (_e = dv == null ? void 0 : dv.length) != null ? _e : deps.length;
+  held != null ? held : held = {
+    v: derived2.v,
+    wv: derived2.wv,
+    e: (derived2.f & ERROR_VALUE) !== 0,
+    assigned: (derived2.f & ASSIGNED) !== 0
+  };
+  for (var i = 0; holds && i < length; i++) {
+    var version = teardown_version_of(deps[i]);
+    holds = dv === null ? version <= held.wv : version === dv[i];
+  }
+  if (holds) {
+    record = held;
+  } else {
+    execute_derived(derived2);
+    record = teardown_run;
+    if (held.wv < record.wv && !held.e && !record.e && derived2.equals.call(held, record.v)) {
+      record.wv = held.wv;
+    }
+  }
+  cache2.set(derived2, record);
+  return record;
+}
+function teardown_version_of(signal) {
+  var _a5, _b2, _c2;
+  return ((_c2 = (_b2 = teardown_view(signal)) != null ? _b2 : (_a5 = batch_values) == null ? void 0 : _a5.get(signal)) != null ? _c2 : signal).wv;
+}
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/utils.js
+var DOM_BOOLEAN_ATTRIBUTES = [
+  "allowfullscreen",
+  "async",
+  "autofocus",
+  "autoplay",
+  "checked",
+  "controls",
+  "default",
+  "disabled",
+  "formnovalidate",
+  "indeterminate",
+  "inert",
+  "ismap",
+  "loop",
+  "multiple",
+  "muted",
+  "nomodule",
+  "novalidate",
+  "open",
+  "playsinline",
+  "readonly",
+  "required",
+  "reversed",
+  "seamless",
+  "selected",
+  "webkitdirectory",
+  "defer",
+  "disablepictureinpicture",
+  "disableremoteplayback"
+];
+var DOM_PROPERTIES = [
+  ...DOM_BOOLEAN_ATTRIBUTES,
+  "formNoValidate",
+  "isMap",
+  "noModule",
+  "playsInline",
+  "readOnly",
+  "value",
+  "volume",
+  "defaultValue",
+  "defaultChecked",
+  "srcObject",
+  "noValidate",
+  "allowFullscreen",
+  "disablePictureInPicture",
+  "disableRemotePlayback"
+];
+var PASSIVE_EVENTS = ["touchstart", "touchmove"];
+function is_passive_event(name) {
+  return PASSIVE_EVENTS.includes(name);
+}
+var STATE_CREATION_RUNES = (
+  /** @type {const} */
+  [
+    "$state",
+    "$state.raw",
+    "$derived",
+    "$derived.by"
+  ]
+);
+var RUNES = (
+  /** @type {const} */
+  [
+    ...STATE_CREATION_RUNES,
+    "$state.eager",
+    "$state.snapshot",
+    "$props",
+    "$props.id",
+    "$bindable",
+    "$effect",
+    "$effect.pre",
+    "$effect.tracking",
+    "$effect.root",
+    "$effect.pending",
+    "$inspect",
+    "$inspect().with",
+    "$inspect.trace",
+    "$host"
+  ]
+);
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dev/css.js
+var all_styles = /* @__PURE__ */ new Map();
+function register_style(hash2, style) {
+  var styles = all_styles.get(hash2);
+  if (!styles) {
+    styles = /* @__PURE__ */ new Set();
+    all_styles.set(hash2, styles);
+  }
+  styles.add(style);
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/events.js
+var event_symbol = /* @__PURE__ */ Symbol("events");
+var propagation_stopped_at = /* @__PURE__ */ Symbol("propagation stopped at");
+var all_registered_events = /* @__PURE__ */ new Set();
+var root_event_handles = /* @__PURE__ */ new Set();
+function delegated(event_name, element2, handler) {
+  var _a5;
+  ((_a5 = element2[event_symbol]) != null ? _a5 : element2[event_symbol] = {})[event_name] = handler;
+}
+function delegate(events) {
+  for (var i = 0; i < events.length; i++) {
+    all_registered_events.add(events[i]);
+  }
+  for (var fn of root_event_handles) {
+    fn(events);
+  }
+}
+var delegated_listeners = /* @__PURE__ */ new Map();
+function listen_to_delegated_events(target) {
+  var registered_events = /* @__PURE__ */ new Set();
+  var event_handle = (events) => {
+    for (var i = 0; i < events.length; i++) {
+      var event_name = events[i];
+      if (registered_events.has(event_name)) continue;
+      registered_events.add(event_name);
+      var passive2 = is_passive_event(event_name);
+      for (const node of [target, document]) {
+        var counts = delegated_listeners.get(node);
+        if (counts === void 0) {
+          counts = /* @__PURE__ */ new Map();
+          delegated_listeners.set(node, counts);
+        }
+        var count = counts.get(event_name);
+        if (count === void 0) {
+          node.addEventListener(event_name, handle_event_propagation, { passive: passive2 });
+          counts.set(event_name, 1);
+        } else {
+          counts.set(event_name, count + 1);
+        }
+      }
+    }
+  };
+  event_handle(array_from(all_registered_events));
+  root_event_handles.add(event_handle);
+  return () => {
+    for (var event_name of registered_events) {
+      for (const node of [target, document]) {
+        var counts = (
+          /** @type {Map<string, number>} */
+          delegated_listeners.get(node)
+        );
+        var count = (
+          /** @type {number} */
+          counts.get(event_name)
+        );
+        if (--count == 0) {
+          node.removeEventListener(event_name, handle_event_propagation);
+          counts.delete(event_name);
+          if (counts.size === 0) {
+            delegated_listeners.delete(node);
+          }
+        } else {
+          counts.set(event_name, count);
+        }
+      }
+    }
+    root_event_handles.delete(event_handle);
+  };
+}
+var last_propagated_event = null;
+var last_propagated_event_clear_scheduled = false;
+function handle_event_propagation(event2) {
+  var _a5, _b2;
+  var handler_element = this;
+  var was_stopped = event2.cancelBubble;
+  if (was_stopped && event2[propagation_stopped_at] === handler_element) return;
+  if (!was_stopped) {
+    delete event2[propagation_stopped_at];
+  }
+  var owner_document = (
+    /** @type {Node} */
+    handler_element.ownerDocument
+  );
+  var event_name = event2.type;
+  var path2 = ((_a5 = event2.composedPath) == null ? void 0 : _a5.call(event2)) || [];
+  var current_target = (
+    /** @type {null | Element} */
+    path2[0] || event2.target
+  );
+  last_propagated_event = event2;
+  if (!last_propagated_event_clear_scheduled) {
+    last_propagated_event_clear_scheduled = true;
+    setTimeout(() => {
+      last_propagated_event_clear_scheduled = false;
+      last_propagated_event = null;
+    });
+  }
+  var path_idx = 0;
+  var handled_at = last_propagated_event === event2 && event2[event_symbol];
+  if (handled_at) {
+    var at_idx = path2.indexOf(handled_at);
+    if (at_idx !== -1 && (handler_element === document || handler_element === /** @type {any} */
+    window)) {
+      event2[event_symbol] = handler_element;
+      return;
+    }
+    var handler_idx = path2.indexOf(handler_element);
+    if (handler_idx === -1) {
+      return;
+    }
+    if (at_idx <= handler_idx) {
+      path_idx = at_idx;
+    }
+  }
+  current_target = /** @type {Element} */
+  path2[path_idx] || event2.target;
+  if (current_target === handler_element) return;
+  define_property(event2, "currentTarget", {
+    configurable: true,
+    get() {
+      return current_target || owner_document;
+    }
+  });
+  var previous_reaction = active_reaction;
+  var previous_effect = active_effect;
+  set_active_reaction(null);
+  set_active_effect(null);
+  try {
+    var throw_error;
+    var other_errors = [];
+    while (current_target !== null) {
+      if (current_target === handler_element) break;
+      try {
+        var delegated2 = (_b2 = current_target[event_symbol]) == null ? void 0 : _b2[event_name];
+        if (delegated2 != null && (!/** @type {any} */
+        current_target.disabled || // DOM could've been updated already by the time this is reached, so we check this as well
+        // -> the target could not have been disabled because it emits the event in the first place
+        event2.target === current_target)) {
+          delegated2.call(current_target, event2);
+        }
+      } catch (error) {
+        if (throw_error) {
+          other_errors.push(error);
+        } else {
+          throw_error = error;
+        }
+      }
+      if (event2.cancelBubble) {
+        if (!was_stopped) {
+          event2[propagation_stopped_at] = handler_element;
+        }
+        break;
+      }
+      path_idx++;
+      current_target = path_idx < path2.length ? (
+        /** @type {Element} */
+        path2[path_idx]
+      ) : null;
+    }
+    if (throw_error) {
+      for (let error of other_errors) {
+        queueMicrotask(() => {
+          throw error;
+        });
+      }
+      throw throw_error;
+    }
+  } finally {
+    current_target = null;
+    event2[event_symbol] = handler_element;
+    delete event2.currentTarget;
+    set_active_reaction(previous_reaction);
+    set_active_effect(previous_effect);
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/reconciler.js
+var _a3;
+var policy = (
+  // We gotta write it like this because after downleveling the pure comment may end up in the wrong location
+  ((_a3 = globalThis == null ? void 0 : globalThis.window) == null ? void 0 : _a3.trustedTypes) && /* @__PURE__ */ globalThis.window.trustedTypes.createPolicy("svelte-trusted-html", {
+    /** @param {string} html */
+    createHTML: (html2) => {
+      return html2;
+    }
+  })
+);
+function create_trusted_html(html2) {
+  var _a5;
+  return (
+    /** @type {string} */
+    (_a5 = policy == null ? void 0 : policy.createHTML(html2)) != null ? _a5 : html2
+  );
+}
+function create_fragment_from_html(html2) {
+  var elem = create_element("template");
+  set_inner_html(elem, create_trusted_html(html2.replaceAll("<!>", "<!---->")));
+  return elem.content;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/template.js
+function assign_nodes(start, end) {
+  var effect2 = (
+    /** @type {Effect} */
+    active_effect
+  );
+  if (effect2.nodes === null) {
+    effect2.nodes = { start, end, a: null, t: null };
+  }
+}
+// @__NO_SIDE_EFFECTS__
+function from_html(content, flags2) {
+  var is_fragment = (flags2 & TEMPLATE_FRAGMENT) !== 0;
+  var node;
+  var has_start = !content.startsWith("<!>");
+  return () => {
+    if (hydrating) {
+      assign_nodes(hydrate_node, null);
+      return hydrate_node;
+    }
+    if (node === void 0) {
+      node = create_fragment_from_html(has_start ? content : "<!>" + content);
+      if (!is_fragment) node = /** @type {TemplateNode} */
+      get_first_child(node);
+    }
+    var clone = (
+      /** @type {TemplateNode} */
+      import_node2(node, true)
+    );
+    if (is_fragment) {
+      var start = (
+        /** @type {TemplateNode} */
+        get_first_child(clone)
+      );
+      var end = (
+        /** @type {TemplateNode} */
+        get_last_child(clone)
+      );
+      assign_nodes(start, end);
+    } else {
+      assign_nodes(clone, clone);
+    }
+    return clone;
+  };
+}
+function text(value = "") {
+  if (!hydrating) {
+    var t = create_text(value + "");
+    assign_nodes(t, t);
+    return t;
+  }
+  var node = hydrate_node;
+  if (node_type(node) !== TEXT_NODE) {
+    insert_before(node, node = create_hydration_text());
+    set_hydrate_node(node);
+  } else {
+    merge_text_nodes(
+      /** @type {Text} */
+      node
+    );
+  }
+  assign_nodes(node, node);
+  return node;
+}
+function append(anchor, dom) {
+  if (hydrating) {
+    var effect2 = (
+      /** @type {Effect & { nodes: EffectNodes }} */
+      active_effect
+    );
+    if ((effect2.f & REACTION_RAN) === 0 || effect2.nodes.end === null) {
+      effect2.nodes.end = hydrate_node;
+    }
+    hydrate_next();
+    return;
+  }
+  if (anchor === null) {
+    return;
+  }
+  insert_before(
+    anchor,
+    /** @type {Node} */
+    dom
+  );
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/blocks/boundary.js
+var flags = EFFECT_TRANSPARENT | EFFECT_PRESERVED;
+var boundaries_used = false;
+var _anchor, _hydrate_open, _props, _children, _effect, _main_effect, _pending_effect, _failed_effect, _offscreen_fragment, _pending_count_update_queued, _effects, _Boundary_instances, hydrate_resolved_content_fn, hydrate_failed_content_fn, create_reset_fn, is_destroyed_fn, hydrate_pending_content_fn, render_fn, run_fn, handle_error_fn;
+var Boundary = class {
+  /**
+   * @param {TemplateNode} node
+   * @param {BoundaryProps} props
+   * @param {((anchor: Node) => void)} children
+   * @param {((error: unknown) => unknown) | undefined} [transform_error]
+   */
+  constructor(node, props, children, transform_error) {
+    __privateAdd(this, _Boundary_instances);
+    /** @type {Boundary | null} */
+    __publicField(this, "parent");
+    __publicField(this, "is_pending", false);
+    /**
+     * API-level transformError transform function. Transforms errors before they reach the `failed` snippet.
+     * Inherited from parent boundary, or defaults to identity.
+     * @type {(error: unknown) => unknown}
+     */
+    __publicField(this, "transform_error");
+    /** @type {TemplateNode} */
+    __privateAdd(this, _anchor);
+    /** @type {TemplateNode | null} */
+    __privateAdd(this, _hydrate_open, hydrating ? hydrate_node : null);
+    /** @type {BoundaryProps} */
+    __privateAdd(this, _props);
+    /** @type {((anchor: Node) => void)} */
+    __privateAdd(this, _children);
+    /** @type {Effect} */
+    __privateAdd(this, _effect);
+    /** @type {Effect | null} */
+    __privateAdd(this, _main_effect, null);
+    /** @type {Effect | null} */
+    __privateAdd(this, _pending_effect, null);
+    /** @type {Effect | null} */
+    __privateAdd(this, _failed_effect, null);
+    /** @type {DocumentFragment | null} */
+    __privateAdd(this, _offscreen_fragment, null);
+    /**
+     * The number of pending async deriveds/expressions. Public so that `pending()` can
+     * create the `effect_pending` source with the current count
+     */
+    __publicField(this, "local_pending_count", 0);
+    __privateAdd(this, _pending_count_update_queued, false);
+    /**
+     * User effects created inside this boundary. They will run when the boundary is revealed
+     * @type {Effect[]}
+     */
+    __privateAdd(this, _effects, []);
+    /**
+     * A source containing the number of pending async deriveds/expressions.
+     * Only created if `$effect.pending()` is used inside the boundary,
+     * otherwise updating the source results in needless `Batch.ensure()`
+     * calls followed by no-op flushes. Created and cleared by `pending()` (outside the class, so
+     * that `createSubscriber` is tree-shaken when `$effect.pending()` is unused)
+     * @type {Source<number> | null}
+     */
+    __publicField(this, "effect_pending", null);
+    /**
+     * Subscribes the current reaction to `effect_pending`. Created by `pending()` on first use
+     * @type {(() => void) | null}
+     */
+    __publicField(this, "effect_pending_subscriber", null);
+    var _a5, _b2;
+    __privateSet(this, _anchor, node);
+    __privateSet(this, _props, props);
+    __privateSet(this, _children, (anchor) => {
+      var effect2 = (
+        /** @type {Effect} */
+        active_effect
+      );
+      effect2.b = this;
+      effect2.f |= BOUNDARY_EFFECT;
+      children(anchor);
+    });
+    this.parent = /** @type {Effect} */
+    active_effect.b;
+    this.transform_error = (_b2 = transform_error != null ? transform_error : (_a5 = this.parent) == null ? void 0 : _a5.transform_error) != null ? _b2 : ((e) => e);
+    __privateSet(this, _effect, block(() => {
+      if (hydrating) {
+        const comment_data = read_hydration_instruction(
+          /** @type {TemplateNode} */
+          __privateGet(this, _hydrate_open)
+        );
+        hydrate_next();
+        const server_rendered_pending = async_mode_flag && comment_data === HYDRATION_START_ELSE;
+        const server_rendered_failed = comment_data.startsWith(HYDRATION_START_FAILED);
+        if (server_rendered_failed) {
+          const serialized_error = JSON.parse(comment_data.slice(HYDRATION_START_FAILED.length));
+          __privateMethod(this, _Boundary_instances, hydrate_failed_content_fn).call(this, serialized_error);
+        } else if (server_rendered_pending) {
+          __privateMethod(this, _Boundary_instances, hydrate_pending_content_fn).call(this);
+        } else {
+          __privateMethod(this, _Boundary_instances, hydrate_resolved_content_fn).call(this);
+        }
+      } else {
+        __privateMethod(this, _Boundary_instances, render_fn).call(this);
+      }
+      if (async_mode_flag && props.pending) {
+        return () => {
+          pending_boundaries.delete(this);
+        };
+      }
+    }, flags));
+    if (hydrating) {
+      __privateSet(this, _anchor, hydrate_node);
+    }
+  }
+  /**
+   * Defer an effect inside a pending boundary until the boundary resolves
+   * @param {Effect} effect
+   */
+  defer_effect(effect2) {
+    __privateGet(this, _effects).push(effect2);
+  }
+  /**
+   * @param {Batch} batch
+   */
+  is_ready(batch) {
+    return batch.is_boundary_ready(
+      /** @type {Effect} */
+      __privateGet(this, _main_effect)
+    );
+  }
+  reveal() {
+    this.is_pending = false;
+    if (async_mode_flag) pending_boundaries.delete(this);
+    if (__privateGet(this, _pending_effect)) {
+      pause_effect(__privateGet(this, _pending_effect), () => {
+        __privateSet(this, _pending_effect, null);
+      });
+    }
+    if (__privateGet(this, _offscreen_fragment)) {
+      var previous_renderer = custom_renderers_flag ? push_renderer(__privateGet(this, _effect).r) : null;
+      try {
+        insert_before(__privateGet(this, _anchor), __privateGet(this, _offscreen_fragment));
+        __privateSet(this, _offscreen_fragment, null);
+      } finally {
+        if (custom_renderers_flag) pop_renderer(previous_renderer);
+      }
+    }
+  }
+  /**
+   * @param {Effect[]} queue
+   */
+  queue_effects(queue) {
+    for (const effect2 of __privateGet(this, _effects)) {
+      set_signal_status(effect2, DIRTY);
+      queue.push(effect2);
+    }
+    __privateGet(this, _effects).length = 0;
+  }
+  /**
+   * Update the source that powers `$effect.pending()` inside this boundary.
+   * Do not call from inside the class
+   * @param {1 | -1} d
+   */
+  update_effect_pending(d) {
+    if (!async_mode_flag) return;
+    this.local_pending_count += d;
+    if (!this.effect_pending || __privateGet(this, _pending_count_update_queued)) return;
+    __privateSet(this, _pending_count_update_queued, true);
+    queue_micro_task(() => {
+      __privateSet(this, _pending_count_update_queued, false);
+      if (this.effect_pending) {
+        internal_set(this.effect_pending, this.local_pending_count);
+      }
+    });
+  }
+  /** @param {unknown} error */
+  error(error) {
+    var _a5;
+    if (error === HYDRATION_ERROR) {
+      throw error;
+    }
+    if (!boundaries_used || !__privateGet(this, _props).onerror && !__privateGet(this, _props).failed) {
+      throw error;
+    }
+    if (async_mode_flag && ((_a5 = current_batch) == null ? void 0 : _a5.is_fork)) {
+      if (__privateGet(this, _main_effect)) current_batch.skip_effect(__privateGet(this, _main_effect));
+      if (__privateGet(this, _pending_effect)) current_batch.skip_effect(__privateGet(this, _pending_effect));
+      if (__privateGet(this, _failed_effect)) current_batch.skip_effect(__privateGet(this, _failed_effect));
+      current_batch.oncommit(() => {
+        if (!__privateMethod(this, _Boundary_instances, is_destroyed_fn).call(this)) __privateMethod(this, _Boundary_instances, handle_error_fn).call(this, error);
+      });
+    } else {
+      __privateMethod(this, _Boundary_instances, handle_error_fn).call(this, error);
+    }
+  }
+};
+_anchor = new WeakMap();
+_hydrate_open = new WeakMap();
+_props = new WeakMap();
+_children = new WeakMap();
+_effect = new WeakMap();
+_main_effect = new WeakMap();
+_pending_effect = new WeakMap();
+_failed_effect = new WeakMap();
+_offscreen_fragment = new WeakMap();
+_pending_count_update_queued = new WeakMap();
+_effects = new WeakMap();
+_Boundary_instances = new WeakSet();
+hydrate_resolved_content_fn = function() {
+  var was_hydrating = hydrating;
+  try {
+    __privateSet(this, _main_effect, branch(() => __privateGet(this, _children).call(this, __privateGet(this, _anchor))));
+  } catch (error) {
+    if (was_hydrating) set_hydrating(true);
+    this.error(error);
+  }
+};
+/**
+ * @param {unknown} error The deserialized error from the server's hydration comment
+ */
+hydrate_failed_content_fn = function(error) {
+  const failed = __privateGet(this, _props).failed;
+  const { reset: reset2, invoke_onerror } = __privateMethod(this, _Boundary_instances, create_reset_fn).call(this, error);
+  queue_micro_task(invoke_onerror);
+  if (!failed) return;
+  __privateSet(this, _failed_effect, branch(() => {
+    failed(
+      __privateGet(this, _anchor),
+      () => error,
+      () => reset2
+    );
+  }));
+};
+/**
+ * Creates the `reset` function for a failed boundary, along with a function
+ * that invokes `onerror` with it (if provided)
+ * @param {unknown} error
+ * @returns {{ reset: () => void, invoke_onerror: () => void }}
+ */
+create_reset_fn = function(error) {
+  var did_reset = false;
+  var calling_on_error = false;
+  const reset2 = () => {
+    if (__privateMethod(this, _Boundary_instances, is_destroyed_fn).call(this)) return;
+    if (did_reset) {
+      svelte_boundary_reset_noop();
+      return;
+    }
+    did_reset = true;
+    if (calling_on_error) {
+      svelte_boundary_reset_onerror();
+    }
+    if (__privateGet(this, _failed_effect) !== null) {
+      pause_effect(__privateGet(this, _failed_effect), () => {
+        __privateSet(this, _failed_effect, null);
+      });
+    }
+    __privateMethod(this, _Boundary_instances, run_fn).call(this, () => {
+      __privateMethod(this, _Boundary_instances, render_fn).call(this);
+    });
+  };
+  const invoke_onerror = () => {
+    var _a5, _b2;
+    if (__privateMethod(this, _Boundary_instances, is_destroyed_fn).call(this)) return;
+    try {
+      calling_on_error = true;
+      (_b2 = (_a5 = __privateGet(this, _props)).onerror) == null ? void 0 : _b2.call(_a5, error, reset2);
+      calling_on_error = false;
+    } catch (err) {
+      invoke_error_boundary(err, __privateGet(this, _effect) && __privateGet(this, _effect).parent);
+    }
+  };
+  return { reset: reset2, invoke_onerror };
+};
+is_destroyed_fn = function() {
+  return (__privateGet(this, _effect).f & (DESTROYED | DESTROYING)) !== 0;
+};
+hydrate_pending_content_fn = function() {
+  const pending2 = __privateGet(this, _props).pending;
+  if (!async_mode_flag || !pending2) return;
+  this.is_pending = true;
+  __privateSet(this, _pending_effect, branch(() => pending2(__privateGet(this, _anchor))));
+  queue_micro_task(() => {
+    if (__privateMethod(this, _Boundary_instances, is_destroyed_fn).call(this)) return;
+    var previous_renderer = custom_renderers_flag ? push_renderer(__privateGet(this, _effect).r) : null;
+    var fragment = __privateSet(this, _offscreen_fragment, create_fragment());
+    var anchor = create_anchor();
+    append_child(fragment, anchor);
+    try {
+      __privateSet(this, _main_effect, __privateMethod(this, _Boundary_instances, run_fn).call(this, () => branch(() => __privateGet(this, _children).call(this, anchor))));
+      var batch = Batch.ensure();
+      if (!async_mode_flag || this.is_ready(batch)) {
+        this.reveal();
+      } else {
+        pending_boundaries.add(this);
+      }
+    } catch (error) {
+      try {
+        this.error(error);
+      } catch (error2) {
+        invoke_error_boundary(error2, __privateGet(this, _effect).parent);
+      }
+    } finally {
+      if (custom_renderers_flag) pop_renderer(previous_renderer);
+    }
+  });
+};
+render_fn = function() {
+  try {
+    this.local_pending_count = 0;
+    __privateSet(this, _main_effect, branch(() => {
+      __privateGet(this, _children).call(this, __privateGet(this, _anchor));
+    }));
+    const pending2 = async_mode_flag ? __privateGet(this, _props).pending : void 0;
+    var batch = Batch.ensure();
+    if (pending2 && !this.is_ready(batch)) {
+      this.is_pending = true;
+      var fragment = __privateSet(this, _offscreen_fragment, create_fragment());
+      move_effect(__privateGet(this, _main_effect), fragment);
+      __privateSet(this, _pending_effect, branch(() => pending2(__privateGet(this, _anchor))));
+      pending_boundaries.add(this);
+    }
+  } catch (error) {
+    this.error(error);
+  }
+};
+/**
+ * @template T
+ * @param {() => T} fn
+ */
+run_fn = function(fn) {
+  var previous_effect = active_effect;
+  var previous_reaction = active_reaction;
+  var previous_ctx = component_context;
+  set_active_effect(__privateGet(this, _effect));
+  set_active_reaction(__privateGet(this, _effect));
+  set_component_context(__privateGet(this, _effect).ctx);
+  var previous_renderer = custom_renderers_flag ? push_renderer(__privateGet(this, _effect).r) : null;
+  try {
+    Batch.ensure();
+    return fn();
+  } finally {
+    set_active_effect(previous_effect);
+    set_active_reaction(previous_reaction);
+    set_component_context(previous_ctx);
+    if (custom_renderers_flag) pop_renderer(previous_renderer);
+  }
+};
+/**
+ * @param {unknown} error
+ */
+handle_error_fn = function(error) {
+  if (!boundaries_used) return;
+  if (async_mode_flag && this.is_pending) {
+    this.is_pending = false;
+    pending_boundaries.delete(this);
+  }
+  if (__privateGet(this, _main_effect)) {
+    destroy_effect(__privateGet(this, _main_effect));
+    __privateSet(this, _main_effect, null);
+  }
+  if (__privateGet(this, _pending_effect)) {
+    destroy_effect(__privateGet(this, _pending_effect));
+    __privateSet(this, _pending_effect, null);
+  }
+  if (__privateGet(this, _failed_effect)) {
+    destroy_effect(__privateGet(this, _failed_effect));
+    __privateSet(this, _failed_effect, null);
+  }
+  if (hydrating) {
+    set_hydrate_node(
+      /** @type {TemplateNode} */
+      __privateGet(this, _hydrate_open)
+    );
+    next();
+    set_hydrate_node(skip_nodes());
+  }
+  let failed = __privateGet(this, _props).failed;
+  const handle_error_result = (transformed_error) => {
+    if (__privateMethod(this, _Boundary_instances, is_destroyed_fn).call(this)) return;
+    const { reset: reset2, invoke_onerror } = __privateMethod(this, _Boundary_instances, create_reset_fn).call(this, transformed_error);
+    invoke_onerror();
+    if (failed && !__privateMethod(this, _Boundary_instances, is_destroyed_fn).call(this)) {
+      __privateSet(this, _failed_effect, __privateMethod(this, _Boundary_instances, run_fn).call(this, () => {
+        try {
+          return branch(() => {
+            var effect2 = (
+              /** @type {Effect} */
+              active_effect
+            );
+            effect2.b = this;
+            effect2.f |= BOUNDARY_EFFECT;
+            failed(
+              __privateGet(this, _anchor),
+              () => transformed_error,
+              () => reset2
+            );
+          });
+        } catch (error2) {
+          invoke_error_boundary(
+            error2,
+            /** @type {Effect} */
+            __privateGet(this, _effect).parent
+          );
+          return null;
+        }
+      }));
+    }
+  };
+  queue_micro_task(() => {
+    if (__privateMethod(this, _Boundary_instances, is_destroyed_fn).call(this)) return;
+    var result;
+    try {
+      result = this.transform_error(error);
+    } catch (e) {
+      invoke_error_boundary(e, __privateGet(this, _effect) && __privateGet(this, _effect).parent);
+      return;
+    }
+    if (result !== null && typeof result === "object" && typeof /** @type {any} */
+    result.then === "function") {
+      result.then(
+        handle_error_result,
+        /** @param {unknown} e */
+        (e) => invoke_error_boundary(e, __privateGet(this, _effect) && __privateGet(this, _effect).parent)
+      );
+    } else {
+      handle_error_result(result);
+    }
+  });
+};
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/render.js
+var should_intro = true;
+function set_text(text2, value) {
+  var _a5, _b2;
+  var str = value == null ? "" : typeof value === "object" ? `${value}` : value;
+  if (str !== /** @type {any} */
+  ((_b2 = text2[_a5 = TEXT_CACHE]) != null ? _b2 : text2[_a5] = get_node_value(text2))) {
+    text2[TEXT_CACHE] = str;
+    set_node_value(text2, `${str}`);
+  }
+}
+function mount(component2, options) {
+  return _mount(component2, options);
+}
+function hydrate(component2, options) {
+  var _a5;
+  options.intro = (_a5 = options.intro) != null ? _a5 : false;
+  const target = options.target;
+  const was_hydrating = hydrating;
+  const previous_hydrate_node = hydrate_node;
+  try {
+    var anchor = get_first_child(target);
+    while (anchor && (node_type(anchor) !== COMMENT_NODE || get_node_value(anchor) !== HYDRATION_START)) {
+      anchor = get_next_sibling(anchor);
+    }
+    if (!anchor) {
+      throw HYDRATION_ERROR;
+    }
+    set_hydrating(true);
+    set_hydrate_node(
+      /** @type {Comment} */
+      anchor
+    );
+    const instance = _mount(component2, { ...options, anchor });
+    if (async_mode_flag && current_batch !== null) {
+      current_batch.commit_writes();
+    }
+    set_hydrating(false);
+    return (
+      /**  @type {Exports} */
+      instance
+    );
+  } catch (error) {
+    if (error instanceof Error && error.message.split("\n").some((line) => line.startsWith("https://svelte.dev/e/"))) {
+      throw error;
+    }
+    if (error !== HYDRATION_ERROR) {
+      console.warn("Failed to hydrate: ", error);
+    }
+    if (options.recover === false) {
+      hydration_failed();
+    }
+    clear_text_content(target);
+    set_hydrating(false);
+    return mount(component2, options);
+  } finally {
+    set_hydrating(was_hydrating);
+    set_hydrate_node(previous_hydrate_node);
+  }
+}
+function _mount(Component, options) {
+  if (custom_renderers_flag && options.renderer) {
+    var previous_renderer = push_renderer(options.renderer);
+    try {
+      return _mount_inner(Component, options);
+    } finally {
+      pop_renderer(previous_renderer);
+    }
+  }
+  return _mount_inner(Component, options);
+}
+function _mount_inner(Component, { target, anchor, props = {}, events, context, intro = true, transformError, renderer }) {
+  var component2 = void 0;
+  var unmount2 = component_root(() => {
+    var anchor_node = anchor != null ? anchor : (
+      /** @type {Text} */
+      append_child(
+        /** @type {Node} */
+        target,
+        create_anchor()
+      )
+    );
+    new Boundary(
+      /** @type {TemplateNode} */
+      anchor_node,
+      {
+        pending: () => {
+        }
+      },
+      (anchor_node2) => {
+        push({});
+        var ctx = (
+          /** @type {ComponentContext} */
+          component_context
+        );
+        if (context) ctx.c = context;
+        if (events) {
+          props.$$events = events;
+        }
+        if (hydrating) {
+          assign_nodes(
+            /** @type {TemplateNode} */
+            anchor_node2,
+            null
+          );
+        }
+        should_intro = intro;
+        component2 = Component(anchor_node2, props) || mark_as_component();
+        should_intro = true;
+        if (hydrating) {
+          active_effect.nodes.end = hydrate_node;
+          if (hydrate_node === null || node_type(hydrate_node) !== COMMENT_NODE || get_node_value(hydrate_node) !== HYDRATION_END) {
+            hydration_mismatch();
+            throw HYDRATION_ERROR;
+          }
+        }
+        pop();
+      },
+      transformError
+    );
+    var stop_listening = renderer ? null : listen_to_delegated_events(
+      /** @type {EventTarget} */
+      target
+    );
+    return () => {
+      stop_listening == null ? void 0 : stop_listening();
+      if (anchor_node !== anchor) {
+        var parent = get_parent_node(
+          /** @type {Node} */
+          anchor_node
+        );
+        if (parent) remove_child(
+          parent,
+          /** @type {ChildNode} */
+          anchor_node
+        );
+      }
+    };
+  });
+  mounted_components.set(component2, unmount2);
+  return component2;
+}
+var mounted_components = /* @__PURE__ */ new WeakMap();
+function unmount(component2, options) {
+  const fn = mounted_components.get(component2);
+  if (fn) {
+    mounted_components.delete(component2);
+    return fn(options);
+  }
+  if (false_default) {
+    lifecycle_double_unmount();
+  }
+  return Promise.resolve();
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/blocks/branches.js
+var _batches, _onscreen, _offscreen, _outroing, _transition, _renderer, _commit, _discard;
+var BranchManager = class {
+  /**
+   * @param {TemplateNode} anchor
+   * @param {boolean} transition
+   */
+  constructor(anchor, transition2 = true) {
+    /** @type {TemplateNode} */
+    __publicField(this, "anchor");
+    /** @type {Map<Batch, Key>} */
+    __privateAdd(this, _batches, /* @__PURE__ */ new Map());
+    /**
+     * Map of keys to effects that are currently rendered in the DOM.
+     * These effects are visible and actively part of the document tree.
+     * Example:
+     * ```
+     * {#if condition}
+     * 	foo
+     * {:else}
+     * 	bar
+     * {/if}
+     * ```
+     * Can result in the entries `true->Effect` and `false->Effect`
+     * @type {Map<Key, Effect>}
+     */
+    __privateAdd(this, _onscreen, /* @__PURE__ */ new Map());
+    /**
+     * Similar to #onscreen with respect to the keys, but contains branches that are not yet
+     * in the DOM, because their insertion is deferred.
+     * @type {Map<Key, Branch>}
+     */
+    __privateAdd(this, _offscreen, /* @__PURE__ */ new Map());
+    /**
+     * Keys of effects that are currently outroing
+     * @type {Set<Key>}
+     */
+    __privateAdd(this, _outroing, /* @__PURE__ */ new Set());
+    /**
+     * Whether to pause (i.e. outro) on change, or destroy immediately.
+     * This is necessary for `<svelte:element>`
+     */
+    __privateAdd(this, _transition, true);
+    /**
+     * The renderer that was active when this BranchManager was created.
+     * Needed so that #commit can push the correct renderer when doing DOM operations
+     * outside of an effect context (e.g. as a batch commit callback).
+     * @type {Renderer | null}
+     */
+    __privateAdd(this, _renderer, null);
+    /**
+     * @param {Batch} batch
+     */
+    __privateAdd(this, _commit, (batch) => {
+      if (!__privateGet(this, _batches).has(batch)) return;
+      var previous_renderer = custom_renderers_flag ? push_renderer(__privateGet(this, _renderer)) : null;
+      try {
+        var key2 = (
+          /** @type {Key} */
+          __privateGet(this, _batches).get(batch)
+        );
+        var onscreen = __privateGet(this, _onscreen).get(key2);
+        if (onscreen) {
+          resume_effect(onscreen);
+          __privateGet(this, _outroing).delete(key2);
+        } else {
+          var offscreen = __privateGet(this, _offscreen).get(key2);
+          if (offscreen) {
+            resume_effect(offscreen.effect);
+            __privateGet(this, _onscreen).set(key2, offscreen.effect);
+            __privateGet(this, _offscreen).delete(key2);
+            if (false_default) {
+              get_last_child(offscreen.fragment)[HMR_ANCHOR] = this.anchor;
+            }
+            remove_node(
+              /** @type {ChildNode} */
+              get_last_child(offscreen.fragment)
+            );
+            insert_before(this.anchor, offscreen.fragment);
+            onscreen = offscreen.effect;
+            onscreen.f &= ~EFFECT_OFFSCREEN;
+          }
+        }
+        __privateGet(this, _discard).call(this, batch);
+        for (const [k, effect2] of __privateGet(this, _onscreen)) {
+          if (k === key2 || __privateGet(this, _outroing).has(k)) continue;
+          const on_destroy = () => {
+            const keys = Array.from(__privateGet(this, _batches).values());
+            if (keys.includes(k)) {
+              var fragment = create_fragment();
+              move_effect(effect2, fragment);
+              append_child(fragment, create_anchor());
+              __privateGet(this, _offscreen).set(k, { effect: effect2, fragment });
+            } else {
+              destroy_effect(effect2);
+            }
+            __privateGet(this, _outroing).delete(k);
+            __privateGet(this, _onscreen).delete(k);
+          };
+          if (__privateGet(this, _transition) || !onscreen) {
+            __privateGet(this, _outroing).add(k);
+            pause_effect(effect2, on_destroy, false);
+          } else {
+            on_destroy();
+          }
+        }
+      } finally {
+        if (custom_renderers_flag) pop_renderer(previous_renderer);
+      }
+    });
+    /**
+     * @param {Batch} batch
+     */
+    __privateAdd(this, _discard, (batch) => {
+      for (const b of __privateGet(this, _batches).keys()) {
+        if (b === batch || !b.linked) __privateGet(this, _batches).delete(b);
+      }
+      const keys = Array.from(__privateGet(this, _batches).values());
+      for (const [k, branch2] of __privateGet(this, _offscreen)) {
+        if (!keys.includes(k)) {
+          destroy_effect(branch2.effect);
+          __privateGet(this, _offscreen).delete(k);
+        }
+      }
+    });
+    this.anchor = anchor;
+    __privateSet(this, _transition, transition2);
+    __privateSet(this, _renderer, current_renderer);
+  }
+  /**
+   *
+   * @param {any} key
+   * @param {null | ((target: TemplateNode) => void)} fn
+   */
+  ensure(key2, fn) {
+    var batch = (
+      /** @type {Batch} */
+      current_batch
+    );
+    var defer = should_defer_append();
+    if (fn && !__privateGet(this, _onscreen).has(key2) && !__privateGet(this, _offscreen).has(key2)) {
+      if (defer) {
+        var fragment = create_fragment();
+        var target = create_anchor();
+        append_child(fragment, target);
+        var effect2 = branch(() => fn(target));
+        effect2.f |= EFFECT_OFFSCREEN;
+        batch.unskip_new_effect(effect2);
+        __privateGet(this, _offscreen).set(key2, { effect: effect2, fragment });
+      } else {
+        __privateGet(this, _onscreen).set(
+          key2,
+          branch(() => fn(this.anchor))
+        );
+      }
+    }
+    __privateGet(this, _batches).set(batch, key2);
+    if (defer) {
+      for (const [k, effect3] of __privateGet(this, _onscreen)) {
+        if (k === key2) {
+          batch.unskip_effect(effect3);
+        } else {
+          batch.skip_effect(effect3);
+        }
+      }
+      for (const [k, branch2] of __privateGet(this, _offscreen)) {
+        if (k === key2) {
+          batch.unskip_effect(branch2.effect);
+        } else {
+          batch.skip_effect(branch2.effect);
+        }
+      }
+      batch.oncommit(__privateGet(this, _commit));
+      batch.ondiscard(__privateGet(this, _discard));
+    } else {
+      if (hydrating) {
+        this.anchor = hydrate_node;
+      }
+      __privateGet(this, _commit).call(this, batch);
+    }
+  }
+};
+_batches = new WeakMap();
+_onscreen = new WeakMap();
+_offscreen = new WeakMap();
+_outroing = new WeakMap();
+_transition = new WeakMap();
+_renderer = new WeakMap();
+_commit = new WeakMap();
+_discard = new WeakMap();
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/blocks/if.js
+function if_block(node, fn, elseif = false) {
+  var marker;
+  if (hydrating) {
+    marker = hydrate_node;
+    hydrate_next();
+  }
+  var branches = new BranchManager(node);
+  var flags2 = elseif ? EFFECT_TRANSPARENT : 0;
+  function update_branch(key2, fn2) {
+    if (hydrating) {
+      var data = read_hydration_instruction(
+        /** @type {TemplateNode} */
+        marker
+      );
+      if (key2 !== parseInt(data.substring(1))) {
+        var anchor = skip_nodes();
+        set_hydrate_node(anchor);
+        branches.anchor = anchor;
+        set_hydrating(false);
+        branches.ensure(key2, fn2);
+        set_hydrating(true);
+        return;
+      }
+    }
+    branches.ensure(key2, fn2);
+  }
+  block(() => {
+    var has_branch = false;
+    fn((fn2, key2 = 0) => {
+      has_branch = true;
+      update_branch(key2, fn2);
+    });
+    if (!has_branch) {
+      update_branch(-1, null);
+    }
+  }, flags2);
+}
+
+// node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
+function r(e) {
+  var t, f, n = "";
+  if ("string" == typeof e || "number" == typeof e) n += e;
+  else if ("object" == typeof e) if (Array.isArray(e)) {
+    var o = e.length;
+    for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+  } else for (f in e) e[f] && (n && (n += " "), n += f);
+  return n;
+}
+function clsx() {
+  for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+  return n;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/shared/attributes.js
+function clsx2(value) {
+  if (typeof value === "object") {
+    return clsx(value);
+  } else {
+    return value != null ? value : "";
+  }
+}
+var whitespace = [..." 	\n\r\f\xA0\v\uFEFF"];
+function to_class(value, hash2, directives) {
+  var classname = value == null ? "" : "" + value;
+  if (hash2) {
+    classname = classname ? classname + " " + hash2 : hash2;
+  }
+  if (directives) {
+    for (var key2 of Object.keys(directives)) {
+      if (directives[key2]) {
+        classname = classname ? classname + " " + key2 : key2;
+      } else if (classname.length) {
+        var len = key2.length;
+        var a = 0;
+        while ((a = classname.indexOf(key2, a)) >= 0) {
+          var b = a + len;
+          if ((a === 0 || whitespace.includes(classname[a - 1])) && (b === classname.length || whitespace.includes(classname[b]))) {
+            classname = (a === 0 ? "" : classname.substring(0, a)) + classname.substring(b + 1);
+          } else {
+            a = b;
+          }
+        }
+      }
+    }
+  }
+  return classname === "" ? null : classname;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/blocks/each.js
+function index(_, i) {
+  return i;
+}
+function pause_effects(state2, to_destroy, controlled_anchor) {
+  var _a5;
+  var done = [];
+  var length = to_destroy.length;
+  var group;
+  for (var i = 0; i < length; i++) {
+    let effect2 = to_destroy[i];
+    pause_effect(
+      effect2,
+      () => {
+        if (group) {
+          group.pending.delete(effect2);
+          group.done.add(effect2);
+          if (group.pending.size === 0) {
+            var groups = (
+              /** @type {Set<EachOutroGroup>} */
+              state2.outrogroups
+            );
+            destroy_effects(state2, array_from(group.done));
+            groups.delete(group);
+            if (groups.size === 0) {
+              state2.outrogroups = null;
+            }
+          }
+        } else {
+          done.push(effect2);
+        }
+      },
+      false
+    );
+  }
+  if (done.length === length) {
+    var fast_path = controlled_anchor !== null && state2.pending.size === 0;
+    if (fast_path) {
+      var anchor = (
+        /** @type {Element} */
+        controlled_anchor
+      );
+      var parent_node = (
+        /** @type {Element} */
+        get_parent_node(anchor)
+      );
+      clear_text_content(parent_node);
+      append_child(parent_node, anchor);
+      state2.items.clear();
+    }
+    destroy_effects(state2, to_destroy, !fast_path);
+  } else {
+    group = {
+      pending: new Set(to_destroy),
+      done: new Set(done)
+    };
+    for (const effect2 of done) {
+      group.pending.delete(effect2);
+    }
+    ((_a5 = state2.outrogroups) != null ? _a5 : state2.outrogroups = /* @__PURE__ */ new Set()).add(group);
+  }
+}
+function selected_effects(state2) {
+  var selected = /* @__PURE__ */ new Set();
+  for (const keys of state2.pending.values()) {
+    for (const key2 of keys) {
+      selected.add(
+        /** @type {EachItem} */
+        state2.items.get(key2).e
+      );
+    }
+  }
+  return selected;
+}
+function destroy_effects(state2, to_destroy, remove_dom = true) {
+  var preserved_effects = state2.pending.size > 0 ? selected_effects(state2) : void 0;
+  for (var i = 0; i < to_destroy.length; i++) {
+    var e = to_destroy[i];
+    if (preserved_effects == null ? void 0 : preserved_effects.has(e)) {
+      e.f |= EFFECT_OFFSCREEN;
+      const fragment = create_fragment();
+      move_effect(e, fragment);
+      if (e !== state2.effect.last) {
+        link(state2, e.prev, e.next);
+        link(state2, state2.effect.last, e);
+        link(state2, e, null);
+      }
+    } else {
+      destroy_effect(to_destroy[i], remove_dom);
+    }
+  }
+}
+function is_outroing(state2, effect2) {
+  if (state2.outrogroups !== null) {
+    for (const group of state2.outrogroups) {
+      if (group.pending.has(effect2) || group.done.has(effect2)) return true;
+    }
+  }
+  return false;
+}
+var offscreen_anchors = /* @__PURE__ */ new WeakMap();
+var dom_weak_key = {};
+function get_offscreen_anchor() {
+  var _a5, _b2;
+  var cached = offscreen_anchors.get((_a5 = current_renderer) != null ? _a5 : dom_weak_key);
+  if (cached) return cached;
+  var offscreen_anchor = create_anchor();
+  if (current_renderer) {
+    var fragment = create_fragment();
+    append_child(fragment, offscreen_anchor);
+  }
+  offscreen_anchors.set((_b2 = current_renderer) != null ? _b2 : dom_weak_key, offscreen_anchor);
+  return offscreen_anchor;
+}
+function each(node, flags2, get_collection, get_key, render_fn2, fallback_fn = null) {
+  var anchor = node;
+  var items = /* @__PURE__ */ new Map();
+  var is_controlled = (flags2 & EACH_IS_CONTROLLED) !== 0;
+  var renderer = current_renderer;
+  if (is_controlled) {
+    var parent_node = (
+      /** @type {Element} */
+      node
+    );
+    anchor = hydrating ? set_hydrate_node(get_first_child(parent_node)) : (
+      /** @type {Text} */
+      append_child(parent_node, create_anchor())
+    );
+  }
+  if (hydrating) {
+    hydrate_next();
+  }
+  var fallback2 = null;
+  var each_array = derived_safe_equal(() => {
+    var collection = get_collection();
+    return (
+      /** @type {V[]} */
+      is_array(collection) ? collection : collection == null ? [] : array_from(collection)
+    );
+  });
+  if (false_default) {
+    tag(each_array, "{#each ...}");
+  }
+  var pending2 = /* @__PURE__ */ new Map();
+  var first_run = true;
+  function commit(batch) {
+    if ((state2.effect.f & DESTROYED) !== 0) {
+      return;
+    }
+    var previous_renderer = custom_renderers_flag ? push_renderer(renderer) : null;
+    try {
+      state2.pending.delete(batch);
+      var array = get(each_array);
+      state2.fallback = fallback2;
+      reconcile(state2, array, anchor, flags2, get_key);
+      if (fallback2 !== null) {
+        if (array.length === 0) {
+          if ((fallback2.f & EFFECT_OFFSCREEN) === 0) {
+            resume_effect(fallback2);
+          } else {
+            fallback2.f ^= EFFECT_OFFSCREEN;
+            move(fallback2, null, anchor);
+          }
+        } else {
+          pause_effect(fallback2, () => {
+            fallback2 = null;
+          });
+        }
+      }
+    } finally {
+      if (custom_renderers_flag) pop_renderer(previous_renderer);
+    }
+    destroy_unselected();
+  }
+  function discard(batch) {
+    state2.pending.delete(batch);
+    if ((state2.effect.f & DESTROYED) === 0) {
+      destroy_unselected();
+    }
+  }
+  function destroy_unselected() {
+    var selected;
+    var effect3 = state2.effect.last;
+    while (effect3 !== null) {
+      var prev = effect3.prev;
+      if ((effect3.f & BRANCH_EFFECT) !== 0 && effect3 !== fallback2) {
+        if ((effect3.f & EFFECT_OFFSCREEN) === 0) break;
+        selected != null ? selected : selected = selected_effects(state2);
+        if (!selected.has(effect3) && !is_outroing(state2, effect3)) {
+          destroy_effect(effect3);
+        }
+      }
+      effect3 = prev;
+    }
+  }
+  var effect2 = block(() => {
+    var array = (
+      /** @type {V[]} */
+      get(each_array)
+    );
+    var length = array.length;
+    let mismatch = false;
+    if (hydrating) {
+      var is_else = read_hydration_instruction(anchor) === HYDRATION_START_ELSE;
+      if (is_else !== (length === 0)) {
+        anchor = skip_nodes();
+        set_hydrate_node(anchor);
+        set_hydrating(false);
+        mismatch = true;
+      }
+    }
+    var keys = /* @__PURE__ */ new Set();
+    var batch = (
+      /** @type {Batch} */
+      current_batch
+    );
+    var defer = should_defer_append();
+    for (var index2 = 0; index2 < length; index2 += 1) {
+      if (hydrating && node_type(hydrate_node) === COMMENT_NODE && get_node_value(hydrate_node) === HYDRATION_END) {
+        anchor = /** @type {Comment} */
+        hydrate_node;
+        mismatch = true;
+        set_hydrating(false);
+      }
+      var value = array[index2];
+      var key2 = get_key(value, index2);
+      if (false_default) {
+        var key_again = get_key(value, index2);
+        if (key2 !== key_again) {
+          each_key_volatile(String(index2), String(key2), String(key_again));
+        }
+      }
+      var item = first_run ? null : items.get(key2);
+      if (item) {
+        if (item.v) internal_set(item.v, value);
+        if (item.i) internal_set(item.i, index2);
+        if (defer) {
+          batch.unskip_effect(item.e);
+        }
+      } else {
+        item = create_item(
+          items,
+          first_run ? anchor : get_offscreen_anchor(),
+          value,
+          key2,
+          index2,
+          render_fn2,
+          flags2,
+          get_collection
+        );
+        if (!first_run) {
+          item.e.f |= EFFECT_OFFSCREEN;
+          if (defer) batch.unskip_new_effect(item.e);
+        }
+        items.set(key2, item);
+      }
+      keys.add(key2);
+    }
+    if (length === 0 && fallback_fn && !fallback2) {
+      if (first_run) {
+        fallback2 = branch(() => fallback_fn(anchor));
+      } else {
+        fallback2 = branch(() => fallback_fn(get_offscreen_anchor()));
+        fallback2.f |= EFFECT_OFFSCREEN;
+        if (defer) batch.unskip_new_effect(fallback2);
+      }
+    }
+    if (defer && fallback2 !== null) {
+      if (length === 0) {
+        batch.unskip_effect(fallback2);
+      } else {
+        batch.skip_effect(fallback2);
+      }
+    }
+    if (length > keys.size) {
+      if (false_default) {
+        validate_each_keys(array, get_key);
+      } else {
+        each_key_duplicate("", "", "");
+      }
+    }
+    if (hydrating && length > 0) {
+      set_hydrate_node(skip_nodes());
+    }
+    if (!first_run) {
+      pending2.set(batch, keys);
+      if (defer) {
+        for (const [key3, item2] of items) {
+          if (!keys.has(key3)) {
+            batch.skip_effect(item2.e);
+          }
+        }
+        batch.oncommit(commit);
+        batch.ondiscard(discard);
+      } else {
+        commit(batch);
+      }
+    }
+    if (mismatch) {
+      set_hydrating(true);
+    }
+    get(each_array);
+  });
+  var state2 = { effect: effect2, flags: flags2, items, pending: pending2, outrogroups: null, fallback: fallback2 };
+  first_run = false;
+  if (hydrating) {
+    anchor = hydrate_node;
+  }
+}
+function skip_to_branch(effect2) {
+  while (effect2 !== null && (effect2.f & BRANCH_EFFECT) === 0) {
+    effect2 = effect2.next;
+  }
+  return effect2;
+}
+function reconcile(state2, array, anchor, flags2, get_key) {
+  var _a5, _b2, _c2, _d, _e, _f, _g, _h, _i, _j;
+  var is_animated = (flags2 & EACH_IS_ANIMATED) !== 0;
+  var length = array.length;
+  var items = state2.items;
+  var current = skip_to_branch(state2.effect.first);
+  var seen2;
+  var prev = null;
+  var to_animate;
+  var matched = [];
+  var stashed = [];
+  var value;
+  var key2;
+  var effect2;
+  var i;
+  if (is_animated) {
+    for (i = 0; i < length; i += 1) {
+      value = array[i];
+      key2 = get_key(value, i);
+      effect2 = /** @type {EachItem} */
+      items.get(key2).e;
+      if ((effect2.f & EFFECT_OFFSCREEN) === 0) {
+        (_b2 = (_a5 = effect2.nodes) == null ? void 0 : _a5.a) == null ? void 0 : _b2.measure();
+        (to_animate != null ? to_animate : to_animate = /* @__PURE__ */ new Set()).add(effect2);
+      }
+    }
+  }
+  for (i = 0; i < length; i += 1) {
+    value = array[i];
+    key2 = get_key(value, i);
+    effect2 = /** @type {EachItem} */
+    items.get(key2).e;
+    if (state2.outrogroups !== null) {
+      for (const group of state2.outrogroups) {
+        group.pending.delete(effect2);
+        group.done.delete(effect2);
+      }
+    }
+    if ((effect2.f & INERT) !== 0) {
+      resume_effect(effect2);
+      if (is_animated) {
+        (_d = (_c2 = effect2.nodes) == null ? void 0 : _c2.a) == null ? void 0 : _d.unfix();
+        (to_animate != null ? to_animate : to_animate = /* @__PURE__ */ new Set()).delete(effect2);
+      }
+    }
+    if ((effect2.f & EFFECT_OFFSCREEN) !== 0) {
+      effect2.f ^= EFFECT_OFFSCREEN;
+      if (effect2 === current) {
+        move(effect2, null, anchor);
+      } else {
+        var next2 = prev ? prev.next : current;
+        if (effect2 === state2.effect.last) {
+          state2.effect.last = effect2.prev;
+        }
+        if (effect2.prev) effect2.prev.next = effect2.next;
+        if (effect2.next) effect2.next.prev = effect2.prev;
+        link(state2, prev, effect2);
+        link(state2, effect2, next2);
+        move(effect2, next2, anchor);
+        prev = effect2;
+        matched = [];
+        stashed = [];
+        current = skip_to_branch(prev.next);
+        continue;
+      }
+    }
+    if (effect2 !== current) {
+      if (seen2 !== void 0 && seen2.has(effect2)) {
+        if (matched.length < stashed.length) {
+          var start = stashed[0];
+          var j;
+          prev = start.prev;
+          var a = matched[0];
+          var b = matched[matched.length - 1];
+          for (j = 0; j < matched.length; j += 1) {
+            move(matched[j], start, anchor);
+          }
+          for (j = 0; j < stashed.length; j += 1) {
+            seen2.delete(stashed[j]);
+          }
+          link(state2, a.prev, b.next);
+          link(state2, prev, a);
+          link(state2, b, start);
+          current = start;
+          prev = b;
+          i -= 1;
+          matched = [];
+          stashed = [];
+        } else {
+          seen2.delete(effect2);
+          move(effect2, current, anchor);
+          link(state2, effect2.prev, effect2.next);
+          link(state2, effect2, prev === null ? state2.effect.first : prev.next);
+          link(state2, prev, effect2);
+          prev = effect2;
+        }
+        continue;
+      }
+      matched = [];
+      stashed = [];
+      while (current !== null && current !== effect2) {
+        (seen2 != null ? seen2 : seen2 = /* @__PURE__ */ new Set()).add(current);
+        stashed.push(current);
+        current = skip_to_branch(current.next);
+      }
+      if (current === null) {
+        continue;
+      }
+    }
+    if ((effect2.f & EFFECT_OFFSCREEN) === 0) {
+      matched.push(effect2);
+    }
+    prev = effect2;
+    current = skip_to_branch(effect2.next);
+  }
+  if (state2.outrogroups !== null) {
+    for (const group of state2.outrogroups) {
+      if (group.pending.size === 0) {
+        destroy_effects(state2, array_from(group.done));
+        (_e = state2.outrogroups) == null ? void 0 : _e.delete(group);
+      }
+    }
+    if (state2.outrogroups.size === 0) {
+      state2.outrogroups = null;
+    }
+  }
+  if (current !== null || seen2 !== void 0) {
+    var to_destroy = [];
+    if (seen2 !== void 0) {
+      for (effect2 of seen2) {
+        if ((effect2.f & INERT) === 0) {
+          to_destroy.push(effect2);
+        }
+      }
+    }
+    while (current !== null) {
+      if ((current.f & INERT) === 0 && current !== state2.fallback) {
+        to_destroy.push(current);
+      }
+      current = skip_to_branch(current.next);
+    }
+    var destroy_length = to_destroy.length;
+    if (destroy_length > 0) {
+      var controlled_anchor = (flags2 & EACH_IS_CONTROLLED) !== 0 && length === 0 ? anchor : null;
+      if (is_animated) {
+        for (i = 0; i < destroy_length; i += 1) {
+          var am = (_f = to_destroy[i].nodes) == null ? void 0 : _f.a;
+          am == null ? void 0 : am.measure();
+          am == null ? void 0 : am.capture_size();
+        }
+        for (i = 0; i < destroy_length; i += 1) (_h = (_g = to_destroy[i].nodes) == null ? void 0 : _g.a) == null ? void 0 : _h.set_position();
+        for (i = 0; i < destroy_length; i += 1) (_j = (_i = to_destroy[i].nodes) == null ? void 0 : _i.a) == null ? void 0 : _j.set_transform();
+      }
+      pause_effects(state2, to_destroy, controlled_anchor);
+    }
+  }
+  if (is_animated) {
+    queue_micro_task(() => {
+      var _a6, _b3;
+      if (to_animate === void 0) return;
+      for (effect2 of to_animate) {
+        (_b3 = (_a6 = effect2.nodes) == null ? void 0 : _a6.a) == null ? void 0 : _b3.apply();
+      }
+    });
+  }
+}
+function create_item(items, anchor, value, key2, index2, render_fn2, flags2, get_collection) {
+  var v = (flags2 & EACH_ITEM_REACTIVE) !== 0 ? (flags2 & EACH_ITEM_IMMUTABLE) === 0 ? mutable_source(value, false, false) : source(value) : null;
+  var i = (flags2 & EACH_INDEX_REACTIVE) !== 0 ? source(index2) : null;
+  if (false_default && v) {
+    v.trace = () => {
+      var _a5;
+      get_collection()[(_a5 = i == null ? void 0 : i.v) != null ? _a5 : index2];
+    };
+  }
+  return {
+    v,
+    i,
+    e: branch(() => {
+      render_fn2(anchor, v != null ? v : value, i != null ? i : index2, get_collection);
+      return () => {
+        items.delete(key2);
+      };
+    })
+  };
+}
+function move(effect2, next2, anchor) {
+  if (!effect2.nodes) return;
+  var node = effect2.nodes.start;
+  var end = effect2.nodes.end;
+  var dest = next2 && (next2.f & EFFECT_OFFSCREEN) === 0 ? (
+    /** @type {EffectNodes} */
+    next2.nodes.start
+  ) : anchor;
+  while (node !== null) {
+    var next_node = (
+      /** @type {TemplateNode} */
+      get_next_sibling(node)
+    );
+    insert_before(dest, node);
+    if (node === end) {
+      return;
+    }
+    node = next_node;
+  }
+}
+function link(state2, prev, next2) {
+  if (prev === null) {
+    state2.effect.first = next2;
+  } else {
+    prev.next = next2;
+  }
+  if (next2 === null) {
+    state2.effect.last = prev;
+  } else {
+    next2.prev = prev;
+  }
+}
+function validate_each_keys(array, key_fn) {
+  const keys = /* @__PURE__ */ new Map();
+  const length = array.length;
+  for (let i = 0; i < length; i++) {
+    const key2 = key_fn(array[i], i);
+    if (keys.has(key2)) {
+      const a = String(keys.get(key2));
+      const b = String(i);
+      let k = String(key2);
+      if (k.startsWith("[object ")) k = null;
+      each_key_duplicate(a, b, k);
+    }
+    keys.set(key2, i);
+  }
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/shared/validate.js
+function validate_snippet(snippet2, optional = false) {
+  if (snippet2 == null) {
+    if (!optional) {
+      invalid_snippet_nullish();
+    }
+  } else if (typeof snippet2 !== "function" || snippet2 === Function.prototype.call || snippet2 === Function.prototype.apply || snippet2 === Function.prototype.bind) {
+    invalid_snippet();
+  }
+  return snippet2;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/blocks/snippet.js
+function snippet(node, get_snippet, ...args) {
+  var branches = new BranchManager(node);
+  block(() => {
+    var _a5;
+    const snippet2 = (_a5 = get_snippet()) != null ? _a5 : null;
+    if (false_default) {
+      validate_snippet(snippet2);
+    }
+    branches.ensure(snippet2, snippet2 && ((anchor) => snippet2(anchor, ...args)));
+  }, EFFECT_TRANSPARENT);
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/css.js
+function append_styles(anchor, css) {
+  effect(() => {
+    var _a5, _b2, _c2, _d, _e;
+    anchor = (_d = (_c2 = (_b2 = (_a5 = active_effect) == null ? void 0 : _a5.parent) == null ? void 0 : _b2.nodes) == null ? void 0 : _c2.start) != null ? _d : anchor;
+    var root4 = anchor.getRootNode();
+    var target = (
+      /** @type {ShadowRoot} */
+      root4.host ? (
+        /** @type {ShadowRoot} */
+        root4
+      ) : (
+        /** @type {Document} */
+        (_e = root4.head) != null ? _e : (
+          /** @type {Document} */
+          root4.ownerDocument.head
+        )
+      )
+    );
+    if (!/** @type {Element} */
+    target.querySelector("#" + css.hash)) {
+      const style = create_element("style");
+      style.id = css.hash;
+      set_text_content(style, css.code);
+      append_child(target, style);
+      if (false_default) {
+        register_style(css.hash, style);
+      }
+    }
+  });
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/attachments.js
+function attach(node, get_fn) {
+  var fn = void 0;
+  var e;
+  managed(() => {
+    if (fn !== (fn = get_fn())) {
+      if (e) {
+        destroy_effect(e);
+        e = null;
+      }
+      if (fn) {
+        e = branch(() => {
+          effect(() => (
+            /** @type {(node: Element) => void} */
+            fn(node)
+          ));
+        });
+      }
+    }
+  });
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/class.js
+function set_class(dom, is_html, value, hash2, prev_classes, next_classes) {
+  var prev = (
+    /** @type {any} */
+    dom[CLASS_CACHE]
+  );
+  if (hydrating || prev !== value || prev === void 0 || // for edge case of `class={undefined}`
+  // custom renderers only deal in attributes, so rather than toggling individual classes
+  // (which would mean editing the `class` attribute), always set the whole thing
+  custom_renderers_flag && current_renderer !== null) {
+    var next_class_name = to_class(value, hash2, next_classes);
+    if (!hydrating || next_class_name !== get_attribute(dom, "class")) {
+      if (next_class_name == null) {
+        remove_attribute(dom, "class");
+      } else if (is_html) {
+        dom.className = next_class_name;
+      } else {
+        set_attribute(dom, "class", next_class_name);
+      }
+    }
+    dom[CLASS_CACHE] = value;
+  } else if (next_classes && prev_classes !== next_classes) {
+    for (var key2 in next_classes) {
+      var is_present = !!next_classes[key2];
+      if (prev_classes == null || is_present !== !!prev_classes[key2]) {
+        class_list_toggle(
+          /** @type {HTMLElement} */
+          dom,
+          key2,
+          is_present
+        );
+      }
+    }
+  }
+  return next_classes;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/bindings/select.js
+function set_selected(option, selected) {
+  if (current_renderer) {
+    set_renderer_property(current_renderer, option, "selected", selected);
+    return;
+  }
+  if (selected) {
+    if (!has_attribute(option, "selected")) {
+      set_attribute(option, "selected", "");
+    }
+  } else {
+    remove_attribute(option, "selected");
+  }
+}
+function apply_default_select_value(select2, preserve) {
+  var value = select2.__defaultValue;
+  var multiple = select2.multiple;
+  var values = multiple ? value != null ? value : [] : null;
+  if (multiple && !is_array(values)) return;
+  var index2 = select2.selectedIndex;
+  var selected = preserve && multiple ? new Set(select2.selectedOptions) : null;
+  for (var option of select2.options) {
+    var option_value = get_option_value(option);
+    set_selected(
+      option,
+      multiple ? (
+        /** @type {any[]} */
+        values.includes(option_value)
+      ) : is(option_value, value)
+    );
+  }
+  if (!preserve) return;
+  if (selected !== null) {
+    for (option of select2.options) {
+      var was_selected = selected.has(option);
+      if (option.selected !== was_selected) option.selected = was_selected;
+    }
+  } else if (select2.selectedIndex !== index2) {
+    select2.selectedIndex = index2;
+  }
+}
+function select_option(select2, value, mounting = false) {
+  if (select2.multiple) {
+    if (value == void 0) {
+      return;
+    }
+    if (!is_array(value)) {
+      return select_multiple_invalid_value();
+    }
+    for (var option of select2.options) {
+      option.selected = value.includes(get_option_value(option));
+    }
+    return;
+  }
+  for (option of select2.options) {
+    var option_value = get_option_value(option);
+    if (is(option_value, value)) {
       option.selected = true;
       return;
     }
@@ -8942,348 +16321,650 @@ function select_option(select2, value, mounting) {
     select2.selectedIndex = -1;
   }
 }
-function select_value(select2) {
-  const selected_option = select2.querySelector(":checked");
-  return selected_option && selected_option.__value;
+function init_select(select2) {
+  var observer = new MutationObserver((entries) => {
+    if (entries.every(is_selectedcontent_mutation)) return;
+    if ("__defaultValue" in select2) {
+      apply_default_select_value(select2, false);
+    }
+    if ("__value" in select2) {
+      select_option(select2, select2.__value);
+    }
+  });
+  observer.observe(select2, {
+    // Listen to option element changes
+    childList: true,
+    subtree: true,
+    // because of <optgroup>
+    // Listen to option element value attribute changes
+    // (doesn't get notified of select value changes,
+    // because that property is not reflected as an attribute)
+    attributes: true,
+    attributeFilter: ["value"]
+  });
+  teardown(() => {
+    observer.disconnect();
+  });
 }
-function toggle_class(element2, name, toggle) {
-  element2.classList.toggle(name, !!toggle);
+function bind_select_value(select2, get3, set2 = get3) {
+  var batches = /* @__PURE__ */ new WeakSet();
+  var mounting = true;
+  listen_to_event_and_reset_event(select2, "change", (is_reset) => {
+    var _a5;
+    var query = is_reset ? "[selected]" : ":checked";
+    var value;
+    if (select2.multiple) {
+      value = [].map.call(select2.querySelectorAll(query), get_option_value);
+    } else {
+      var selected_option = (_a5 = select2.querySelector(query)) != null ? _a5 : (
+        // will fall back to first non-disabled option if no option is selected
+        select2.querySelector("option:not([disabled])")
+      );
+      value = selected_option && get_option_value(selected_option);
+    }
+    set2(value);
+    select2.__value = value;
+    if (current_batch !== null) {
+      batches.add(current_batch);
+    }
+  });
+  effect(() => {
+    var value = get3();
+    if (select2 === document.activeElement) {
+      if (batches.has(
+        /** @type {Batch} */
+        view_batch
+      )) {
+        return;
+      }
+    }
+    select_option(select2, value, mounting);
+    if (mounting && value === void 0) {
+      var selected_option = select2.querySelector(":checked");
+      if (selected_option !== null) {
+        value = get_option_value(selected_option);
+        set2(value);
+      }
+    }
+    select2.__value = value;
+    mounting = false;
+  });
 }
-function custom_event(type, detail, { bubbles = false, cancelable = false } = {}) {
-  return new CustomEvent(type, { detail, bubbles, cancelable });
+function get_option_value(option) {
+  if ("__value" in option) {
+    return option.__value;
+  } else {
+    return option.value;
+  }
 }
-function get_custom_elements_slots(element2) {
-  const result = {};
-  element2.childNodes.forEach(
-    /** @param {Element} node */
-    (node) => {
-      result[node.slot || "default"] = true;
+function is_selectedcontent_mutation(entry) {
+  if (
+    /** @type {Element} */
+    entry.target.closest("selectedcontent") !== null
+  ) {
+    return true;
+  }
+  if (entry.type === "childList") {
+    var nodes = [...entry.addedNodes, ...entry.removedNodes];
+    return nodes.length > 0 && nodes.every((node) => node.nodeName === "SELECTEDCONTENT");
+  }
+  return false;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/attributes.js
+var IS_CUSTOM_ELEMENT = /* @__PURE__ */ Symbol("is custom element");
+var IS_HTML = /* @__PURE__ */ Symbol("is html");
+var LINK_TAG = IS_XHTML ? "link" : "LINK";
+function remove_input_defaults(input) {
+  if (!hydrating) return;
+  var already_removed = false;
+  var remove_defaults = () => {
+    if (already_removed) return;
+    already_removed = true;
+    if (has_attribute(input, "value")) {
+      var value = input.value;
+      set_attribute2(input, "value", null);
+      input.value = value;
+    }
+    if (has_attribute(input, "checked")) {
+      var checked = input.checked;
+      set_attribute2(input, "checked", null);
+      input.checked = checked;
+    }
+  };
+  input[FORM_RESET_HANDLER] = remove_defaults;
+  queue_micro_task(remove_defaults);
+  add_form_reset_listener();
+}
+function set_attribute2(element2, attribute, value, skip_warning) {
+  var attributes = get_attributes(element2);
+  if (hydrating) {
+    attributes[attribute] = get_attribute(element2, attribute);
+    if (attribute === "src" || attribute === "srcset" || attribute === "href" && node_name(element2) === LINK_TAG) {
+      if (!skip_warning) {
+        check_src_in_dev_hydration(element2, attribute, value != null ? value : "");
+      }
+      return;
+    }
+  }
+  var previous = attributes[attribute];
+  if (previous === (attributes[attribute] = value)) return;
+  if (value == null) {
+    remove_attribute(element2, attribute);
+  } else if (typeof value !== "string" && get_setters(element2).has(attribute)) {
+    element2[attribute] = value;
+  } else if (
+    // while hydrating, skip a number or boolean whose string the server already rendered
+    !(hydrating && (typeof value === "number" || typeof value === "boolean") && previous === String(value))
+  ) {
+    set_attribute(element2, attribute, value);
+  }
+}
+function get_attributes(element2) {
+  var _a5, _b2;
+  return (
+    /** @type {Record<string | symbol, unknown>} **/
+    /** @type {any} */
+    (_b2 = element2[_a5 = ATTRIBUTES_CACHE]) != null ? _b2 : element2[_a5] = {
+      [IS_CUSTOM_ELEMENT]: node_name(element2).includes("-"),
+      [IS_HTML]: current_renderer == null && element2.namespaceURI === NAMESPACE_HTML
     }
   );
-  return result;
 }
-
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/lifecycle.js
-var current_component;
-function set_current_component(component) {
-  current_component = component;
-}
-function get_current_component() {
-  if (!current_component) throw new Error("Function called outside component initialization");
-  return current_component;
-}
-function onMount(fn) {
-  get_current_component().$$.on_mount.push(fn);
-}
-function createEventDispatcher() {
-  const component = get_current_component();
-  return (type, detail, { cancelable = false } = {}) => {
-    const callbacks = component.$$.callbacks[type];
-    if (callbacks) {
-      const event = custom_event(
-        /** @type {string} */
-        type,
-        detail,
-        { cancelable }
-      );
-      callbacks.slice().forEach((fn) => {
-        fn.call(component, event);
-      });
-      return !event.defaultPrevented;
-    }
-    return true;
-  };
-}
-
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/scheduler.js
-var dirty_components = [];
-var binding_callbacks = [];
-var render_callbacks = [];
-var flush_callbacks = [];
-var resolved_promise = /* @__PURE__ */ Promise.resolve();
-var update_scheduled = false;
-function schedule_update() {
-  if (!update_scheduled) {
-    update_scheduled = true;
-    resolved_promise.then(flush);
+var setters_cache = /* @__PURE__ */ new Map();
+var empty_setters = /* @__PURE__ */ new Set();
+function get_setters(element2) {
+  if (current_renderer) return empty_setters;
+  var is2 = get_attribute(element2, "is");
+  var cache_key = is2 || node_name(element2);
+  var setters = setters_cache.get(cache_key);
+  if (setters) return setters;
+  setters = /* @__PURE__ */ new Set();
+  if (!customElements || !(is2 || cache_key.includes("-")) || customElements.get(is2 || cache_key.toLowerCase())) {
+    setters_cache.set(cache_key, setters);
   }
-}
-function add_render_callback(fn) {
-  render_callbacks.push(fn);
-}
-var seen_callbacks = /* @__PURE__ */ new Set();
-var flushidx = 0;
-function flush() {
-  if (flushidx !== 0) {
-    return;
-  }
-  const saved_component = current_component;
-  do {
-    try {
-      while (flushidx < dirty_components.length) {
-        const component = dirty_components[flushidx];
-        flushidx++;
-        set_current_component(component);
-        update(component.$$);
-      }
-    } catch (e) {
-      dirty_components.length = 0;
-      flushidx = 0;
-      throw e;
-    }
-    set_current_component(null);
-    dirty_components.length = 0;
-    flushidx = 0;
-    while (binding_callbacks.length) binding_callbacks.pop()();
-    for (let i = 0; i < render_callbacks.length; i += 1) {
-      const callback = render_callbacks[i];
-      if (!seen_callbacks.has(callback)) {
-        seen_callbacks.add(callback);
-        callback();
+  var descriptors;
+  var proto = element2;
+  var element_proto = Element.prototype;
+  while (element_proto !== proto) {
+    descriptors = get_descriptors(proto);
+    for (var key2 in descriptors) {
+      if (descriptors[key2].set && // better safe than sorry, we don't want spread attributes to mess with HTML content
+      key2 !== "innerHTML" && key2 !== "textContent" && key2 !== "innerText") {
+        setters.add(key2);
       }
     }
-    render_callbacks.length = 0;
-  } while (dirty_components.length);
-  while (flush_callbacks.length) {
-    flush_callbacks.pop()();
+    proto = get_prototype_of(proto);
   }
-  update_scheduled = false;
-  seen_callbacks.clear();
-  set_current_component(saved_component);
+  return setters;
 }
-function update($$) {
-  if ($$.fragment !== null) {
-    $$.update();
-    run_all($$.before_update);
-    const dirty = $$.dirty;
-    $$.dirty = [-1];
-    $$.fragment && $$.fragment.p($$.ctx, dirty);
-    $$.after_update.forEach(add_render_callback);
-  }
+function check_src_in_dev_hydration(element2, attribute, value) {
+  var _a5;
+  if (!false_default || current_renderer != null) return;
+  if (attribute === "srcset" && srcset_url_equal(element2, value)) return;
+  if (src_url_equal((_a5 = get_attribute(element2, attribute)) != null ? _a5 : "", value)) return;
+  hydration_attribute_changed(
+    attribute,
+    element2.outerHTML.replace(element2.innerHTML, element2.innerHTML && "..."),
+    String(value)
+  );
 }
-function flush_render_callbacks(fns) {
-  const filtered = [];
-  const targets = [];
-  render_callbacks.forEach((c) => fns.indexOf(c) === -1 ? filtered.push(c) : targets.push(c));
-  targets.forEach((c) => c());
-  render_callbacks = filtered;
+function src_url_equal(element_src, url) {
+  if (element_src === url || current_renderer != null) return true;
+  return new URL(element_src, document.baseURI).href === new URL(url, document.baseURI).href;
+}
+function split_srcset(srcset) {
+  return srcset.split(",").map((src) => src.trim().split(" ").filter(Boolean));
+}
+function srcset_url_equal(element2, srcset) {
+  if (current_renderer != null) return true;
+  var element_urls = split_srcset(element2.srcset);
+  var urls = split_srcset(srcset);
+  return urls.length === element_urls.length && urls.every(
+    ([url, width], i) => width === element_urls[i][1] && // We need to test both ways because Vite will create an a full URL with
+    // `new URL(asset, import.meta.url).href` for the client when `base: './'`, and the
+    // relative URLs inside srcset are not automatically resolved to absolute URLs by
+    // browsers (in contrast to img.src). This means both SSR and DOM code could
+    // contain relative or absolute URLs.
+    (src_url_equal(element_urls[i][0], url) || src_url_equal(url, element_urls[i][0]))
+  );
 }
 
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/transitions.js
-var outroing = /* @__PURE__ */ new Set();
-var outros;
-function transition_in(block, local) {
-  if (block && block.i) {
-    outroing.delete(block);
-    block.i(local);
-  }
-}
-function transition_out(block, local, detach2, callback) {
-  if (block && block.o) {
-    if (outroing.has(block)) return;
-    outroing.add(block);
-    outros.c.push(() => {
-      outroing.delete(block);
-      if (callback) {
-        if (detach2) block.d(1);
-        callback();
-      }
-    });
-    block.o(local);
-  } else if (callback) {
-    callback();
-  }
-}
-
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/each.js
-function ensure_array_like(array_like_or_iterator) {
-  return (array_like_or_iterator == null ? void 0 : array_like_or_iterator.length) !== void 0 ? array_like_or_iterator : Array.from(array_like_or_iterator);
-}
-
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/spread.js
-function get_spread_update(levels, updates) {
-  const update2 = {};
-  const to_null_out = {};
-  const accounted_for = { $$scope: 1 };
-  let i = levels.length;
-  while (i--) {
-    const o = levels[i];
-    const n = updates[i];
-    if (n) {
-      for (const key in o) {
-        if (!(key in n)) to_null_out[key] = 1;
-      }
-      for (const key in n) {
-        if (!accounted_for[key]) {
-          update2[key] = n[key];
-          accounted_for[key] = 1;
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/bindings/input.js
+function bind_value(input, get3, set2 = get3) {
+  var batches = /* @__PURE__ */ new WeakSet();
+  listen_to_event_and_reset_event(input, "input", async (is_reset) => {
+    if (false_default && input.type === "checkbox") {
+      bind_invalid_checkbox_value();
+    }
+    var value = is_reset ? input.defaultValue : input.value;
+    value = is_numberlike_input(input) ? to_number(value) : value;
+    set2(value);
+    if (current_batch !== null) {
+      batches.add(current_batch);
+    }
+    await tick();
+    if (value !== (value = get3())) {
+      var start = input.selectionStart;
+      var end = input.selectionEnd;
+      var length = input.value.length;
+      input.value = value != null ? value : "";
+      if (end !== null) {
+        var new_length = input.value.length;
+        if (start === end && end === length && new_length > length) {
+          input.selectionStart = new_length;
+          input.selectionEnd = new_length;
+        } else {
+          input.selectionStart = start;
+          input.selectionEnd = Math.min(end, new_length);
         }
       }
-      levels[i] = n;
-    } else {
-      for (const key in o) {
-        accounted_for[key] = 1;
+    }
+  });
+  if (
+    // If we are hydrating and the value has since changed,
+    // then use the updated value from the input instead.
+    hydrating && input.defaultValue !== input.value || // If defaultValue is set, then value == defaultValue
+    // TODO Svelte 6: remove input.value check and set to empty string?
+    untrack(get3) == null && input.value
+  ) {
+    set2(is_numberlike_input(input) ? to_number(input.value) : input.value);
+    if (current_batch !== null) {
+      batches.add(current_batch);
+    }
+  }
+  render_effect(() => {
+    if (false_default && input.type === "checkbox") {
+      bind_invalid_checkbox_value();
+    }
+    var value = get3();
+    if (input === document.activeElement) {
+      if (batches.has(
+        /** @type {Batch} */
+        view_batch
+      )) {
+        return;
       }
     }
-  }
-  for (const key in to_null_out) {
-    if (!(key in update2)) update2[key] = void 0;
-  }
-  return update2;
-}
-
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/shared/boolean_attributes.js
-var _boolean_attributes = (
-  /** @type {const} */
-  [
-    "allowfullscreen",
-    "allowpaymentrequest",
-    "async",
-    "autofocus",
-    "autoplay",
-    "checked",
-    "controls",
-    "default",
-    "defer",
-    "disabled",
-    "formnovalidate",
-    "hidden",
-    "inert",
-    "ismap",
-    "loop",
-    "multiple",
-    "muted",
-    "nomodule",
-    "novalidate",
-    "open",
-    "playsinline",
-    "readonly",
-    "required",
-    "reversed",
-    "selected"
-  ]
-);
-var boolean_attributes = /* @__PURE__ */ new Set([..._boolean_attributes]);
-
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/Component.js
-function create_component(block) {
-  block && block.c();
-}
-function mount_component(component, target, anchor) {
-  const { fragment, after_update } = component.$$;
-  fragment && fragment.m(target, anchor);
-  add_render_callback(() => {
-    const new_on_destroy = component.$$.on_mount.map(run).filter(is_function);
-    if (component.$$.on_destroy) {
-      component.$$.on_destroy.push(...new_on_destroy);
-    } else {
-      run_all(new_on_destroy);
+    if (is_numberlike_input(input) && value === to_number(input.value)) {
+      return;
     }
-    component.$$.on_mount = [];
+    if (input.type === "date" && !value && !input.value) {
+      return;
+    }
+    if (value !== input.value) {
+      input.value = value != null ? value : "";
+    }
   });
-  after_update.forEach(add_render_callback);
 }
-function destroy_component(component, detaching) {
-  const $$ = component.$$;
-  if ($$.fragment !== null) {
-    flush_render_callbacks($$.after_update);
-    run_all($$.on_destroy);
-    $$.fragment && $$.fragment.d(detaching);
-    $$.on_destroy = $$.fragment = null;
-    $$.ctx = [];
+function bind_checked(input, get3, set2 = get3) {
+  listen_to_event_and_reset_event(input, "change", (is_reset) => {
+    var value = is_reset ? input.defaultChecked : input.checked;
+    set2(value);
+  });
+  if (
+    // If we are hydrating and the value has since changed,
+    // then use the update value from the input instead.
+    hydrating && input.defaultChecked !== input.checked || // If defaultChecked is set, then checked == defaultChecked
+    untrack(get3) == null
+  ) {
+    set2(input.checked);
+  }
+  render_effect(() => {
+    var value = get3();
+    input.checked = Boolean(value);
+  });
+}
+function is_numberlike_input(input) {
+  var type = input.type;
+  return type === "number" || type === "range";
+}
+function to_number(value) {
+  return value === "" ? null : +value;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/bindings/this.js
+function is_bound_this(bound_value, element_or_component) {
+  return bound_value === element_or_component || (bound_value == null ? void 0 : bound_value[STATE_SYMBOL]) === element_or_component;
+}
+function bind_this(element_or_component = mark_as_component(), update2, get_value, get_parts) {
+  var component_effect = (
+    /** @type {ComponentContext} */
+    component_context.r
+  );
+  var parent = (
+    /** @type {Effect} */
+    active_effect
+  );
+  effect(() => {
+    var old_parts;
+    var parts;
+    render_effect(() => {
+      old_parts = parts;
+      parts = (get_parts == null ? void 0 : get_parts()) || [];
+      untrack(() => {
+        if (!is_bound_this(get_value(...parts), element_or_component)) {
+          update2(element_or_component, ...parts);
+          if (old_parts && is_bound_this(get_value(...old_parts), element_or_component)) {
+            update2(null, ...old_parts);
+          }
+        }
+      });
+    });
+    return () => {
+      let p = parent;
+      while (p !== component_effect && p.parent !== null && p.parent.f & DESTROYING) {
+        p = p.parent;
+      }
+      const teardown2 = () => {
+        if (parts && is_bound_this(get_value(...parts), element_or_component)) {
+          update2(null, ...parts);
+        }
+      };
+      const original_teardown = p.teardown;
+      p.teardown = () => {
+        teardown2();
+        original_teardown == null ? void 0 : original_teardown();
+      };
+    };
+  });
+  return element_or_component;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/reactivity/store.js
+var is_store_binding = false;
+function capture_store_binding(fn) {
+  var previous_is_store_binding = is_store_binding;
+  try {
+    is_store_binding = false;
+    return [fn(), is_store_binding];
+  } finally {
+    is_store_binding = previous_is_store_binding;
   }
 }
-function make_dirty(component, i) {
-  if (component.$$.dirty[0] === -1) {
-    dirty_components.push(component);
-    schedule_update();
-    component.$$.dirty.fill(0);
-  }
-  component.$$.dirty[i / 31 | 0] |= 1 << i % 31;
-}
-function init(component, options, instance5, create_fragment5, not_equal, props, append_styles2 = null, dirty = [-1]) {
-  const parent_component = current_component;
-  set_current_component(component);
-  const $$ = component.$$ = {
-    fragment: null,
-    ctx: [],
-    // state
-    props,
-    update: noop,
-    not_equal,
-    bound: blank_object(),
-    // lifecycle
-    on_mount: [],
-    on_destroy: [],
-    on_disconnect: [],
-    before_update: [],
-    after_update: [],
-    context: new Map(options.context || (parent_component ? parent_component.$$.context : [])),
-    // everything else
-    callbacks: blank_object(),
-    dirty,
-    skip_bound: false,
-    root: options.target || parent_component.$$.root
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/reactivity/props.js
+function prop(props, key2, flags2, fallback2) {
+  var _a5, _b2;
+  var runes = !legacy_mode_flag || (flags2 & PROPS_IS_RUNES) !== 0;
+  var bindable = (flags2 & PROPS_IS_BINDABLE) !== 0;
+  var lazy = (flags2 & PROPS_IS_LAZY_INITIAL) !== 0;
+  var fallback_value = (
+    /** @type {V} */
+    fallback2
+  );
+  var fallback_dirty = true;
+  var fallback_signal = (
+    /** @type {Derived<V> | undefined} */
+    void 0
+  );
+  var get_fallback = () => {
+    if (lazy && runes) {
+      fallback_signal != null ? fallback_signal : fallback_signal = derived(
+        /** @type {() => V} */
+        fallback2
+      );
+      return get(fallback_signal);
+    }
+    if (fallback_dirty) {
+      fallback_dirty = false;
+      fallback_value = lazy ? untrack(
+        /** @type {() => V} */
+        fallback2
+      ) : (
+        /** @type {V} */
+        fallback2
+      );
+    }
+    return fallback_value;
   };
-  append_styles2 && append_styles2($$.root);
-  let ready = false;
-  $$.ctx = instance5 ? instance5(component, options.props || {}, (i, ret, ...rest) => {
-    const value = rest.length ? rest[0] : ret;
-    if ($$.ctx && not_equal($$.ctx[i], $$.ctx[i] = value)) {
-      if (!$$.skip_bound && $$.bound[i]) $$.bound[i](value);
-      if (ready) make_dirty(component, i);
-    }
-    return ret;
-  }) : [];
-  $$.update();
-  ready = true;
-  run_all($$.before_update);
-  $$.fragment = create_fragment5 ? create_fragment5($$.ctx) : false;
-  if (options.target) {
-    if (options.hydrate) {
-      start_hydrating();
-      const nodes = children(options.target);
-      $$.fragment && $$.fragment.l(nodes);
-      nodes.forEach(detach);
-    } else {
-      $$.fragment && $$.fragment.c();
-    }
-    if (options.intro) transition_in(component.$$.fragment);
-    mount_component(component, options.target, options.anchor);
-    end_hydrating();
-    flush();
+  let setter;
+  if (bindable) {
+    var is_entry_props = STATE_SYMBOL in props || LEGACY_PROPS in props;
+    setter = (_b2 = (_a5 = get_descriptor(props, key2)) == null ? void 0 : _a5.set) != null ? _b2 : is_entry_props && key2 in props ? (v) => props[key2] = v : void 0;
   }
-  set_current_component(parent_component);
+  var initial_value;
+  var is_store_sub = false;
+  if (bindable) {
+    [initial_value, is_store_sub] = capture_store_binding(() => (
+      /** @type {V} */
+      props[key2]
+    ));
+  } else {
+    initial_value = /** @type {V} */
+    props[key2];
+  }
+  if (initial_value === void 0 && fallback2 !== void 0) {
+    initial_value = get_fallback();
+    if (setter) {
+      if (runes) props_invalid_value(key2);
+      setter(initial_value);
+    }
+  }
+  var getter;
+  if (runes) {
+    getter = () => {
+      var value = (
+        /** @type {V} */
+        props[key2]
+      );
+      if (value === void 0) return get_fallback();
+      fallback_dirty = true;
+      return value;
+    };
+  } else {
+    getter = () => {
+      var value = (
+        /** @type {V} */
+        props[key2]
+      );
+      if (value !== void 0) {
+        fallback_value = /** @type {V} */
+        void 0;
+      }
+      return value === void 0 ? fallback_value : value;
+    };
+  }
+  if (runes && (flags2 & PROPS_IS_UPDATED) === 0) {
+    return getter;
+  }
+  if (setter) {
+    var legacy_parent = props.$$legacy;
+    return (
+      /** @type {() => V} */
+      (function(value, mutation) {
+        if (arguments.length > 0) {
+          if (!runes || !mutation || legacy_parent || is_store_sub) {
+            setter(mutation ? getter() : value);
+          }
+          return value;
+        }
+        return getter();
+      })
+    );
+  }
+  var overridden = false;
+  var d = ((flags2 & PROPS_IS_IMMUTABLE) !== 0 ? derived : derived_safe_equal)(() => {
+    overridden = false;
+    return getter();
+  });
+  if (false_default) {
+    d.label = key2;
+  }
+  if (bindable) get(d);
+  var parent_effect = (
+    /** @type {Effect} */
+    active_effect
+  );
+  return (
+    /** @type {() => V} */
+    (function(value, mutation) {
+      if (arguments.length > 0) {
+        const new_value = mutation ? get(d) : runes && bindable ? proxy(value) : value;
+        set(d, new_value);
+        overridden = true;
+        if (fallback_value !== void 0) {
+          fallback_value = new_value;
+        }
+        return value;
+      }
+      if (is_destroying_effect && overridden || (parent_effect.f & DESTROYED) !== 0) {
+        return d.v;
+      }
+      return get(d);
+    })
+  );
 }
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/legacy/legacy-client.js
+function createClassComponent(options) {
+  return new Svelte4Component(options);
+}
+var _events, _instance;
+var Svelte4Component = class {
+  /**
+   * @param {ComponentConstructorOptions & {
+   *  component: any;
+   * }} options
+   */
+  constructor(options) {
+    /** @type {any} */
+    __privateAdd(this, _events);
+    /** @type {Record<string, any>} */
+    __privateAdd(this, _instance);
+    var _a5, _b2;
+    var sources = /* @__PURE__ */ new Map();
+    var add_source = (key2, value) => {
+      var s = mutable_source(value, false, false);
+      sources.set(key2, s);
+      return s;
+    };
+    const props = new Proxy(
+      { ...options.props || {}, $$events: {} },
+      {
+        get(target, prop2) {
+          var _a6;
+          return get((_a6 = sources.get(prop2)) != null ? _a6 : add_source(prop2, Reflect.get(target, prop2)));
+        },
+        has(target, prop2) {
+          var _a6;
+          if (prop2 === LEGACY_PROPS) return true;
+          get((_a6 = sources.get(prop2)) != null ? _a6 : add_source(prop2, Reflect.get(target, prop2)));
+          return Reflect.has(target, prop2);
+        },
+        set(target, prop2, value) {
+          var _a6;
+          set((_a6 = sources.get(prop2)) != null ? _a6 : add_source(prop2, value), value);
+          return Reflect.set(target, prop2, value);
+        }
+      }
+    );
+    const render_options = {
+      target: options.target,
+      anchor: options.anchor,
+      props,
+      context: options.context,
+      intro: (_a5 = options.intro) != null ? _a5 : false,
+      recover: options.recover,
+      transformError: options.transformError
+    };
+    __privateSet(this, _instance, options.hydrate ? hydrate(options.component, render_options) : mount(options.component, render_options));
+    if (!async_mode_flag && (!((_b2 = options == null ? void 0 : options.props) == null ? void 0 : _b2.$$host) || options.sync === false)) {
+      flushSync();
+    }
+    __privateSet(this, _events, props.$$events);
+    for (const key2 of Object.keys(__privateGet(this, _instance))) {
+      if (key2 === "$set" || key2 === "$destroy" || key2 === "$on") continue;
+      define_property(this, key2, {
+        get() {
+          return __privateGet(this, _instance)[key2];
+        },
+        /** @param {any} value */
+        set(value) {
+          __privateGet(this, _instance)[key2] = value;
+        },
+        enumerable: true
+      });
+    }
+    __privateGet(this, _instance).$set = /** @param {Record<string, any>} next */
+    (next2) => {
+      Object.assign(props, next2);
+    };
+    __privateGet(this, _instance).$destroy = () => {
+      unmount(__privateGet(this, _instance));
+    };
+  }
+  /** @param {Record<string, any>} props */
+  $set(props) {
+    __privateGet(this, _instance).$set(props);
+  }
+  /**
+   * @param {string} event
+   * @param {(...args: any[]) => any} callback
+   * @returns {any}
+   */
+  $on(event2, callback) {
+    __privateGet(this, _events)[event2] = __privateGet(this, _events)[event2] || [];
+    const cb = (...args) => callback.call(this, ...args);
+    __privateGet(this, _events)[event2].push(cb);
+    return () => {
+      __privateGet(this, _events)[event2] = __privateGet(this, _events)[event2].filter(
+        /** @param {any} fn */
+        (fn) => fn !== cb
+      );
+    };
+  }
+  $destroy() {
+    __privateGet(this, _instance).$destroy();
+  }
+};
+_events = new WeakMap();
+_instance = new WeakMap();
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/client/dom/elements/custom-element.js
 var SvelteElement;
 if (typeof HTMLElement === "function") {
   SvelteElement = class extends HTMLElement {
-    constructor($$componentCtor, $$slots, use_shadow_dom) {
+    /**
+     * @param {*} $$componentCtor
+     * @param {*} $$slots
+     * @param {ShadowRootInit | undefined} shadow_root_init
+     */
+    constructor($$componentCtor, $$slots, shadow_root_init) {
       super();
       /** The Svelte component constructor */
       __publicField(this, "$$ctor");
       /** Slots */
       __publicField(this, "$$s");
-      /** The Svelte component instance */
+      /** @type {any} The Svelte component instance */
       __publicField(this, "$$c");
       /** Whether or not the custom element is connected */
       __publicField(this, "$$cn", false);
-      /** Component props data */
+      /** @type {Record<string, any>} Component props data */
       __publicField(this, "$$d", {});
       /** `true` if currently in the process of reflecting component props back to attributes */
       __publicField(this, "$$r", false);
       /** @type {Record<string, CustomElementPropDefinition>} Props definition (name, reflected, type etc) */
       __publicField(this, "$$p_d", {});
-      /** @type {Record<string, Function[]>} Event listeners */
+      /** @type {Record<string, EventListenerOrEventListenerObject[]>} Event listeners */
       __publicField(this, "$$l", {});
-      /** @type {Map<Function, Function>} Event listener unsubscribe functions */
+      /** @type {Map<EventListenerOrEventListenerObject, Function>} Event listener unsubscribe functions */
       __publicField(this, "$$l_u", /* @__PURE__ */ new Map());
+      /** @type {any} The managed render effect for reflecting attributes */
+      __publicField(this, "$$me");
+      /** @type {ShadowRoot | null} The ShadowRoot of the custom element */
+      __publicField(this, "$$shadowRoot", null);
       this.$$ctor = $$componentCtor;
       this.$$s = $$slots;
-      if (use_shadow_dom) {
-        this.attachShadow({ mode: "open" });
+      if (shadow_root_init) {
+        this.$$shadowRoot = this.attachShadow(shadow_root_init);
       }
     }
+    /**
+     * @param {string} type
+     * @param {EventListenerOrEventListenerObject} listener
+     * @param {boolean | AddEventListenerOptions} [options]
+     */
     addEventListener(type, listener, options) {
       this.$$l[type] = this.$$l[type] || [];
       this.$$l[type].push(listener);
@@ -9293,6 +16974,11 @@ if (typeof HTMLElement === "function") {
       }
       super.addEventListener(type, listener, options);
     }
+    /**
+     * @param {string} type
+     * @param {EventListenerOrEventListenerObject} listener
+     * @param {boolean | AddEventListenerOptions} [options]
+     */
     removeEventListener(type, listener, options) {
       super.removeEventListener(type, listener, options);
       if (this.$$c) {
@@ -9306,30 +16992,11 @@ if (typeof HTMLElement === "function") {
     async connectedCallback() {
       this.$$cn = true;
       if (!this.$$c) {
-        let create_slot2 = function(name) {
-          return () => {
-            let node;
-            const obj = {
-              c: function create() {
-                node = element("slot");
-                if (name !== "default") {
-                  attr(node, "name", name);
-                }
-              },
-              /**
-               * @param {HTMLElement} target
-               * @param {HTMLElement} [anchor]
-               */
-              m: function mount(target, anchor) {
-                insert(target, node, anchor);
-              },
-              d: function destroy(detaching) {
-                if (detaching) {
-                  detach(node);
-                }
-              }
-            };
-            return obj;
+        let create_slot = function(name) {
+          return (anchor) => {
+            const slot2 = create_element("slot");
+            if (name !== "default") slot2.name = name;
+            append(anchor, slot2);
           };
         };
         await Promise.resolve();
@@ -9340,7 +17007,12 @@ if (typeof HTMLElement === "function") {
         const existing_slots = get_custom_elements_slots(this);
         for (const name of this.$$s) {
           if (name in existing_slots) {
-            $$slots[name] = [create_slot2(name)];
+            if (name === "default" && !this.$$d.children) {
+              this.$$d.children = create_slot(name);
+              $$slots.default = true;
+            } else {
+              $$slots[name] = create_slot(name);
+            }
           }
         }
         for (const attribute of this.attributes) {
@@ -9349,44 +17021,43 @@ if (typeof HTMLElement === "function") {
             this.$$d[name] = get_custom_element_value(name, attribute.value, this.$$p_d, "toProp");
           }
         }
-        for (const key in this.$$p_d) {
-          if (!(key in this.$$d) && this[key] !== void 0) {
-            this.$$d[key] = this[key];
-            delete this[key];
+        for (const key2 in this.$$p_d) {
+          if (!(key2 in this.$$d) && this[key2] !== void 0) {
+            this.$$d[key2] = this[key2];
+            delete this[key2];
           }
         }
-        this.$$c = new this.$$ctor({
-          target: this.shadowRoot || this,
+        this.$$c = createClassComponent({
+          component: this.$$ctor,
+          target: this.$$shadowRoot || this,
           props: {
             ...this.$$d,
             $$slots,
-            $$scope: {
-              ctx: []
-            }
+            $$host: this
           }
         });
-        const reflect_attributes = () => {
-          this.$$r = true;
-          for (const key in this.$$p_d) {
-            this.$$d[key] = this.$$c.$$.ctx[this.$$c.$$.props[key]];
-            if (this.$$p_d[key].reflect) {
+        this.$$me = effect_root(() => {
+          render_effect(() => {
+            var _a5;
+            this.$$r = true;
+            for (const key2 of object_keys(this.$$c)) {
+              if (!((_a5 = this.$$p_d[key2]) == null ? void 0 : _a5.reflect)) continue;
+              this.$$d[key2] = this.$$c[key2];
               const attribute_value = get_custom_element_value(
-                key,
-                this.$$d[key],
+                key2,
+                this.$$d[key2],
                 this.$$p_d,
                 "toAttribute"
               );
               if (attribute_value == null) {
-                this.removeAttribute(this.$$p_d[key].attribute || key);
+                this.removeAttribute(this.$$p_d[key2].attribute || key2);
               } else {
-                this.setAttribute(this.$$p_d[key].attribute || key, attribute_value);
+                this.setAttribute(this.$$p_d[key2].attribute || key2, attribute_value);
               }
             }
-          }
-          this.$$r = false;
-        };
-        this.$$c.$$.after_update.push(reflect_attributes);
-        reflect_attributes();
+            this.$$r = false;
+          });
+        });
         for (const type in this.$$l) {
           for (const listener of this.$$l[type]) {
             const unsub = this.$$c.$on(type, listener);
@@ -9398,34 +17069,43 @@ if (typeof HTMLElement === "function") {
     }
     // We don't need this when working within Svelte code, but for compatibility of people using this outside of Svelte
     // and setting attributes through setAttribute etc, this is helpful
+    /**
+     * @param {string} attr
+     * @param {string} _oldValue
+     * @param {string} newValue
+     */
     attributeChangedCallback(attr2, _oldValue, newValue) {
-      var _a2;
+      var _a5;
       if (this.$$r) return;
       attr2 = this.$$g_p(attr2);
       this.$$d[attr2] = get_custom_element_value(attr2, newValue, this.$$p_d, "toProp");
-      (_a2 = this.$$c) == null ? void 0 : _a2.$set({ [attr2]: this.$$d[attr2] });
+      (_a5 = this.$$c) == null ? void 0 : _a5.$set({ [attr2]: this.$$d[attr2] });
     }
     disconnectedCallback() {
       this.$$cn = false;
       Promise.resolve().then(() => {
         if (!this.$$cn && this.$$c) {
           this.$$c.$destroy();
+          this.$$me();
           this.$$c = void 0;
         }
       });
     }
+    /**
+     * @param {string} attribute_name
+     */
     $$g_p(attribute_name) {
-      return Object.keys(this.$$p_d).find(
-        (key) => this.$$p_d[key].attribute === attribute_name || !this.$$p_d[key].attribute && key.toLowerCase() === attribute_name
+      return object_keys(this.$$p_d).find(
+        (key2) => this.$$p_d[key2].attribute === attribute_name || !this.$$p_d[key2].attribute && key2.toLowerCase() === attribute_name
       ) || attribute_name;
     }
   };
 }
-function get_custom_element_value(prop, value, props_definition, transform) {
-  var _a2;
-  const type = (_a2 = props_definition[prop]) == null ? void 0 : _a2.type;
+function get_custom_element_value(prop2, value, props_definition, transform) {
+  var _a5;
+  const type = (_a5 = props_definition[prop2]) == null ? void 0 : _a5.type;
   value = type === "Boolean" && typeof value !== "boolean" ? value != null : value;
-  if (!transform || !props_definition[prop]) {
+  if (!transform || !props_definition[prop2]) {
     return value;
   } else if (transform === "toAttribute") {
     switch (type) {
@@ -9454,1202 +17134,277 @@ function get_custom_element_value(prop, value, props_definition, transform) {
     }
   }
 }
-var SvelteComponent = class {
-  constructor() {
-    /**
-     * ### PRIVATE API
-     *
-     * Do not use, may change at any time
-     *
-     * @type {any}
-     */
-    __publicField(this, "$$");
-    /**
-     * ### PRIVATE API
-     *
-     * Do not use, may change at any time
-     *
-     * @type {any}
-     */
-    __publicField(this, "$$set");
-  }
-  /** @returns {void} */
-  $destroy() {
-    destroy_component(this, 1);
-    this.$destroy = noop;
-  }
-  /**
-   * @template {Extract<keyof Events, string>} K
-   * @param {K} type
-   * @param {((e: Events[K]) => void) | null | undefined} callback
-   * @returns {() => void}
-   */
-  $on(type, callback) {
-    if (!is_function(callback)) {
-      return noop;
+function get_custom_elements_slots(element2) {
+  const result = {};
+  element2.childNodes.forEach((node) => {
+    result[
+      /** @type {Element} node */
+      node.slot || "default"
+    ] = true;
+  });
+  return result;
+}
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/index-client.js
+if (false_default) {
+  let throw_rune_error = function(rune) {
+    if (!(rune in globalThis)) {
+      let value;
+      Object.defineProperty(globalThis, rune, {
+        configurable: true,
+        // eslint-disable-next-line getter-return
+        get: () => {
+          if (value !== void 0) {
+            return value;
+          }
+          rune_outside_svelte(rune);
+        },
+        set: (v) => {
+          value = v;
+        }
+      });
     }
-    const callbacks = this.$$.callbacks[type] || (this.$$.callbacks[type] = []);
-    callbacks.push(callback);
-    return () => {
-      const index = callbacks.indexOf(callback);
-      if (index !== -1) callbacks.splice(index, 1);
-    };
+  };
+  throw_rune_error("$state");
+  throw_rune_error("$effect");
+  throw_rune_error("$derived");
+  throw_rune_error("$inspect");
+  throw_rune_error("$props");
+  throw_rune_error("$bindable");
+}
+function onMount(fn) {
+  if (component_context === null) {
+    lifecycle_outside_component("onMount");
   }
-  /**
-   * @param {Partial<Props>} props
-   * @returns {void}
-   */
-  $set(props) {
-    if (this.$$set && !is_empty(props)) {
-      this.$$.skip_bound = true;
-      this.$$set(props);
-      this.$$.skip_bound = false;
-    }
-  }
-};
-
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/shared/version.js
-var PUBLIC_VERSION = "4";
-
-// node_modules/.pnpm/svelte@4.2.18/node_modules/svelte/src/runtime/internal/disclose-version/index.js
-if (typeof window !== "undefined")
-  (window.__svelte || (window.__svelte = { v: /* @__PURE__ */ new Set() })).v.add(PUBLIC_VERSION);
-
-// src/ui/component/ObsidianButton.svelte
-function create_fragment(ctx) {
-  let button;
-  let current;
-  let mounted;
-  let dispose;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[4].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[3],
-    null
-  );
-  return {
-    c() {
-      button = element("button");
-      if (default_slot) default_slot.c();
-      attr(
-        button,
-        "aria-label",
-        /*popup*/
-        ctx[0]
+  if (legacy_mode_flag && component_context.l !== null) {
+    init_update_callbacks(component_context).m.push(fn);
+  } else {
+    user_effect(() => {
+      const cleanup = untrack(fn);
+      if (typeof cleanup === "function") return (
+        /** @type {() => void} */
+        cleanup
       );
-      button.disabled = /*disabled*/
-      ctx[1];
-      toggle_class(button, "mod-cta", !/*disabled*/
-      ctx[1]);
-    },
-    m(target, anchor) {
-      insert(target, button, anchor);
-      if (default_slot) {
-        default_slot.m(button, null);
-      }
-      current = true;
-      if (!mounted) {
-        dispose = listen(
-          button,
-          "click",
-          /*handleClick*/
-          ctx[2]
-        );
-        mounted = true;
-      }
-    },
-    p(ctx2, [dirty]) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        8)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[3],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[3]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[3],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-      if (!current || dirty & /*popup*/
-      1) {
-        attr(
-          button,
-          "aria-label",
-          /*popup*/
-          ctx2[0]
-        );
-      }
-      if (!current || dirty & /*disabled*/
-      2) {
-        button.disabled = /*disabled*/
-        ctx2[1];
-      }
-      if (!current || dirty & /*disabled*/
-      2) {
-        toggle_class(button, "mod-cta", !/*disabled*/
-        ctx2[1]);
-      }
-    },
-    i(local) {
-      if (current) return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(button);
-      }
-      if (default_slot) default_slot.d(detaching);
-      mounted = false;
-      dispose();
-    }
-  };
-}
-function instance($$self, $$props, $$invalidate) {
-  let { $$slots: slots = {}, $$scope } = $$props;
-  let { popup = "" } = $$props;
-  let { disabled = false } = $$props;
-  const dispatcher = createEventDispatcher();
-  const handleClick = () => {
-    dispatcher("click");
-  };
-  $$self.$$set = ($$props2) => {
-    if ("popup" in $$props2) $$invalidate(0, popup = $$props2.popup);
-    if ("disabled" in $$props2) $$invalidate(1, disabled = $$props2.disabled);
-    if ("$$scope" in $$props2) $$invalidate(3, $$scope = $$props2.$$scope);
-  };
-  return [popup, disabled, handleClick, $$scope, slots];
-}
-var ObsidianButton = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance, create_fragment, safe_not_equal, { popup: 0, disabled: 1 });
+    });
   }
-};
-var ObsidianButton_default = ObsidianButton;
+}
+function init_update_callbacks(context) {
+  var _a5;
+  var l = (
+    /** @type {ComponentContextLegacy} */
+    context.l
+  );
+  return (_a5 = l.u) != null ? _a5 : l.u = { a: [], b: [], m: [] };
+}
 
-// node_modules/.pnpm/svelte-lucide-icons@0.6.0/node_modules/svelte-lucide-icons/icons/File.svelte
-function create_fragment2(ctx) {
-  let svg;
-  let path2;
-  let polyline;
-  let current;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[3].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[2],
-    null
-  );
-  let svg_levels = [
-    { xmlns: "http://www.w3.org/2000/svg" },
-    { width: (
-      /*size*/
-      ctx[0]
-    ) },
-    { height: (
-      /*size*/
-      ctx[0]
-    ) },
-    { viewBox: "0 0 24 24" },
-    { fill: "none" },
-    { stroke: "currentColor" },
-    { "stroke-width": "2" },
-    { "stroke-linecap": "round" },
-    { "stroke-linejoin": "round" },
-    /*$$restProps*/
-    ctx[1]
-  ];
-  let svg_data = {};
-  for (let i = 0; i < svg_levels.length; i += 1) {
-    svg_data = assign(svg_data, svg_levels[i]);
-  }
-  return {
-    c() {
-      svg = svg_element("svg");
-      if (default_slot) default_slot.c();
-      path2 = svg_element("path");
-      polyline = svg_element("polyline");
-      attr(path2, "d", "M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z");
-      attr(polyline, "points", "14 2 14 8 20 8");
-      set_svg_attributes(svg, svg_data);
-    },
-    m(target, anchor) {
-      insert(target, svg, anchor);
-      if (default_slot) {
-        default_slot.m(svg, null);
-      }
-      append(svg, path2);
-      append(svg, polyline);
-      current = true;
-    },
-    p(ctx2, [dirty]) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        4)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[2],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[2]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[2],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-      set_svg_attributes(svg, svg_data = get_spread_update(svg_levels, [
-        { xmlns: "http://www.w3.org/2000/svg" },
-        (!current || dirty & /*size*/
-        1) && { width: (
-          /*size*/
-          ctx2[0]
-        ) },
-        (!current || dirty & /*size*/
-        1) && { height: (
-          /*size*/
-          ctx2[0]
-        ) },
-        { viewBox: "0 0 24 24" },
-        { fill: "none" },
-        { stroke: "currentColor" },
-        { "stroke-width": "2" },
-        { "stroke-linecap": "round" },
-        { "stroke-linejoin": "round" },
-        dirty & /*$$restProps*/
-        2 && /*$$restProps*/
-        ctx2[1]
-      ]));
-    },
-    i(local) {
-      if (current) return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(svg);
-      }
-      if (default_slot) default_slot.d(detaching);
-    }
-  };
-}
-function instance2($$self, $$props, $$invalidate) {
-  const omit_props_names = ["size"];
-  let $$restProps = compute_rest_props($$props, omit_props_names);
-  let { $$slots: slots = {}, $$scope } = $$props;
-  let { size = 24 } = $$props;
-  $$self.$$set = ($$new_props) => {
-    $$props = assign(assign({}, $$props), exclude_internal_props($$new_props));
-    $$invalidate(1, $$restProps = compute_rest_props($$props, omit_props_names));
-    if ("size" in $$new_props) $$invalidate(0, size = $$new_props.size);
-    if ("$$scope" in $$new_props) $$invalidate(2, $$scope = $$new_props.$$scope);
-  };
-  return [size, $$restProps, $$scope, slots];
-}
-var File = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance2, create_fragment2, safe_not_equal, { size: 0 });
-  }
-};
-var File_default = File;
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/init-operations.js
+init_operations();
 
-// src/ui/component/ObsidianIconButton.svelte
-function add_css(target) {
-  append_styles(target, "svelte-12yh6aw", ".wrapper.svelte-12yh6aw{display:flex;justify-content:center;margin:0}.button-enabled.svelte-12yh6aw:hover{color:var(--interactive-accent)}.button-disabled.svelte-12yh6aw{color:var(--text-muted)}");
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/version.js
+var PUBLIC_VERSION = "5";
+
+// node_modules/.pnpm/svelte@5.60.2/node_modules/svelte/src/internal/disclose-version.js
+var _a4, _b, _c;
+if (typeof window !== "undefined") {
+  ((_c = (_b = (_a4 = globalThis.__svelte) != null ? _a4 : globalThis.__svelte = {}).v) != null ? _c : _b.v = /* @__PURE__ */ new Set()).add(PUBLIC_VERSION);
 }
-function create_fragment3(ctx) {
-  let div;
-  let button;
-  let button_class_value;
-  let current;
-  let mounted;
-  let dispose;
-  const default_slot_template = (
-    /*#slots*/
-    ctx[4].default
-  );
-  const default_slot = create_slot(
-    default_slot_template,
-    ctx,
-    /*$$scope*/
-    ctx[3],
-    null
-  );
-  return {
-    c() {
-      div = element("div");
-      button = element("button");
-      if (default_slot) default_slot.c();
-      attr(
-        button,
-        "aria-label",
-        /*popup*/
-        ctx[0]
-      );
-      button.disabled = /*disabled*/
-      ctx[1];
-      attr(button, "class", button_class_value = null_to_empty(
-        /*disabled*/
-        ctx[1] ? "button-disabled" : "button-enabled"
-      ) + " svelte-12yh6aw");
-      set_style(button, "background-color", "transparent");
-      set_style(button, "padding", "0");
-      attr(div, "class", "wrapper svelte-12yh6aw");
-    },
-    m(target, anchor) {
-      insert(target, div, anchor);
-      append(div, button);
-      if (default_slot) {
-        default_slot.m(button, null);
-      }
-      current = true;
-      if (!mounted) {
-        dispose = listen(
-          button,
-          "click",
-          /*handleClick*/
-          ctx[2]
-        );
-        mounted = true;
-      }
-    },
-    p(ctx2, [dirty]) {
-      if (default_slot) {
-        if (default_slot.p && (!current || dirty & /*$$scope*/
-        8)) {
-          update_slot_base(
-            default_slot,
-            default_slot_template,
-            ctx2,
-            /*$$scope*/
-            ctx2[3],
-            !current ? get_all_dirty_from_scope(
-              /*$$scope*/
-              ctx2[3]
-            ) : get_slot_changes(
-              default_slot_template,
-              /*$$scope*/
-              ctx2[3],
-              dirty,
-              null
-            ),
-            null
-          );
-        }
-      }
-      if (!current || dirty & /*popup*/
-      1) {
-        attr(
-          button,
-          "aria-label",
-          /*popup*/
-          ctx2[0]
-        );
-      }
-      if (!current || dirty & /*disabled*/
-      2) {
-        button.disabled = /*disabled*/
-        ctx2[1];
-      }
-      if (!current || dirty & /*disabled*/
-      2 && button_class_value !== (button_class_value = null_to_empty(
-        /*disabled*/
-        ctx2[1] ? "button-disabled" : "button-enabled"
-      ) + " svelte-12yh6aw")) {
-        attr(button, "class", button_class_value);
-      }
-    },
-    i(local) {
-      if (current) return;
-      transition_in(default_slot, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(default_slot, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div);
-      }
-      if (default_slot) default_slot.d(detaching);
-      mounted = false;
-      dispose();
-    }
-  };
-}
-function instance3($$self, $$props, $$invalidate) {
-  let { $$slots: slots = {}, $$scope } = $$props;
-  let { popup } = $$props;
-  let { disabled = false } = $$props;
-  const dispatcher = createEventDispatcher();
-  const handleClick = () => {
-    if (!disabled) {
-      dispatcher("click");
-    }
-  };
-  $$self.$$set = ($$props2) => {
-    if ("popup" in $$props2) $$invalidate(0, popup = $$props2.popup);
-    if ("disabled" in $$props2) $$invalidate(1, disabled = $$props2.disabled);
-    if ("$$scope" in $$props2) $$invalidate(3, $$scope = $$props2.$$scope);
-  };
-  return [popup, disabled, handleClick, $$scope, slots];
-}
-var ObsidianIconButton = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance3, create_fragment3, safe_not_equal, { popup: 0, disabled: 1 }, add_css);
-  }
-};
-var ObsidianIconButton_default = ObsidianIconButton;
 
 // src/ui/component/CustomDictionaryWordAdd.svelte
-function get_each_context(ctx, list, i) {
-  const child_ctx = ctx.slice();
-  child_ctx[26] = list[i];
-  return child_ctx;
+var import_obsidian8 = require("obsidian");
+
+// src/ui/component/ObsidianButton.svelte
+var root = from_html(`<button><!></button>`);
+function ObsidianButton($$anchor, $$props) {
+  let popup = prop($$props, "popup", 3, ""), disabled = prop($$props, "disabled", 3, false);
+  var button = root();
+  let classes;
+  var node = child(button);
+  snippet(node, () => $$props.children);
+  reset(button);
+  template_effect(() => {
+    set_attribute2(button, "aria-label", popup());
+    button.disabled = disabled();
+    classes = set_class(button, 1, "", null, classes, { "mod-cta": !disabled() });
+  });
+  delegated("click", button, function(...$$args) {
+    var _a5;
+    (_a5 = $$props.onclick) == null ? void 0 : _a5.apply(this, $$args);
+  });
+  append($$anchor, button);
 }
-function create_each_block(ctx) {
-  let option;
-  let t0_value = (
-    /*dictionary*/
-    ctx[26].path + ""
-  );
-  let t0;
-  let t1;
-  let option_value_value;
-  return {
-    c() {
-      option = element("option");
-      t0 = text(t0_value);
-      t1 = space();
-      option.__value = option_value_value = /*dictionary*/
-      ctx[26];
-      set_input_value(option, option.__value);
-    },
-    m(target, anchor) {
-      insert(target, option, anchor);
-      append(option, t0);
-      append(option, t1);
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*dictionaries*/
-      32 && t0_value !== (t0_value = /*dictionary*/
-      ctx2[26].path + "")) set_data(t0, t0_value);
-      if (dirty & /*dictionaries*/
-      32 && option_value_value !== (option_value_value = /*dictionary*/
-      ctx2[26])) {
-        option.__value = option_value_value;
-        set_input_value(option, option.__value);
-      }
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(option);
-      }
-    }
-  };
+delegate(["click"]);
+
+// src/ui/component/ObsidianIconButton.svelte
+var root2 = from_html(`<div class="wrapper svelte-1f0xyyy"><button style="background-color: transparent; padding: 0"><!></button></div>`);
+var $$css = {
+  hash: "svelte-1f0xyyy",
+  code: ".wrapper.svelte-1f0xyyy {display:flex;justify-content:center;margin:0;}.button-enabled.svelte-1f0xyyy:hover {\n    /*noinspection CssUnresolvedCustomProperty*/color:var(--interactive-accent);}.button-disabled.svelte-1f0xyyy {\n    /*noinspection CssUnresolvedCustomProperty*/color:var(--text-muted);}"
+};
+function ObsidianIconButton($$anchor, $$props) {
+  append_styles($$anchor, $$css);
+  let disabled = prop($$props, "disabled", 3, false);
+  var div = root2();
+  var button = child(div);
+  var node = child(button);
+  snippet(node, () => $$props.children);
+  reset(button);
+  reset(div);
+  template_effect(() => {
+    set_attribute2(button, "aria-label", $$props.popup);
+    button.disabled = disabled();
+    set_class(button, 1, clsx2(disabled() ? "button-disabled" : "button-enabled"), "svelte-1f0xyyy");
+  });
+  delegated("click", button, function(...$$args) {
+    var _a5;
+    (_a5 = $$props.onclick) == null ? void 0 : _a5.apply(this, $$args);
+  });
+  append($$anchor, div);
 }
-function create_default_slot_1(ctx) {
-  let file;
-  let current;
-  file = new File_default({});
-  return {
-    c() {
-      create_component(file.$$.fragment);
-    },
-    m(target, anchor) {
-      mount_component(file, target, anchor);
-      current = true;
-    },
-    i(local) {
-      if (current) return;
-      transition_in(file.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(file.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      destroy_component(file, detaching);
-    }
-  };
-}
-function create_if_block_1(ctx) {
-  let label;
-  let input;
-  let t;
-  let mounted;
-  let dispose;
-  return {
-    c() {
-      label = element("label");
-      input = element("input");
-      t = text("\n      Distinguish between display and insertion");
-      attr(input, "type", "checkbox");
-    },
-    m(target, anchor) {
-      insert(target, label, anchor);
-      append(label, input);
-      input.checked = /*useDisplayedWord*/
-      ctx[1];
-      append(label, t);
-      if (!mounted) {
-        dispose = listen(
-          input,
-          "change",
-          /*input_change_handler*/
-          ctx[21]
-        );
-        mounted = true;
-      }
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*useDisplayedWord*/
-      2) {
-        input.checked = /*useDisplayedWord*/
-        ctx2[1];
-      }
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(label);
-      }
-      mounted = false;
-      dispose();
-    }
-  };
-}
-function create_if_block(ctx) {
-  let h3;
-  let t1;
-  let textarea;
-  let mounted;
-  let dispose;
-  return {
-    c() {
-      h3 = element("h3");
-      h3.textContent = "Displayed Word";
-      t1 = space();
-      textarea = element("textarea");
-      set_style(textarea, "width", "100%");
-      attr(textarea, "rows", "3");
-    },
-    m(target, anchor) {
-      insert(target, h3, anchor);
-      insert(target, t1, anchor);
-      insert(target, textarea, anchor);
-      set_input_value(
-        textarea,
-        /*displayedWord*/
-        ctx[3]
-      );
-      ctx[23](textarea);
-      if (!mounted) {
-        dispose = listen(
-          textarea,
-          "input",
-          /*textarea_input_handler*/
-          ctx[22]
-        );
-        mounted = true;
-      }
-    },
-    p(ctx2, dirty) {
-      if (dirty & /*displayedWord*/
-      8) {
-        set_input_value(
-          textarea,
-          /*displayedWord*/
-          ctx2[3]
-        );
-      }
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(h3);
-        detach(t1);
-        detach(textarea);
-      }
-      ctx[23](null);
-      mounted = false;
-      dispose();
-    }
-  };
-}
-function create_default_slot(ctx) {
-  let t;
-  return {
-    c() {
-      t = text("Submit");
-    },
-    m(target, anchor) {
-      insert(target, t, anchor);
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(t);
-      }
-    }
-  };
-}
-function create_fragment4(ctx) {
-  let div2;
-  let h2;
-  let t1;
-  let h30;
-  let t3;
-  let div0;
-  let select2;
-  let t4;
-  let obsidianiconbutton;
-  let t5;
-  let h31;
-  let t6;
-  let t7;
-  let textarea0;
-  let t8;
-  let t9;
-  let t10;
-  let h32;
-  let t12;
-  let input;
-  let t13;
-  let h33;
-  let t15;
-  let textarea1;
-  let t16;
-  let div1;
-  let obsidianbutton;
-  let current;
-  let mounted;
-  let dispose;
-  let each_value = ensure_array_like(
-    /*dictionaries*/
-    ctx[5]
-  );
-  let each_blocks = [];
-  for (let i = 0; i < each_value.length; i += 1) {
-    each_blocks[i] = create_each_block(get_each_context(ctx, each_value, i));
-  }
-  obsidianiconbutton = new ObsidianIconButton_default({
-    props: {
-      popup: "Open the file",
-      $$slots: { default: [create_default_slot_1] },
-      $$scope: { ctx }
+delegate(["click"]);
+
+// src/ui/component/CustomDictionaryWordAdd.svelte
+var root3 = from_html(`<option> </option>`);
+var root_1 = from_html(`<span class="file-icon svelte-1jpcz38"></span>`);
+var root_2 = from_html(`<label><input type="checkbox"/> Distinguish between display and insertion</label>`);
+var root_3 = from_html(`<h3>Displayed Word</h3> <textarea style="width: 100%;" rows="3"></textarea>`, 1);
+var root_4 = from_html(`<div><h2>Add a word to a custom dictionary</h2> <h3>Dictionary</h3> <div style="display: flex; gap: 10px"><select class="dropdown"></select> <!></div> <h3> </h3> <textarea style="width: 100%;" rows="3"></textarea> <!> <!> <h3>Description</h3> <input type="text" style="width: 100%;"/> <h3>Aliases (for each line)</h3> <textarea style="width: 100%;" rows="3"></textarea> <div style="text-align: center; width: 100%; padding-top: 15px;"><!></div></div>`);
+var $$css2 = {
+  hash: "svelte-1jpcz38",
+  code: ".file-icon.svelte-1jpcz38 {display:contents;}.file-icon.svelte-1jpcz38 svg.svg-icon {width:24px;height:24px;stroke-width:2;color:inherit;}"
+};
+function CustomDictionaryWordAdd($$anchor, $$props) {
+  push($$props, true);
+  append_styles($$anchor, $$css2);
+  let selectedDictionary = prop($$props, "selectedDictionary", 7), inputWord = prop($$props, "inputWord", 7, ""), useDisplayedWord = prop($$props, "useDisplayedWord", 7, false), displayedWord = prop($$props, "displayedWord", 7, ""), description = prop($$props, "description", 7, ""), aliases = prop($$props, "aliases", 19, () => []), dividerForDisplay = prop($$props, "dividerForDisplay", 3, "");
+  let aliasesStr = user_derived(() => aliases().join("\n"));
+  let wordRef;
+  let displayedWordRef = state(void 0);
+  let enableSubmit = user_derived(() => inputWord().length > 0);
+  let firstWordTitle = user_derived(() => useDisplayedWord() ? "Inserted word" : "Word");
+  user_effect(() => {
+    var _a5;
+    if (useDisplayedWord()) {
+      (_a5 = get(displayedWordRef)) == null ? void 0 : _a5.focus();
     }
   });
-  obsidianiconbutton.$on(
-    "click",
-    /*click_handler*/
-    ctx[18]
-  );
-  let if_block0 = (
-    /*enableDisplayedWord*/
-    ctx[11] && create_if_block_1(ctx)
-  );
-  let if_block1 = (
-    /*useDisplayedWord*/
-    ctx[1] && create_if_block(ctx)
-  );
-  obsidianbutton = new ObsidianButton_default({
-    props: {
-      disabled: !/*enableSubmit*/
-      ctx[12],
-      $$slots: { default: [create_default_slot] },
-      $$scope: { ctx }
-    }
-  });
-  obsidianbutton.$on(
-    "click",
-    /*handleSubmit*/
-    ctx[13]
-  );
-  return {
-    c() {
-      div2 = element("div");
-      h2 = element("h2");
-      h2.textContent = "Add a word to a custom dictionary";
-      t1 = space();
-      h30 = element("h3");
-      h30.textContent = "Dictionary";
-      t3 = space();
-      div0 = element("div");
-      select2 = element("select");
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        each_blocks[i].c();
-      }
-      t4 = space();
-      create_component(obsidianiconbutton.$$.fragment);
-      t5 = space();
-      h31 = element("h3");
-      t6 = text(
-        /*firstWordTitle*/
-        ctx[10]
-      );
-      t7 = space();
-      textarea0 = element("textarea");
-      t8 = space();
-      if (if_block0) if_block0.c();
-      t9 = space();
-      if (if_block1) if_block1.c();
-      t10 = space();
-      h32 = element("h3");
-      h32.textContent = "Description";
-      t12 = space();
-      input = element("input");
-      t13 = space();
-      h33 = element("h3");
-      h33.textContent = "Aliases (for each line)";
-      t15 = space();
-      textarea1 = element("textarea");
-      t16 = space();
-      div1 = element("div");
-      create_component(obsidianbutton.$$.fragment);
-      attr(select2, "class", "dropdown");
-      if (
-        /*selectedDictionary*/
-        ctx[2] === void 0
-      ) add_render_callback(() => (
-        /*select_change_handler*/
-        ctx[17].call(select2)
-      ));
-      set_style(div0, "display", "flex");
-      set_style(div0, "gap", "10px");
-      set_style(textarea0, "width", "100%");
-      attr(textarea0, "rows", "3");
-      attr(input, "type", "text");
-      set_style(input, "width", "100%");
-      set_style(textarea1, "width", "100%");
-      attr(textarea1, "rows", "3");
-      set_style(div1, "text-align", "center");
-      set_style(div1, "width", "100%");
-      set_style(div1, "padding-top", "15px");
-    },
-    m(target, anchor) {
-      insert(target, div2, anchor);
-      append(div2, h2);
-      append(div2, t1);
-      append(div2, h30);
-      append(div2, t3);
-      append(div2, div0);
-      append(div0, select2);
-      for (let i = 0; i < each_blocks.length; i += 1) {
-        if (each_blocks[i]) {
-          each_blocks[i].m(select2, null);
-        }
-      }
-      select_option(
-        select2,
-        /*selectedDictionary*/
-        ctx[2],
-        true
-      );
-      append(div0, t4);
-      mount_component(obsidianiconbutton, div0, null);
-      append(div2, t5);
-      append(div2, h31);
-      append(h31, t6);
-      append(div2, t7);
-      append(div2, textarea0);
-      set_input_value(
-        textarea0,
-        /*inputWord*/
-        ctx[0]
-      );
-      ctx[20](textarea0);
-      append(div2, t8);
-      if (if_block0) if_block0.m(div2, null);
-      append(div2, t9);
-      if (if_block1) if_block1.m(div2, null);
-      append(div2, t10);
-      append(div2, h32);
-      append(div2, t12);
-      append(div2, input);
-      set_input_value(
-        input,
-        /*description*/
-        ctx[4]
-      );
-      append(div2, t13);
-      append(div2, h33);
-      append(div2, t15);
-      append(div2, textarea1);
-      set_input_value(
-        textarea1,
-        /*aliasesStr*/
-        ctx[8]
-      );
-      append(div2, t16);
-      append(div2, div1);
-      mount_component(obsidianbutton, div1, null);
-      current = true;
-      if (!mounted) {
-        dispose = [
-          listen(
-            select2,
-            "change",
-            /*select_change_handler*/
-            ctx[17]
-          ),
-          listen(
-            textarea0,
-            "input",
-            /*textarea0_input_handler*/
-            ctx[19]
-          ),
-          listen(
-            input,
-            "input",
-            /*input_input_handler*/
-            ctx[24]
-          ),
-          listen(
-            textarea1,
-            "input",
-            /*textarea1_input_handler*/
-            ctx[25]
-          )
-        ];
-        mounted = true;
-      }
-    },
-    p(ctx2, [dirty]) {
-      if (dirty & /*dictionaries*/
-      32) {
-        each_value = ensure_array_like(
-          /*dictionaries*/
-          ctx2[5]
-        );
-        let i;
-        for (i = 0; i < each_value.length; i += 1) {
-          const child_ctx = get_each_context(ctx2, each_value, i);
-          if (each_blocks[i]) {
-            each_blocks[i].p(child_ctx, dirty);
-          } else {
-            each_blocks[i] = create_each_block(child_ctx);
-            each_blocks[i].c();
-            each_blocks[i].m(select2, null);
-          }
-        }
-        for (; i < each_blocks.length; i += 1) {
-          each_blocks[i].d(1);
-        }
-        each_blocks.length = each_value.length;
-      }
-      if (dirty & /*selectedDictionary, dictionaries*/
-      36) {
-        select_option(
-          select2,
-          /*selectedDictionary*/
-          ctx2[2]
-        );
-      }
-      const obsidianiconbutton_changes = {};
-      if (dirty & /*$$scope*/
-      536870912) {
-        obsidianiconbutton_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      obsidianiconbutton.$set(obsidianiconbutton_changes);
-      if (!current || dirty & /*firstWordTitle*/
-      1024) set_data(
-        t6,
-        /*firstWordTitle*/
-        ctx2[10]
-      );
-      if (dirty & /*inputWord*/
-      1) {
-        set_input_value(
-          textarea0,
-          /*inputWord*/
-          ctx2[0]
-        );
-      }
-      if (
-        /*enableDisplayedWord*/
-        ctx2[11]
-      ) {
-        if (if_block0) {
-          if_block0.p(ctx2, dirty);
-        } else {
-          if_block0 = create_if_block_1(ctx2);
-          if_block0.c();
-          if_block0.m(div2, t9);
-        }
-      } else if (if_block0) {
-        if_block0.d(1);
-        if_block0 = null;
-      }
-      if (
-        /*useDisplayedWord*/
-        ctx2[1]
-      ) {
-        if (if_block1) {
-          if_block1.p(ctx2, dirty);
-        } else {
-          if_block1 = create_if_block(ctx2);
-          if_block1.c();
-          if_block1.m(div2, t10);
-        }
-      } else if (if_block1) {
-        if_block1.d(1);
-        if_block1 = null;
-      }
-      if (dirty & /*description*/
-      16 && input.value !== /*description*/
-      ctx2[4]) {
-        set_input_value(
-          input,
-          /*description*/
-          ctx2[4]
-        );
-      }
-      if (dirty & /*aliasesStr*/
-      256) {
-        set_input_value(
-          textarea1,
-          /*aliasesStr*/
-          ctx2[8]
-        );
-      }
-      const obsidianbutton_changes = {};
-      if (dirty & /*enableSubmit*/
-      4096) obsidianbutton_changes.disabled = !/*enableSubmit*/
-      ctx2[12];
-      if (dirty & /*$$scope*/
-      536870912) {
-        obsidianbutton_changes.$$scope = { dirty, ctx: ctx2 };
-      }
-      obsidianbutton.$set(obsidianbutton_changes);
-    },
-    i(local) {
-      if (current) return;
-      transition_in(obsidianiconbutton.$$.fragment, local);
-      transition_in(obsidianbutton.$$.fragment, local);
-      current = true;
-    },
-    o(local) {
-      transition_out(obsidianiconbutton.$$.fragment, local);
-      transition_out(obsidianbutton.$$.fragment, local);
-      current = false;
-    },
-    d(detaching) {
-      if (detaching) {
-        detach(div2);
-      }
-      destroy_each(each_blocks, detaching);
-      destroy_component(obsidianiconbutton);
-      ctx[20](null);
-      if (if_block0) if_block0.d();
-      if (if_block1) if_block1.d();
-      destroy_component(obsidianbutton);
-      mounted = false;
-      run_all(dispose);
-    }
-  };
-}
-function instance4($$self, $$props, $$invalidate) {
-  let enableSubmit;
-  let enableDisplayedWord;
-  let firstWordTitle;
-  let { dictionaries } = $$props;
-  let { selectedDictionary } = $$props;
-  let { inputWord = "" } = $$props;
-  let { useDisplayedWord = false } = $$props;
-  let { displayedWord = "" } = $$props;
-  let { description = "" } = $$props;
-  let { aliases = [] } = $$props;
-  let { dividerForDisplay = "" } = $$props;
-  let { onSubmit } = $$props;
-  let { onClickFileIcon } = $$props;
-  let aliasesStr = aliases.join("\n");
-  let wordRef = null;
-  let displayedWordRef = null;
   const handleSubmit = () => {
-    onSubmit(selectedDictionary.path, {
-      value: displayedWord || inputWord,
-      description,
-      aliases: aliasesStr.split("\n"),
+    $$props.onSubmit(selectedDictionary().path, {
+      value: displayedWord() || inputWord(),
+      description: description(),
+      aliases: get(aliasesStr).split("\n"),
       type: "customDictionary",
-      createdPath: selectedDictionary.path,
-      insertedText: displayedWord ? inputWord : void 0
+      createdPath: selectedDictionary().path,
+      insertedText: displayedWord() ? inputWord() : void 0
     });
   };
   onMount(() => {
-    setTimeout(
-      () => wordRef === null || wordRef === void 0 ? void 0 : wordRef.focus(),
-      50
-    );
+    const timer = setTimeout(() => wordRef.focus(), 50);
+    return () => clearTimeout(timer);
   });
-  function select_change_handler() {
-    selectedDictionary = select_value(this);
-    $$invalidate(2, selectedDictionary);
-    $$invalidate(5, dictionaries);
-  }
-  const click_handler = () => onClickFileIcon(selectedDictionary.path);
-  function textarea0_input_handler() {
-    inputWord = this.value;
-    $$invalidate(0, inputWord);
-  }
-  function textarea0_binding($$value) {
-    binding_callbacks[$$value ? "unshift" : "push"](() => {
-      wordRef = $$value;
-      $$invalidate(9, wordRef);
-    });
-  }
-  function input_change_handler() {
-    useDisplayedWord = this.checked;
-    $$invalidate(1, useDisplayedWord);
-  }
-  function textarea_input_handler() {
-    displayedWord = this.value;
-    $$invalidate(3, displayedWord);
-  }
-  function textarea_binding($$value) {
-    binding_callbacks[$$value ? "unshift" : "push"](() => {
-      displayedWordRef = $$value;
-      $$invalidate(7, displayedWordRef);
-    });
-  }
-  function input_input_handler() {
-    description = this.value;
-    $$invalidate(4, description);
-  }
-  function textarea1_input_handler() {
-    aliasesStr = this.value;
-    $$invalidate(8, aliasesStr);
-  }
-  $$self.$$set = ($$props2) => {
-    if ("dictionaries" in $$props2) $$invalidate(5, dictionaries = $$props2.dictionaries);
-    if ("selectedDictionary" in $$props2) $$invalidate(2, selectedDictionary = $$props2.selectedDictionary);
-    if ("inputWord" in $$props2) $$invalidate(0, inputWord = $$props2.inputWord);
-    if ("useDisplayedWord" in $$props2) $$invalidate(1, useDisplayedWord = $$props2.useDisplayedWord);
-    if ("displayedWord" in $$props2) $$invalidate(3, displayedWord = $$props2.displayedWord);
-    if ("description" in $$props2) $$invalidate(4, description = $$props2.description);
-    if ("aliases" in $$props2) $$invalidate(14, aliases = $$props2.aliases);
-    if ("dividerForDisplay" in $$props2) $$invalidate(15, dividerForDisplay = $$props2.dividerForDisplay);
-    if ("onSubmit" in $$props2) $$invalidate(16, onSubmit = $$props2.onSubmit);
-    if ("onClickFileIcon" in $$props2) $$invalidate(6, onClickFileIcon = $$props2.onClickFileIcon);
-  };
-  $$self.$$.update = () => {
-    if ($$self.$$.dirty & /*inputWord*/
-    1) {
-      $: $$invalidate(12, enableSubmit = inputWord.length > 0);
-    }
-    if ($$self.$$.dirty & /*dividerForDisplay*/
-    32768) {
-      $: $$invalidate(11, enableDisplayedWord = Boolean(dividerForDisplay));
-    }
-    if ($$self.$$.dirty & /*useDisplayedWord*/
-    2) {
-      $: $$invalidate(10, firstWordTitle = useDisplayedWord ? "Inserted word" : "Word");
-    }
-    if ($$self.$$.dirty & /*useDisplayedWord, displayedWordRef*/
-    130) {
-      $: {
-        if (useDisplayedWord) {
-          displayedWordRef === null || displayedWordRef === void 0 ? void 0 : displayedWordRef.focus();
-        }
+  var div = root_4();
+  var div_1 = sibling(child(div), 4);
+  var select2 = child(div_1);
+  each(select2, 21, () => $$props.dictionaries, index, ($$anchor2, dictionary) => {
+    var option = root3();
+    var text2 = only_child(option, true);
+    var option_value = {};
+    template_effect(() => {
+      var _a5;
+      set_text(text2, get(dictionary).path);
+      if (option_value !== (option_value = get(dictionary))) {
+        option.value = (_a5 = option.__value = option_value) != null ? _a5 : "";
       }
-    }
-  };
-  return [
-    inputWord,
-    useDisplayedWord,
-    selectedDictionary,
-    displayedWord,
-    description,
-    dictionaries,
-    onClickFileIcon,
-    displayedWordRef,
-    aliasesStr,
-    wordRef,
-    firstWordTitle,
-    enableDisplayedWord,
-    enableSubmit,
-    handleSubmit,
-    aliases,
-    dividerForDisplay,
-    onSubmit,
-    select_change_handler,
-    click_handler,
-    textarea0_input_handler,
-    textarea0_binding,
-    input_change_handler,
-    textarea_input_handler,
-    textarea_binding,
-    input_input_handler,
-    textarea1_input_handler
-  ];
-}
-var CustomDictionaryWordAdd = class extends SvelteComponent {
-  constructor(options) {
-    super();
-    init(this, options, instance4, create_fragment4, safe_not_equal, {
-      dictionaries: 5,
-      selectedDictionary: 2,
-      inputWord: 0,
-      useDisplayedWord: 1,
-      displayedWord: 3,
-      description: 4,
-      aliases: 14,
-      dividerForDisplay: 15,
-      onSubmit: 16,
-      onClickFileIcon: 6
+    });
+    append($$anchor2, option);
+  });
+  reset(select2);
+  init_select(select2);
+  var node = sibling(select2, 2);
+  ObsidianIconButton(node, {
+    popup: "Open the file",
+    onclick: () => $$props.onClickFileIcon(selectedDictionary().path),
+    children: ($$anchor2, $$slotProps) => {
+      var span = root_1();
+      attach(span, () => (el) => (0, import_obsidian8.setIcon)(el, "file"));
+      append($$anchor2, span);
+    },
+    $$slots: { default: true }
+  });
+  reset(div_1);
+  var h3 = sibling(div_1, 2);
+  var text_1 = only_child(h3, true);
+  var textarea = sibling(h3, 2);
+  remove_textarea_child(textarea);
+  bind_this(textarea, ($$value) => wordRef = $$value, () => wordRef);
+  var node_1 = sibling(textarea, 2);
+  {
+    var consequent = ($$anchor2) => {
+      var label = root_2();
+      var input = child(label);
+      remove_input_defaults(input);
+      next();
+      reset(label);
+      bind_checked(input, useDisplayedWord);
+      append($$anchor2, label);
+    };
+    if_block(node_1, ($$render) => {
+      if (dividerForDisplay()) $$render(consequent);
     });
   }
-};
-var CustomDictionaryWordAdd_default = CustomDictionaryWordAdd;
+  var node_2 = sibling(node_1, 2);
+  {
+    var consequent_1 = ($$anchor2) => {
+      var fragment = root_3();
+      var textarea_1 = sibling(first_child(fragment), 2);
+      remove_textarea_child(textarea_1);
+      bind_this(textarea_1, ($$value) => set(displayedWordRef, $$value), () => get(displayedWordRef));
+      bind_value(textarea_1, displayedWord);
+      append($$anchor2, fragment);
+    };
+    if_block(node_2, ($$render) => {
+      if (useDisplayedWord()) $$render(consequent_1);
+    });
+  }
+  var input_1 = sibling(node_2, 4);
+  remove_input_defaults(input_1);
+  var textarea_2 = sibling(input_1, 4);
+  remove_textarea_child(textarea_2);
+  var div_2 = sibling(textarea_2, 2);
+  var node_3 = child(div_2);
+  {
+    let $0 = user_derived(() => !get(enableSubmit));
+    ObsidianButton(node_3, {
+      get disabled() {
+        return get($0);
+      },
+      onclick: handleSubmit,
+      children: ($$anchor2, $$slotProps) => {
+        next();
+        var text_2 = text("Submit");
+        append($$anchor2, text_2);
+      },
+      $$slots: { default: true }
+    });
+  }
+  reset(div_2);
+  reset(div);
+  template_effect(() => set_text(text_1, get(firstWordTitle)));
+  bind_select_value(select2, selectedDictionary);
+  bind_value(textarea, inputWord);
+  bind_value(input_1, description);
+  bind_value(textarea_2, () => get(aliasesStr), ($$value) => set(aliasesStr, $$value));
+  append($$anchor, div);
+  pop();
+}
 
 // src/ui/CustomDictionaryWordAddModal.ts
-var CustomDictionaryWordAddModal = class extends import_obsidian8.Modal {
+var CustomDictionaryWordAddModal = class extends import_obsidian9.Modal {
   constructor(app, dictionaryPaths, initialValue = "", dividerForDisplay = "", onSubmit) {
     super(app);
     const appHelper = new AppHelper(app);
     const dictionaries = dictionaryPaths.map((x) => ({ id: x, path: x }));
     const { contentEl } = this;
-    this.component = new CustomDictionaryWordAdd_default({
+    this.component = mount(CustomDictionaryWordAdd, {
       target: contentEl,
       props: {
         dictionaries,
@@ -10660,7 +17415,7 @@ var CustomDictionaryWordAddModal = class extends import_obsidian8.Modal {
         onClickFileIcon: (dictionaryPath) => {
           const markdownFile = appHelper.getMarkdownFileByPath(dictionaryPath);
           if (!markdownFile) {
-            new import_obsidian8.Notice(`Can't open ${dictionaryPath}`);
+            new import_obsidian9.Notice(`Can't open ${dictionaryPath}`);
             return;
           }
           this.close();
@@ -10671,7 +17426,7 @@ var CustomDictionaryWordAddModal = class extends import_obsidian8.Modal {
   }
   onClose() {
     super.onClose();
-    this.component.$destroy();
+    void unmount(this.component);
   }
 };
 
@@ -10726,85 +17481,85 @@ var ProviderStatusBar = class _ProviderStatusBar {
     );
   }
   setOnClickStrategyListener(listener) {
-    var _a2;
-    (_a2 = this.matchStrategy) == null ? void 0 : _a2.addEventListener("click", listener);
+    var _a5;
+    (_a5 = this.matchStrategy) == null ? void 0 : _a5.addEventListener("click", listener);
   }
   setOnClickComplementAutomatically(listener) {
-    var _a2;
-    (_a2 = this.complementAutomatically) == null ? void 0 : _a2.addEventListener("click", listener);
+    var _a5;
+    (_a5 = this.complementAutomatically) == null ? void 0 : _a5.addEventListener("click", listener);
   }
   setCurrentFileDisabled() {
-    var _a2;
-    (_a2 = this.currentFile) == null ? void 0 : _a2.setText("---");
+    var _a5;
+    (_a5 = this.currentFile) == null ? void 0 : _a5.setText("---");
   }
   setCurrentVaultDisabled() {
-    var _a2;
-    (_a2 = this.currentVault) == null ? void 0 : _a2.setText("---");
+    var _a5;
+    (_a5 = this.currentVault) == null ? void 0 : _a5.setText("---");
   }
   setCustomDictionaryDisabled() {
-    var _a2;
-    (_a2 = this.customDictionary) == null ? void 0 : _a2.setText("---");
+    var _a5;
+    (_a5 = this.customDictionary) == null ? void 0 : _a5.setText("---");
   }
   setInternalLinkDisabled() {
-    var _a2;
-    (_a2 = this.internalLink) == null ? void 0 : _a2.setText("---");
+    var _a5;
+    (_a5 = this.internalLink) == null ? void 0 : _a5.setText("---");
   }
   setFrontMatterDisabled() {
-    var _a2;
-    (_a2 = this.frontMatter) == null ? void 0 : _a2.setText("---");
+    var _a5;
+    (_a5 = this.frontMatter) == null ? void 0 : _a5.setText("---");
   }
   setCurrentFileIndexing() {
-    var _a2;
-    (_a2 = this.currentFile) == null ? void 0 : _a2.setText("indexing...");
+    var _a5;
+    (_a5 = this.currentFile) == null ? void 0 : _a5.setText("indexing...");
   }
   setCurrentVaultIndexing() {
-    var _a2;
-    (_a2 = this.currentVault) == null ? void 0 : _a2.setText("indexing...");
+    var _a5;
+    (_a5 = this.currentVault) == null ? void 0 : _a5.setText("indexing...");
   }
   setCustomDictionaryIndexing() {
-    var _a2;
-    (_a2 = this.customDictionary) == null ? void 0 : _a2.setText("indexing...");
+    var _a5;
+    (_a5 = this.customDictionary) == null ? void 0 : _a5.setText("indexing...");
   }
   setInternalLinkIndexing() {
-    var _a2;
-    (_a2 = this.internalLink) == null ? void 0 : _a2.setText("indexing...");
+    var _a5;
+    (_a5 = this.internalLink) == null ? void 0 : _a5.setText("indexing...");
   }
   setFrontMatterIndexing() {
-    var _a2;
-    (_a2 = this.frontMatter) == null ? void 0 : _a2.setText("indexing...");
+    var _a5;
+    (_a5 = this.frontMatter) == null ? void 0 : _a5.setText("indexing...");
   }
   setCurrentFileIndexed(count) {
-    var _a2;
-    (_a2 = this.currentFile) == null ? void 0 : _a2.setText(String(count));
+    var _a5;
+    (_a5 = this.currentFile) == null ? void 0 : _a5.setText(String(count));
   }
   setCurrentVaultIndexed(count) {
-    var _a2;
-    (_a2 = this.currentVault) == null ? void 0 : _a2.setText(String(count));
+    var _a5;
+    (_a5 = this.currentVault) == null ? void 0 : _a5.setText(String(count));
   }
   setCustomDictionaryIndexed(count) {
-    var _a2;
-    (_a2 = this.customDictionary) == null ? void 0 : _a2.setText(String(count));
+    var _a5;
+    (_a5 = this.customDictionary) == null ? void 0 : _a5.setText(String(count));
   }
   setInternalLinkIndexed(count) {
-    var _a2;
-    (_a2 = this.internalLink) == null ? void 0 : _a2.setText(String(count));
+    var _a5;
+    (_a5 = this.internalLink) == null ? void 0 : _a5.setText(String(count));
   }
   setFrontMatterIndexed(count) {
-    var _a2;
-    (_a2 = this.frontMatter) == null ? void 0 : _a2.setText(String(count));
+    var _a5;
+    (_a5 = this.frontMatter) == null ? void 0 : _a5.setText(String(count));
   }
   setMatchStrategy(strategy) {
-    var _a2;
-    (_a2 = this.matchStrategy) == null ? void 0 : _a2.setText(strategy.name);
+    var _a5;
+    (_a5 = this.matchStrategy) == null ? void 0 : _a5.setText(strategy.name);
   }
   setComplementAutomatically(automatically) {
-    var _a2;
-    (_a2 = this.complementAutomatically) == null ? void 0 : _a2.setText(automatically ? "auto" : "manual");
+    var _a5;
+    (_a5 = this.complementAutomatically) == null ? void 0 : _a5.setText(automatically ? "auto" : "manual");
   }
 };
 
 // src/main.ts
-var VariousComponents = class extends import_obsidian9.Plugin {
+var VariousComponents = class extends import_obsidian10.Plugin {
   onunload() {
     super.onunload();
     this.suggester.unregister();
@@ -10841,13 +17596,13 @@ var VariousComponents = class extends import_obsidian9.Plugin {
     this.statusBar.setOnClickComplementAutomatically(async () => {
       await this.settingTab.toggleComplementAutomatically();
     });
-    const debouncedSaveData = (0, import_obsidian9.debounce)(async () => {
-      var _a2, _b;
+    const debouncedSaveData = (0, import_obsidian10.debounce)(async () => {
+      var _a5, _b2;
       await this.appHelper.saveJson(
-        (0, import_obsidian9.normalizePath)(
+        (0, import_obsidian10.normalizePath)(
           this.settings.intelligentSuggestionPrioritization.historyFilePath || DEFAULT_HISTORIES_PATH
         ),
-        (_b = (_a2 = this.suggester.selectionHistoryStorage) == null ? void 0 : _a2.data) != null ? _b : {},
+        (_b2 = (_a5 = this.suggester.selectionHistoryStorage) == null ? void 0 : _a5.data) != null ? _b2 : {},
         this.settings.intelligentSuggestionPrioritization.prettyPrintHistoryFile ? 2 : void 0
       );
     }, 5e3);
@@ -10931,7 +17686,7 @@ var VariousComponents = class extends import_obsidian9.Plugin {
         await navigator.clipboard.writeText(
           this.settingTab.getPluginSettingsAsJsonString()
         );
-        new import_obsidian9.Notice("Copy settings of Various Complements");
+        new import_obsidian10.Notice("Copy settings of Various Complements");
       }
     });
   }
@@ -10979,14 +17734,14 @@ var VariousComponents = class extends import_obsidian9.Plugin {
           caretSymbol: this.settings.caretLocationSymbolAfterComplement
         };
         if (provider.wordByValue[word.value]) {
-          new import_obsidian9.Notice(`\u26A0 ${word.value} already exists`, 0);
+          new import_obsidian10.Notice(`\u26A0 ${word.value} already exists`, 0);
           return;
         }
         await provider.addWordWithDictionary(word, dictionaryPath, {
           emoji: this.settings.matchingWithoutEmoji,
           accentsDiacritics: this.settings.treatAccentDiacriticsAsAlphabeticCharacters
         });
-        new import_obsidian9.Notice(`Added ${word.value}`);
+        new import_obsidian10.Notice(`Added ${word.value}`);
         modal.close();
       }
     );

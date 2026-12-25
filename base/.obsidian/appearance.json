@@ -7,8 +7,8 @@
   "theme": "system",
   "interfaceFontFamily": "JetBrainsMono Nerd Font Mono",
   "baseFontSizeAction": true,
-  "textFontFamily": "JetBrainsMonoNL Nerd Font Mono",
-  "monospaceFontFamily": "JetBrainsMonoNL Nerd Font Mono",
+  "textFontFamily": "JetBrainsMono Nerd Font Mono",
+  "monospaceFontFamily": "JetBrainsMono Nerd Font Mono",
   "enabledCssSnippets": [],
   "showRibbon": true
 }

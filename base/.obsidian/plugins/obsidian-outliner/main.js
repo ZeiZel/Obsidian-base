@@ -38,8 +38,9 @@ typeof SuppressedError === "function" ? SuppressedError : function (error, suppr
 };
 
 class MoveCursorToPreviousUnfoldedLine {
-    constructor(root) {
+    constructor(root, getLineEnd) {
         this.root = root;
+        this.getLineEnd = getLineEnd;
         this.stopPropagation = false;
         this.updated = false;
     }
@@ -57,9 +58,10 @@ class MoveCursorToPreviousUnfoldedLine {
         const list = this.root.getListUnderCursor();
         const cursor = this.root.getCursor();
         const lines = list.getLinesInfo();
-        const lineNo = lines.findIndex((l) => {
-            return (cursor.ch === l.from.ch + list.getCheckboxLength() &&
-                cursor.line === l.from.line);
+        const lineNo = lines.findIndex((l, i) => {
+            // Only the item's first line has the checkbox; note lines start at their text
+            const contentStart = l.from.ch + (i === 0 ? list.getCheckboxLength() : 0);
+            return cursor.ch === contentStart && cursor.line === l.from.line;
         });
         if (lineNo === 0) {
             this.moveCursorToPreviousUnfoldedItem(root, cursor);
@@ -76,6 +78,12 @@ class MoveCursorToPreviousUnfoldedLine {
     moveCursorToPreviousUnfoldedItem(root, cursor) {
         const prev = root.getListUnderLine(cursor.line - 1);
         if (!prev) {
+            // The first item of a list has no previous item: leave the list.
+            if (this.getLineEnd && cursor.line > 0) {
+                this.stopPropagation = true;
+                this.updated = true;
+                root.replaceCursor(this.getLineEnd(cursor.line - 1));
+            }
             return;
         }
         this.stopPropagation = true;
@@ -174,6 +182,18 @@ class MyEditor {
     triggerOnKeyDown(e) {
         view.runScopeHandlers(this.view, e, "editor");
     }
+    isImageEmbedSelected() {
+        var _a, _b;
+        const viewDom = (_a = this.view) === null || _a === void 0 ? void 0 : _a.dom;
+        if (!viewDom) {
+            return false;
+        }
+        if ((_b = viewDom.parentElement) === null || _b === void 0 ? void 0 : _b.classList.contains("mod-image-selected")) {
+            return true;
+        }
+        const contentDom = this.view.contentDOM;
+        return Array.from(contentDom.querySelectorAll(".image-embed.is-selected")).some((selected) => selected.closest(".cm-content") === contentDom);
+    }
     getZoomRange() {
         if (!window.ObsidianZoomPlugin) {
             return null;
@@ -229,7 +249,10 @@ class ArrowLeftAndCtrlArrowLeftBehaviourOverride {
                 !this.imeDetector.isOpened());
         };
         this.run = (editor) => {
-            return this.operationPerformer.perform((root) => new MoveCursorToPreviousUnfoldedLine(root), editor);
+            return this.operationPerformer.perform((root) => new MoveCursorToPreviousUnfoldedLine(root, (line) => ({
+                line,
+                ch: editor.getLine(line).length,
+            })), editor);
         };
     }
     load() {
@@ -271,16 +294,49 @@ function isRangesIntersects(a, b) {
     return cmpPos(a[1], b[0]) >= 0 && cmpPos(a[0], b[1]) <= 0;
 }
 function recalculateNumericBullets(root) {
+    const selections = root.getSelections();
+    const positionsByLine = new Map();
+    for (const { anchor, head } of selections) {
+        for (const pos of [anchor, head]) {
+            const positions = positionsByLine.get(pos.line) || [];
+            positions.push(pos);
+            positionsByLine.set(pos.line, positions);
+        }
+    }
+    function renumber(list, bullet, line) {
+        const oldBullet = list.getBullet();
+        const diff = bullet.length - oldBullet.length;
+        list.replateBullet(bullet);
+        if (diff === 0) {
+            return;
+        }
+        const bulletStart = list.getFirstLineIndent().length;
+        const oldBulletEnd = bulletStart + oldBullet.length;
+        const newBulletEnd = bulletStart + bullet.length;
+        for (const pos of positionsByLine.get(line) || []) {
+            if (pos.ch >= oldBulletEnd) {
+                // Keep the marker's right boundary and its following text together.
+                pos.ch += diff;
+            }
+            else if (pos.ch > bulletStart) {
+                // Positions inside a shortened marker must not move into the text.
+                pos.ch = Math.min(pos.ch, newBulletEnd);
+            }
+        }
+    }
+    let line = root.getContentStart().line;
     function visit(parent) {
         let index = 1;
         for (const child of parent.getChildren()) {
             if (/\d+\./.test(child.getBullet())) {
-                child.replateBullet(`${index++}.`);
+                renumber(child, `${index++}.`, line);
             }
+            line += child.getLineCount();
             visit(child);
         }
     }
     visit(root);
+    root.replaceSelections(selections);
 }
 let idSeq = 0;
 class List {
@@ -1296,6 +1352,7 @@ class DragAndDrop {
         const pos = editor.offsetToPos(posOffset);
         const root = this.parser.parse(editor, pos);
         if (!root) {
+            new obsidian.Notice("Outliner cannot drag this list structure. Check indented text or code blocks, or move the item with cut and paste.", 5000);
             return;
         }
         const list = root.getListUnderLine(pos.line);
@@ -1352,7 +1409,7 @@ class DragAndDrop {
             new obsidian.Notice(`The item cannot be moved. The page content changed during the move.`, 5000);
             return;
         }
-        this.operationPerformer.eval(root, new MoveListToDifferentPosition(root, list, dropVariant.placeToMove, dropVariant.whereToMove, this.obisidian.getDefaultIndentChars()), editor);
+        this.operationPerformer.applyOperation(root, new MoveListToDifferentPosition(root, list, dropVariant.placeToMove, dropVariant.whereToMove, this.obisidian.getDefaultIndentChars()), editor);
     }
     highlightDraggingLines() {
         const { state } = this;
@@ -1779,7 +1836,7 @@ class EditorSelectionsBehaviourOverride {
                 return;
             }
             if (this.settings.expandSelection) {
-                const { shouldStopPropagation } = this.operationPerformer.eval(root, new ExpandSelectionToFullItems(root), editor);
+                const { shouldStopPropagation } = this.operationPerformer.applyOperation(root, new ExpandSelectionToFullItems(root), editor);
                 if (shouldStopPropagation) {
                     return;
                 }
@@ -1788,12 +1845,12 @@ class EditorSelectionsBehaviourOverride {
                 return;
             }
             {
-                const { shouldStopPropagation } = this.operationPerformer.eval(root, new KeepCursorOutsideFoldedLines(root), editor);
+                const { shouldStopPropagation } = this.operationPerformer.applyOperation(root, new KeepCursorOutsideFoldedLines(root), editor);
                 if (shouldStopPropagation) {
                     return;
                 }
             }
-            this.operationPerformer.eval(root, new KeepCursorWithinListContent(root), editor);
+            this.operationPerformer.applyOperation(root, new KeepCursorWithinListContent(root), editor);
         };
     }
     load() {
@@ -1859,6 +1916,7 @@ class CreateNewItem {
         return this.skippedInsideCodeblock;
     }
     perform() {
+        var _a, _b;
         const { root } = this;
         if (!root.hasSingleSelection()) {
             return;
@@ -1881,7 +1939,7 @@ class CreateNewItem {
         if (cursor.ch < lineUnderCursor.from.ch) {
             return;
         }
-        const { oldLines, newLines } = lines.reduce((acc, line) => {
+        let { oldLines, newLines } = lines.reduce((acc, line) => {
             if (cursor.line > line.from.line) {
                 acc.oldLines.push(line.text);
             }
@@ -1928,7 +1986,25 @@ class CreateNewItem {
         const spaceAfterBullet = onChildLevel && hasChildren
             ? list.getChildren()[0].getSpaceAfterBullet()
             : list.getSpaceAfterBullet();
-        const prefix = oldLines[0].match(checkboxRe) ? "[ ] " : "";
+        const checkbox = (_b = (_a = new RegExp(`^${checkboxRe}`).exec(lines[0].text)) === null || _a === void 0 ? void 0 : _a[0]) !== null && _b !== void 0 ? _b : "";
+        const atContentStart = oldLines[0] === checkbox;
+        const afterCheckboxWhitespace = checkbox.length > 0 &&
+            oldLines[0].startsWith(checkbox) &&
+            /^[ \t]*$/.test(oldLines[0].slice(checkbox.length));
+        const insertBefore = this.after &&
+            (!zoomRange || lines[0].from.line !== zoomRange.from.line) &&
+            !onChildLevel &&
+            selection.from === selection.to &&
+            cursor.line === lines[0].from.line &&
+            (atContentStart || afterCheckboxWhitespace) &&
+            newLines.some((line) => line.length > 0);
+        // Before any task text, insert above the untouched item, preserving its
+        // checkbox, spacing, notes, children and folding state instead of splitting.
+        if (insertBefore) {
+            oldLines = lines.map((line) => line.text);
+            newLines = [""];
+        }
+        const prefix = new RegExp(`^${checkboxRe}`).test(oldLines[0]) ? "[ ] " : "";
         const newList = new List(list.getRoot(), indent, bullet, prefix, spaceAfterBullet, prefix + newLines.shift(), false);
         if (newLines.length > 0) {
             newList.setNotesIndent(list.getNotesIndent());
@@ -1940,14 +2016,14 @@ class CreateNewItem {
             list.addBeforeAll(newList);
         }
         else {
-            if (this.after && (!childIsFolded || !endOfLine)) {
+            if (this.after && !insertBefore && (!childIsFolded || !endOfLine)) {
                 const children = list.getChildren();
                 for (const child of children) {
                     list.removeChild(child);
                     newList.addAfterAll(child);
                 }
             }
-            if (this.after) {
+            if (this.after && !insertBefore) {
                 list.getParent().addAfter(list, newList);
             }
             else {
@@ -1955,10 +2031,16 @@ class CreateNewItem {
             }
         }
         list.replaceLines(oldLines);
-        const newListStart = newList.getFirstLineContentStart();
+        // Extra spaces/tabs count as content characters: only offset zero keeps
+        // typing above; an offset cursor stays at its original position below.
+        const keepCursorOnOriginal = insertBefore && !atContentStart;
+        const cursorStart = (keepCursorOnOriginal ? list : newList).getFirstLineContentStart();
         root.replaceCursor({
-            line: newListStart.line,
-            ch: newListStart.ch + prefix.length,
+            line: cursorStart.line,
+            ch: cursorStart.ch +
+                (keepCursorOnOriginal
+                    ? selection.from - lines[0].from.ch
+                    : prefix.length),
         });
         recalculateNumericBullets(root);
     }
@@ -2065,8 +2147,11 @@ class EnterBehaviourOverride {
         this.obsidianSettings = obsidianSettings;
         this.parser = parser;
         this.operationPerformer = operationPerformer;
-        this.check = () => {
-            return this.settings.overrideEnterBehaviour && !this.imeDetector.isOpened();
+        this.check = (editor) => {
+            return (Boolean(editor) &&
+                this.settings.overrideEnterBehaviour &&
+                !this.imeDetector.isOpened() &&
+                !editor.isImageEmbedSelected());
         };
         this.run = (editor) => {
             const root = this.parser.parse(editor);
@@ -2077,7 +2162,7 @@ class EnterBehaviourOverride {
                 };
             }
             if (this.settings.enterOutdentsEmptyListItem) {
-                const res = this.operationPerformer.eval(root, new OutdentListIfItsEmpty(root), editor);
+                const res = this.operationPerformer.applyOperation(root, new OutdentListIfItsEmpty(root), editor);
                 if (res.shouldStopPropagation) {
                     return res;
                 }
@@ -2088,7 +2173,7 @@ class EnterBehaviourOverride {
                 const getZoomRange = {
                     getZoomRange: () => zoomRange,
                 };
-                const res = this.operationPerformer.eval(root, new CreateNewItem(root, defaultIndentChars, getZoomRange, true, this.settings.enterOutdentsEmptyListItem), editor);
+                const res = this.operationPerformer.applyOperation(root, new CreateNewItem(root, defaultIndentChars, getZoomRange, true, this.settings.enterOutdentsEmptyListItem), editor);
                 if (res.shouldUpdate && zoomRange) {
                     editor.tryRefreshZoom(zoomRange.from.line);
                 }
@@ -2219,13 +2304,16 @@ class IndentList {
                 .getFirstLineIndent()
                 .slice(prev.getFirstLineIndent().length);
         }
-        if (indentChars === "") {
+        if (indentChars === "" && parent.getParent()) {
             indentChars = list
                 .getFirstLineIndent()
                 .slice(parent.getFirstLineIndent().length);
         }
         if (indentChars === "" && !list.isEmpty()) {
-            indentChars = list.getChildren()[0].getFirstLineIndent();
+            indentChars = list
+                .getChildren()[0]
+                .getFirstLineIndent()
+                .slice(list.getFirstLineIndent().length);
         }
         if (indentChars === "") {
             indentChars = this.defaultIndentChars;
@@ -2753,19 +2841,17 @@ class SystemInfoModal extends obsidian.Modal {
             },
         };
         const text = JSON.stringify(data, null, 2);
-        const pre = this.contentEl.createEl("pre");
-        pre.setText(text);
-        pre.addClass("outliner-system-info");
-        const button = this.contentEl.createEl("button");
-        button.setText("Copy and Close");
-        button.onClickEvent(() => {
-            navigator.clipboard
-                .writeText("```json\n" + text + "\n```")
-                .then(() => this.close())
-                .catch((error) => {
-                console.error("Failed to copy system information", error);
-            });
+        const label = this.contentEl.createEl("label", {
+            text: "Press Cmd+C (macOS) or Ctrl+C to copy.",
         });
+        const textarea = label.createEl("textarea", {
+            cls: "outliner-system-info",
+        });
+        textarea.value = "```json\n" + text + "\n```";
+        textarea.readOnly = true;
+        textarea.spellcheck = false;
+        textarea.focus();
+        textarea.select();
     }
 }
 class SystemInfo {
@@ -2837,6 +2923,7 @@ class VerticalLinesPluginValue {
         this.parser = parser;
         this.view = view;
         this.lineElements = [];
+        this.markerMargin = null;
         this.waitForEditor = () => {
             const editor = getEditorFromState(this.view.state);
             if (!editor) {
@@ -2902,6 +2989,7 @@ class VerticalLinesPluginValue {
         if (update.docChanged ||
             update.viewportChanged ||
             update.geometryChanged ||
+            (update.selectionSet && this.markerMargin === null) ||
             update.transactions.some((tr) => tr.reconfigured)) {
             this.scheduleRecalculate();
         }
@@ -2919,22 +3007,56 @@ class VerticalLinesPluginValue {
         }
         return null;
     }
-    recursive(list, parentCtx = {}) {
+    getRenderedIndent(indent, rootIndent, renderedFrom, renderedTo) {
+        if (!indent.startsWith(rootIndent)) {
+            return null;
+        }
+        for (const range of this.view.visibleRanges) {
+            const from = Math.max(renderedFrom, range.from);
+            const to = Math.min(renderedTo, range.to);
+            if (from > to) {
+                continue;
+            }
+            const firstLine = this.editor.offsetToPos(from).line;
+            const lastLine = this.editor.offsetToPos(to).line;
+            for (let line = firstLine; line <= lastLine; line++) {
+                const originOffset = this.editor.posToOffset({
+                    line,
+                    ch: rootIndent.length,
+                });
+                const edgeOffset = this.editor.posToOffset({ line, ch: indent.length });
+                if (originOffset < from ||
+                    edgeOffset > to ||
+                    !this.editor.getLine(line).startsWith(indent)) {
+                    continue;
+                }
+                // A line gap can hide the first row's prefix. Try subsequent rendered
+                // rows in this branch, measuring both boundaries on the same row.
+                const origin = this.view.coordsAtPos(originOffset, -1);
+                const edge = this.view.coordsAtPos(edgeOffset, -1);
+                if (origin && edge) {
+                    return edge.right - origin.left;
+                }
+            }
+        }
+        return null;
+    }
+    recursive(list, parentCtx) {
         const children = list.getChildren();
-        if (children.length === 0) {
+        // Continuation lines also need a guide, even without nested bullets.
+        if (children.length === 0 && list.getLineCount() === 1) {
             return;
         }
+        const indent = list.getFirstLineIndent();
         const fromOffset = this.editor.posToOffset({
             line: list.getFirstLineContentStart().line,
-            ch: list.getFirstLineIndent().length,
+            ch: indent.length,
         });
         const nextSibling = this.getNextSibling(list);
-        const tillOffset = this.editor.posToOffset({
-            line: nextSibling
-                ? nextSibling.getFirstLineContentStart().line - 1
-                : this.lastLine,
-            ch: 0,
-        });
+        const tillLine = nextSibling
+            ? nextSibling.getFirstLineContentStart().line - 1
+            : this.lastLine;
+        const tillOffset = this.editor.posToOffset({ line: tillLine, ch: 0 });
         let visibleFrom = this.view.visibleRanges[0].from;
         let visibleTo = this.view.visibleRanges[this.view.visibleRanges.length - 1].to;
         const zoomRange = this.editor.getZoomRange();
@@ -2946,15 +3068,23 @@ class VerticalLinesPluginValue {
             return;
         }
         const coords = this.view.coordsAtPos(fromOffset, 1);
-        if (!coords) {
-            // Skip this subtree while its starting coordinates are unavailable.
-            // A later editor update can redraw it if the coordinates become available.
+        if (!coords && fromOffset >= visibleFrom) {
             return;
         }
-        if (parentCtx.rootLeft === undefined) {
-            parentCtx.rootLeft = coords.left;
+        const context = parentCtx !== null && parentCtx !== void 0 ? parentCtx : { rootIndent: indent, rootLeft: coords === null || coords === void 0 ? void 0 : coords.left };
+        // A root guide uses the root as its own horizontal origin.
+        const offset = coords && context.rootLeft !== undefined
+            ? coords.right - context.rootLeft
+            : parentCtx
+                ? this.getRenderedIndent(indent, context.rootIndent, coords ? fromOffset : visibleFrom, Math.min(visibleTo, this.editor.posToOffset({
+                    line: tillLine,
+                    ch: this.editor.getLine(tillLine).length,
+                })))
+                : 0;
+        if (offset === null) {
+            return;
         }
-        const left = Math.floor(coords.right - parentCtx.rootLeft);
+        const left = Math.floor(offset);
         const top = visibleFrom > 0 && fromOffset < visibleFrom
             ? -20
             : this.view.lineBlockAt(fromOffset).top;
@@ -2975,8 +3105,8 @@ class VerticalLinesPluginValue {
             });
         }
         for (const child of children) {
-            if (!child.isEmpty()) {
-                this.recursive(child, parentCtx);
+            if (!child.isEmpty() || child.getLineCount() > 1) {
+                this.recursive(child, context);
             }
         }
     }
@@ -3015,6 +3145,24 @@ class VerticalLinesPluginValue {
         const cmContent = this.view.contentDOM;
         const cmContentContainer = cmContent.parentElement;
         const cmSizer = cmContentContainer.parentElement;
+        if (!this.view.dom.closest(".is-live-preview")) {
+            this.markerMargin = null;
+        }
+        else {
+            const bullet = cmContent.querySelector(".cm-formatting-list .list-bullet");
+            const marker = bullet === null || bullet === void 0 ? void 0 : bullet.closest(".cm-formatting-list");
+            if (marker) {
+                const rect = bullet.getBoundingClientRect();
+                // Match native marker padding and glyph width, not an assumed ch width.
+                // Center the existing 5px click target (and its 1px stroke at x=2px).
+                this.markerMargin =
+                    rect.left +
+                        rect.width / 2 -
+                        marker.getBoundingClientRect().left -
+                        2.5;
+            }
+            // Keep the last measurement when scrolling past all rendered bullets.
+        }
         /**
          * Obsidian can add additional elements into Content Manager.
          * The most obvious case is the 'embedded-backlinks' core plugin that adds a menu inside a Content Manager.
@@ -3045,6 +3193,7 @@ class VerticalLinesPluginValue {
             e.setCssStyles({
                 top: l.top + "px",
                 left: l.left + "px",
+                marginLeft: this.markerMargin === null ? "" : this.markerMargin + "px",
                 height: l.height,
             });
             e.show();
@@ -3145,7 +3294,7 @@ class VimOBehaviourOverride {
                     getZoomRange: () => zoomRange,
                 };
                 const op = new CreateNewItem(root, defaultIndentChars, getZoomRange, operatorArgs.after, true);
-                const res = operationPerformer.eval(root, op, editor);
+                const res = operationPerformer.applyOperation(root, op, editor);
                 if (op.wasSkippedInsideCodeblock()) {
                     // Code blocks inside list items get no new bullet; open a plain
                     // line instead, as Vim would. Other no-op cases (e.g. an empty
@@ -3272,6 +3421,15 @@ class ChangesApplicator {
         if (oldTmp === newTmp) {
             return null;
         }
+        // Keep unchanged text out of the replacement, including the last line of
+        // a folded subtree. Otherwise undo maps the fold's end to the start of
+        // that replaced line and leaves the restored child visible after it.
+        let prefix = 0;
+        while (prefix < oldTmp.length && oldTmp[prefix] === newTmp[prefix]) {
+            prefix++;
+        }
+        changeFrom.ch += prefix;
+        newTmp = newTmp.slice(prefix);
         return {
             replacement: newTmp,
             changeFrom,
@@ -3389,7 +3547,7 @@ class OperationPerformer {
         this.parser = parser;
         this.changesApplicator = changesApplicator;
     }
-    eval(root, op, editor) {
+    applyOperation(root, op, editor) {
         const prevRoot = root.clone();
         op.perform();
         if (op.shouldUpdate()) {
@@ -3406,13 +3564,14 @@ class OperationPerformer {
             return { shouldUpdate: false, shouldStopPropagation: false };
         }
         const op = cb(root);
-        return this.eval(root, op, editor);
+        return this.applyOperation(root, op, editor);
     }
 }
 
 const bulletSignRe = `(?:[-*+]|\\d+\\.)`;
 const optionalCheckboxRe = `(?:${checkboxRe})?`;
 const listItemWithoutSpacesRe = new RegExp(`^${bulletSignRe}( |\t)`);
+const topLevelListItemRe = new RegExp(`^ {0,3}${bulletSignRe}( |\t)`);
 const listItemRe = new RegExp(`^[ \t]*${bulletSignRe}( |\t)`);
 const stringWithSpacesRe = new RegExp(`^[ \t]+`);
 const parseListItemRe = new RegExp(`^([ \t]*)(${bulletSignRe})( |\t)(${optionalCheckboxRe})(.*)$`);
@@ -3475,9 +3634,10 @@ class Parser {
             if (!this.isListItem(line) && !this.isLineWithIndent(line)) {
                 break;
             }
-            if (this.isListItemWithoutSpaces(line)) {
+            if (this.isTopLevelListItem(line)) {
                 listStartLine = listStartLineLookup;
-                if (listStartLineLookup <= limitFrom) {
+                if (this.isListItemWithoutSpaces(line) &&
+                    listStartLineLookup <= limitFrom) {
                     break;
                 }
             }
@@ -3516,9 +3676,13 @@ class Parser {
                 break;
             }
         }
+        const rootIndent = this.findRootIndent(editor, listStartLine, listEndLine);
+        if (rootIndent === null) {
+            return null;
+        }
         // A segment must start with a top-level item, not orphaned notes/children.
         while (listStartLine <= parsingStartLine &&
-            !this.isListItemWithoutSpaces(editor.getLine(listStartLine))) {
+            this.getListItemIndent(editor.getLine(listStartLine)) !== rootIndent) {
             listStartLine++;
         }
         if (listStartLine > parsingStartLine || listEndLine < parsingStartLine) {
@@ -3530,7 +3694,7 @@ class Parser {
         })));
         let currentParent = root.getRootList();
         let currentList = null;
-        let currentIndent = "";
+        let currentIndent = rootIndent;
         const foldedLines = editor.getAllFoldedLines();
         for (let l = listStartLine; l <= listEndLine; l++) {
             const line = editor.getLine(l);
@@ -3623,6 +3787,27 @@ class Parser {
         }
         return boundaries;
     }
+    findRootIndent(editor, fromLine, toLine) {
+        let minIndent = null;
+        for (let l = fromLine; l <= toLine; l++) {
+            const line = editor.getLine(l);
+            if (!this.isTopLevelListItem(line)) {
+                continue;
+            }
+            const indent = this.getListItemIndent(line);
+            if (minIndent === null || indent.length < minIndent.length) {
+                minIndent = indent;
+                if (minIndent.length === 0) {
+                    break;
+                }
+            }
+        }
+        return minIndent;
+    }
+    getListItemIndent(line) {
+        const match = parseListItemRe.exec(line);
+        return match ? match[1] : null;
+    }
     isEmptyLine(line) {
         return line.length === 0;
     }
@@ -3634,6 +3819,9 @@ class Parser {
     }
     isListItemWithoutSpaces(line) {
         return listItemWithoutSpacesRe.test(line);
+    }
+    isTopLevelListItem(line) {
+        return topLevelListItemRe.test(line);
     }
 }
 
